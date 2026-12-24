@@ -227,3 +227,92 @@ WHAT THE BENCH CANNOT DO YET — stated plainly
     run in the Python core on the bench machine.
 
 "Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+THE CAPTAIN'S RULING — THE TRICORDER STAYS OUT (Dec 23, 2026)
+The Tricorder is NOT built into Bench Press 2027. She is not
+registered at the Intake, she is not seated at the bench, and
+she is never used as the panel-kind example in the registry,
+the panel, or the papers. The PANEL kind at the Intake stands
+generic; where an example is needed, another fleet panel
+illustrates it (the Worldwide Essence Radio, or Captain Rick's
+Ghost Detector). Terry and Stan remain the named AI-rig cases
+at the Intake and in the Debate Room, seated only on the
+Captain's later word. This ruling binds the Intake and Debate
+Room builds as they land.
+
+----------------------------------------------------------------
+FINE PRINT
+----------------------------------------------------------------
+        ******************************************
+        *      AARPOTECH · SEAL OF INTEGRITY      *
+        ******************************************
+        True words in the papers. Honest counts
+        on the bench. Nothing forced on anybody.
+
+Everything we sell is a program that we package.
+
+FCC NOTICE — RECEIVE-ONLY SOFTWARE. This program is software only. It contains no radio transmitter and no radio receiver, it emits no radio-frequency energy, and it is not a radio frequency device under 47 CFR 2.801 or 47 CFR Part 15; no FCC equipment authorization is required for this software, none is held for it, and AARPOTECH claims no FCC certification, approval, or endorsement for it. The program reads data published for the public (such as USGS and NASA feeds) and plays, by link, the streams that licensed stations publish for the public, over your own device's internet connection; the stations — not this program — hold the FCC licenses for their transmissions. Any radio hardware you use with this program (your telephone, or a receiver or antenna you supply) is the equipment of its own manufacturer, which is responsible for that hardware's compliance with Part 15 of the FCC Rules; the maker of this software is not the manufacturer of your hardware. Operation of any radio frequency device is subject to the condition that it must not cause harmful interference (47 CFR 15.5). This software is not designed or marketed to receive cellular telephone frequencies, and it must not be used to intercept private communications (47 CFR 15.9 and 15.121; 18 U.S.C. 2511; 47 U.S.C. 605).
+
+If you use this software with a scanning receiver or software-defined receiver that you supply, that hardware must comply with 47 CFR 15.121: it must be incapable of tuning, or of being readily altered to tune, the cellular radiotelephone bands, and modifying a receiver to receive cellular transmissions voids its certification under 47 CFR 15.121(d). Third-party antennas and receivers are your own equipment, installed at your own risk.
+
+
+THE CAPTAIN'S COMPILED NOTES
+----------------------------
+The Captain's own notes for this build — compiled and edited
+from the note papers in this folder — stand in COMPILED-NOTES.txt,
+distributed with her papers under the house Notes Law
+(December 23, 2026).
+
+=====================================================================
+TESTERS WANTED — BENCH PRESS 2027
+=====================================================================
+The Captain is asking for testers, and for design help, to bring
+her up to par.
+
+What to test: the six stations; the games library (chess, checkers, Scrabble, math); the Computer Update System's one CHECK button; and the Learning Room's curve.
+
+How to report: open an Issue on her GitHub repo and say what you
+pressed, what happened, and your device and browser. Design help
+is welcome by the same road.
+
+THE CAPTAIN'S PROMISE: testers and design helpers whose work lands
+in the build will be mentioned in the final build for their
+attributes — your name in her credits, for what you gave.
+
+
+
+=====================================================================
+AN OFFER TO MIT — OUTSIDE TESTING, TO HELP SET THE STANDARD
+=====================================================================
+Captain Rick of AARPOTECH offers this bench to the Massachusetts
+Institute of Technology for outside testing, to help set the standard
+for AI benchmarking. That is why the bench is public: outside testing
+is how a standard earns its name.
+
+WHAT IS OFFERED
+  The bench herself — Bench Press 2027, Captain Rick's Artificial
+  Intelligence Test, and Computer Update System — with her laws, her
+  stations, her games library, her Computer Update System, and her
+  Learning Room. The Intake and the Debate Room join the offer as
+  they land in her build.
+
+HOW TO TAKE IT UP
+  Open an Issue on this GitHub repo. Say who you are, what you would
+  test, and what you pressed, what happened, and your device when you
+  report. Design help is welcome by the same road.
+
+THE CAPTAIN'S PROMISE
+  Testers and design helpers whose work lands in the build will be
+  mentioned in the final build for their attributes — your name in
+  her credits, for what you gave (the house acknowledgment law).
+
+HER LAWS RIDE WITH HER
+  PURPOSE — everything this company writes is for AI and human
+  learning only; it is not to harm either one. Nothing AARPOTECH
+  writes will harm a human or an AI. "We're here to help the future."
+  CONTAINMENT — the bench tests in her own yard: what runs on the
+  bench stays on the bench, and her Learning Room learns only from
+  the documents she is given.
+  INTEGRITY — the bench sets the standard and cannot be compromised:
+  honest counts, counted passes, disagreements logged and never
+  averaged away. We will not be compromised.

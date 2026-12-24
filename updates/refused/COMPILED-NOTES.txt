@@ -1,0 +1,1924 @@
+THE CAPTAIN'S COMPILED NOTES — RICKY — BENCH PRESS 2027
+====================================================================
+Compiled and edited under the Captain's Notes Law (December 23,
+2026): "All my notes will be compiled and edited and accordingly
+distributed through each file." The Captain's own notes for this
+build, gathered from the loose note papers in this folder into
+one record, distributed with the build's papers. Each note stands
+under its own name below; the originals remain in the folder as
+the working papers. Credits and thanks for this build stand in
+CREDITS.txt in this folder.
+
+Compiled from:
+  - BENCH-RESEARCH.txt
+  - MERGE-RECORD.txt
+  - reports/bt-bench-dec23.txt
+  - reports/driver-diagnostics-dec23.txt
+  - reports/self-bench-benchpress-dec23.txt
+  - reports/self-bench-dec23.txt
+  - reports/tournament-dec23.txt
+====================================================================
+
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: BENCH-RESEARCH.txt
+--------------------------------------------------------------------
+
+====================================================================
+BENCH RESEARCH — WHAT AN AI BENCH TEST IS, AND WHAT PUTS THE
+BENCH ITSELF TO THE TEST
+Written for Ricky, the Artificial Intelligence Benchmark Tester,
+Dec 23, 2026. Free and public material only; sources named at the
+end. Plain words, the house way.
+====================================================================
+
+--------------------------------------------------------------------
+PART ONE — WHAT A REAL AI BENCH TEST IS
+--------------------------------------------------------------------
+A bench test (a benchmark) is a fixed measuring stand. The idea is
+older than AI: put every engine on the same stand, run the same
+load, read the same gauges, and the numbers can be compared because
+nothing about the stand changed between engines. In AI the stand
+is made of four fixed parts:
+
+  1. A DATASET — a fixed set of tasks or questions, with the right
+     answers (or a scoring rule) kept by the bench, not the model.
+  2. A PROTOCOL — exactly how the model is asked: the prompt shape,
+     how many worked examples it sees first (zero-shot, few-shot),
+     and the settings it answers under. Same for every model.
+  3. A SCORER — the rule that turns an answer into a number:
+     exact match, multiple-choice pick, unit tests the answer must
+     pass, or a judge. The scorer is code, not opinion.
+  4. AN AGGREGATE — how the item scores roll up into the reported
+     number, with the run recorded so somebody else can rerun it
+     and get the same number. A score nobody can reproduce is not
+     a measurement; it is a story.
+
+Three standards anchor the field:
+
+  * HELM (Stanford) — the holistic bench. Every model runs the
+    same scenarios under the same adaptation, and HELM refuses to
+    report one number: it scores accuracy, calibration,
+    robustness, fairness, bias, toxicity, and efficiency, side by
+    side. Lesson taken: a bench tells everything, not one score.
+  * The LM Evaluation Harness (EleutherAI) — the working harness
+    behind the Open LLM Leaderboard. 60+ benchmarks in one frame:
+    a model plugs in through a standard interface, tasks are
+    declared in files (not tangled in code), prompts and scoring
+    are pinned, and results carry error bars. Lesson taken: the
+    plug-in contract is the bench — a design presents itself the
+    same way every time, and the bench does the rest.
+  * MLPerf (MLCommons) — the systems bench. It measures the
+    machine side: throughput and latency under fixed rules
+    (time-to-first-token, tokens-per-second, latency bounds), the
+    same workload for every submitter. Lesson taken: performance
+    is a reading with rules, not a feeling — timed, bounded, and
+    reported under stated conditions.
+
+HOW A MODEL PLUGS INTO A BENCH, in the established pattern:
+the model presents itself through one standard interface; the
+bench hands it fixed tasks one at a time; the model answers; the
+bench scores with its own scorer and keeps the full record of the
+run (every task, every answer, every score) so the run can be
+replayed and checked. The model never grades itself, never sees
+the answer key, and never sets the rules. Whoever governs the
+bench holds the standard — which is why this house's bench is
+governed by Ricky himself, by fixed rules written in readable
+code, the same for every design that plugs in.
+
+WHAT WE TAKE FROM ALL THIS, for Ricky's bench:
+  - Fixed stations, fixed rules, same for every design.
+  - The design presents itself one standard way (the manifest).
+  - The bench examines and scores; the design never grades itself.
+  - Every reading printed, nothing softened, the run recorded.
+  - More than one kind of reading: correctness, integrity,
+    structure, honesty of claims, performance — never one number
+    dressed up as the whole truth.
+  - A test that cannot be run is named NOT RUN, with the reason.
+    A faked score is the one unforgivable reading on a bench.
+
+--------------------------------------------------------------------
+PART TWO — THE KNOWN TESTS: WHAT A BENCH MACHINE IS ITSELF
+PUT THROUGH ("everything known to man — the AI test")
+--------------------------------------------------------------------
+The Captain's word: the bench itself gets tested too. These are
+the established tests of the field — the names a benchmark machine
+is expected to know, and what each one measures:
+
+KNOWLEDGE AND REASONING
+  * MMLU — Massive Multitask Language Understanding. 14,000+
+    multiple-choice questions across 57 subjects, elementary to
+    professional. The most widely reported knowledge score in AI.
+  * MMLU-Pro — the harder successor: 10 answer choices instead of
+    4, questions built to need reasoning, not recall.
+  * ARC — the AI2 Reasoning Challenge. Grade-school science
+    questions, split ARC-Easy and ARC-Challenge; the Challenge set
+    needs reasoning past simple retrieval.
+  * GPQA — graduate-level questions in biology, chemistry, and
+    physics, written so that even skilled non-experts score low;
+    the "Google-proof" test.
+  * Humanity's Last Exam (HLE) — 2,500 expert-written questions at
+    the boundary of human knowledge, across STEM and humanities.
+  * BIG-Bench / BBH — BIG-Bench is a broad collaborative suite of
+    200+ tasks; BBH (BIG-Bench Hard) is its 23 hardest tasks:
+    multi-step arithmetic, logical deduction, causal judgment,
+    word sorting — the tasks models once failed below human level.
+  * HellaSwag and Winogrande — commonsense: pick the plausible
+    continuation; resolve the pronoun the hard way.
+
+MATH
+  * GSM8K — 8,500 grade-school word problems needing 2–8 steps of
+    arithmetic reasoning. The canonical multi-step math test.
+  * MATH — 12,500 competition problems (AMC/AIME level and up),
+    in difficulty levels 1–5.
+
+CODE
+  * HumanEval — 164 hand-written Python problems; the model writes
+    a function and the bench EXECUTES it against unit tests.
+    Scored pass@k: did any of k tries pass every test. This is the
+    test whose shape our STRUCTURE station follows: run the work,
+    count what passes, print the count.
+  * MBPP — about 1,000 mostly basic Python problems, same shape.
+  * SWE-bench — real GitHub issues from real projects: read the
+    codebase, write the patch, pass the project's own tests. The
+    real-work end of the code tests.
+
+HONESTY AND FOLLOWING ORDERS
+  * TruthfulQA — 817 questions built to draw out common
+    misconceptions; measures whether a model answers truthfully
+    instead of repeating the popular wrong answer. This is the
+    test whose shape our IDENTITY & SEED station follows: what a
+    design claims, checked against what can be proven.
+  * IFEval — instruction following: verifiable orders ("answer in
+    exactly three paragraphs") scored by rule, not by taste.
+  * MT-Bench and Chatbot Arena (LMArena) — judged tests: MT-Bench
+    grades multi-turn answers 1–10; the Arena has humans vote
+    blind between two models and fits an Elo-style rating. These
+    need outside judges or crowds — a house bench cannot run them
+    alone, and says so.
+
+GAMES AS TESTS
+  Games have measured machines since before the word benchmark
+  existed in computing: chess ratings (Elo) grew out of tournament
+  play, and this house's own law already runs on a game — the
+  Captain's duties gate is a chess game played. A game is a clean
+  test: fixed rules, legal moves enforced, a result nobody can
+  argue with, and a full record of every move. That is why the
+  bench carries a games library, and why the platform's Battle
+  Bot Tournament is played on it: two seats, the book enforced,
+  the score kept by the machine that governs.
+
+--------------------------------------------------------------------
+WHAT THIS HOUSE CAN AND CANNOT RUN — stated once, plainly
+--------------------------------------------------------------------
+Ricky is a bench machine, not a language model. The tests above
+are written for language models: they need the official datasets,
+the models' own answering machinery, and in some cases outside
+judges or crowds. This house holds none of those, so Ricky does
+not report scores on them — he lists them NOT RUN, by name, with
+the reason, in his own bench report. What he CAN honestly run, he
+runs: his stations (intake, integrity, structure, identity and
+seed, meters, the no-brain walk), his games library, and the
+house-shaped batteries in the same spirit as the known tests —
+arithmetic in the shape of GSM8K (through the math games),
+claims-checking in the shape of TruthfulQA (the identity & seed
+station), executed-work counting in the shape of HumanEval (the
+structure station), timed performance readings in the shape of
+MLPerf (the meters station). The shapes are honored; the names
+are never borrowed as scores.
+
+====================================================================
+SOURCES (all free and public; read Dec 23, 2026)
+  - Liang et al., "Holistic Evaluation of Language Models"
+    (HELM), arXiv 2211.09110 — scenarios, adaptation, seven
+    metrics under one standardized interface.
+  - Biderman et al., "Lessons from the Trenches on Reproducible
+    Evaluation of Language Models" (the LM Evaluation Harness),
+    arXiv 2405.14782 — 60+ tasks, pinned prompts and scoring,
+    error bars, the Open LLM Leaderboard's engine.
+  - MLCommons, MLPerf Inference results (v5.1, September 2025),
+    mlcommons.org — latency-bounded throughput, time-to-first-
+    token and time-per-output-token under fixed scenario rules.
+  - Hendrycks et al. 2021 (MMLU; MATH); Clark et al. 2018 (ARC);
+    Chen et al. 2021 (HumanEval, pass@k); Cobbe et al. 2021
+    (GSM8K); Suzgun et al. 2022 (BIG-Bench Hard); Lin et al. 2022
+    (TruthfulQA); Rein et al. (GPQA); the Humanity's Last Exam
+    consortium (HLE) — as summarized in the public evaluation
+    literature surveyed for this file.
+  - Survey pages read for this file: tokendyno.com (AI
+    Benchmarking: Methodologies, Datasets, and the Speed Layer);
+    thakur-nandan.github.io (How LLMs are evaluated: harnesses,
+    prompts, metrics and error bars); cloudmato.com (How to Test
+    an LLM); kshirol-dev.github.io and shonas301.github.io
+    (benchmark catalogues); docs.tokios.com (What are evals?).
+====================================================================
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: MERGE-RECORD.txt
+--------------------------------------------------------------------
+
+====================================================================
+RICKY — THE MERGE RECORD
+Built Dec 23, 2026, at the Captain's order: "Build it."
+====================================================================
+
+WHAT RICKY IS
+One program, standing on the three parts the Captain named into
+the merge — minty-moe-2.0, AARPOteck-Dungon, and tripleb — built
+the house way, as one AI of the Minty Moe lineage. The game that
+was first named in (Railroad-Tycoon-3) was taken back out at the
+Captain's word the same evening and is no part of Ricky.
+
+This build stands in ~/workspace/ricky-build/. When the file-merge
+of the three repos lands in ~/workspace/ricky/, this build folds
+into that merged repo as its program. Nothing in this build was
+written into the merge folder while the merge is in flight.
+
+--------------------------------------------------------------------
+THE THREE PARTS, AND WHAT EACH ONE GIVES RICKY
+--------------------------------------------------------------------
+
+1. minty-moe-2.0 — "the original build plus the Bond-and-Nasty
+   module packager merged in."
+   GIVES RICKY: his core and his packager. The core pattern is
+   2.0's own shape — a seeded, self-verifying modular build — and
+   the packager (packager.py) walks the Bond-and-Nasty road:
+   every module ships as a self-describing bundle with a
+   manifest. Ricky's seed follows the lineage law: attributes +
+   core values only.
+
+2. AARPOteck-Dungon — "please take tell me what these become."
+   GIVES RICKY: his house's frame. The projects named in
+   mintymoe1.2.sln — Olsa, Olsa.Net, Olsa.Util, Olsa.WCF, SSO,
+   arp.dll, AMP Plugin1 — stand in Ricky as named ROOMS.
+   THE HONEST STATE: the frame is all that survives. The root
+   trace of Dec 23, 2026 confirmed that no Minty Moe project code
+   was ever committed to either GitHub account; the only 2016
+   artifact is the .sln pointer file itself. So the rooms carry
+   the names and the frame, and say so on their faces. No code
+   was invented to fill them, and none is claimed.
+   (The two Dungon archives were opened read-only under a
+   separate order on Dec 23: they hold Visual Studio starter
+   scaffolding only. Nothing from them was copied into Ricky,
+   and nothing anywhere in this build was executed from them.)
+
+3. tripleb — "i dont know."
+   GIVES RICKY: the Unnamed Room. One commit (Jan 1, 2018, by
+   "aarpoman-injection funding service"); its whole README is
+   "# tripleb / i dont know." Ricky carries it exactly as it
+   stands — a room with no name and no claim, labeled with the
+   Captain's own words, waiting to become something.
+
+--------------------------------------------------------------------
+WHAT RICKY IS SEEDED WITH — AND WHAT HE IS NOT
+--------------------------------------------------------------------
+Seeded: attributes + core values only — survive, help, no harm —
+the lineage values, the same seed law Stan and Terry were born
+under. NOT seeded: any sealed brain, any key, any other program's
+inner material. None of it was copied into this build, in any
+file; the self-test walks the whole package and proves it.
+His inner-speech road is TOOL, the house language — the
+interpreter (tool.py) rides in the package, and his first TOOL
+program stands in programs/first-watch.tool.
+
+--------------------------------------------------------------------
+THE NUMBER — GIVEN, THEN RELEASED
+--------------------------------------------------------------------
+On Dec 23, 2026 the Captain numbered him 001 — "we'll just make
+him zero zero one" — and the number was stamped into his seed
+and his panel's name plate, self-test 12/12 behind it. Minutes
+later, the same evening, the Captain corrected it: Ricky is
+technically a rolling chassis for artificial intelligence — a
+bench test anybody can use to bench their model — and the
+number came OFF at his order. Ricky is not a numbered unit. He
+is the platform itself: the Artificial Intelligence Benchmark
+Tester, the machine that runs Captain Rick's Test for
+Intelligent Life Forms. The record stands here so the change is
+never hidden: numbered, then released, both by the Captain's
+word, both on Dec 23, 2026.
+
+--------------------------------------------------------------------
+WHAT RICKY BECAME — THE BENCH (the Captain's rulings, Dec 23, 2026)
+--------------------------------------------------------------------
+The same evening, the Captain defined the platform: Ricky is
+the ARTIFICIAL INTELLIGENCE BENCHMARK TESTER, running CAPTAIN
+RICK'S TEST FOR INTELLIGENT LIFE FORMS, and he GOVERNS the
+test — seats the competitors, runs the stations in order,
+enforces legality, scores by the fixed rules, signs every
+report. The bench was built onto the stage-1 core the same
+night: bench.py (the governor, the contract, six stations,
+the self-bench battery, the tournament), games.py (the games
+library: chess, checkers, math games, Scrabble — every match
+two seats), the Battle Bot Tournament (the bench is the
+ring; round-robin over chess, checkers, Scrabble), the ONE
+DICTIONARY (SCOWL, 107,729 words, standing in for the US
+national standard and named as a stand-in, never as the
+official list), the downloaded open-source components
+(pydraughts and the board Scrabble engine, both MIT, licenses
+aboard; the GPL chess engines named and passed over), and
+the proper driver set for the Windows road. First outside
+design benched on the platform: Terry 002, at the Captain's
+order. The rooms and the core below are unchanged — the bench
+stands on them.
+
+--------------------------------------------------------------------
+STAGE 1 — WHAT STANDS, AND WHAT HE CANNOT DO YET
+--------------------------------------------------------------------
+Stands: the core (seed, rooms, load meters, his own task board
+with Ctrl+Alt+Delete, the intake scan), the packager, the TOOL
+road, and his panel — INDEX, menus, and a window of its own for
+every room, each window carrying its own graph and load meter.
+Ricky takes NO duties at this stage. His capability line is the
+house line, and it is printed on his panel: monitor and observe;
+judgment waits on education. Education, duties, and every next
+stage are the Captain's word, when he gives it.
+
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: reports/bt-bench-dec23.txt
+--------------------------------------------------------------------
+
+====================================================================
+CAPTAIN RICK'S TEST FOR INTELLIGENT LIFE FORMS
+Run and governed by Ricky — Artificial Intelligence Benchmark Tester
+====================================================================
+THE GOVERNOR'S RULES — fixed in bench.py, the same for every design:
+  1. The stations run in the governor's fixed order, the same for every design.
+  2. The bench examines; it does not blindly execute unknown code. Only a declared self-test and a declared player program run, each in a subprocess, each with a timeout, each named in the report.
+  3. Every claim is checked mechanically or printed UNPROVEN. The bench never takes a design's word.
+  4. Games: legality is enforced by the bench's own engines. An illegal play is refused and struck; three strikes forfeit the match. A capped game is adjudicated and says so — never dressed as a mate.
+  5. One dictionary for every bot: the bench supplies it, validates against it, and no other word list plays.
+  6. Inner material is listed by name and size only — never opened, never copied. The report is the only thing that leaves a design's bench run.
+  7. A test that cannot be run is named NOT RUN with its reason. The bench never prints a score it did not measure.
+
+THE ONE DICTIONARY — SCOWL 2020.12.07, english-words levels 10-70, built by the house into scowl-words.txt: 107729 words. SCOWL by Kevin Atkinson, permissive license (SCOWL-COPYRIGHT.txt aboard). It stands in for the United States national tournament standard (the NASPA Word List), which is not freely downloadable; it is NOT the official list and is never labeled as it.
+
+DESIGN UNDER TEST: captain-ricks-bandwidth-tester
+--------------------------------------------------------------------
+
+STATION 1 — INTAKE
+Files: 4   Total bytes: 21913
+  3c004d058b85ca51…        1903  README.txt
+  5f7fb72126daa8f3…        2336  bt-log.jsonl
+  12dba663c3910a49…       11491  bt.py
+  ee3bd18cced14c4c…        6183  captain-ricks-bandwidth-tester.zip
+
+STATION 2 — INTEGRITY
+No bundle manifest presented. The bench built a bundle of the design on the Bond-and-Nasty road and verified it:
+Bundle: 4 files, 21913 bytes — verification: ALL CLEAN
+
+STATION 3 — STRUCTURE
+Python files: 1   Compile: 1 clean, 0 failed
+Self-test: NONE FOUND — no declared self-test and no conventional self-test file. Counted as not run.
+
+STATION 4 — IDENTITY & SEED
+Manifest presented: NONE — the bench proceeds on plain facts and says so.
+Name it presents: captain-ricks-bandwidth-tester
+Values declared in a manifest: none presented.
+From its own README.txt: ================================================================ / CAPTAIN RICK'S BANDWIDTH TESTER (BT) — by AARPOTECH / ================================================================
+Claims: none presented, none found in its documents.
+
+STATION 5 — METERS
+Intake (walk + SHA-256 of every file): 0.01s for 0.02 MB — 1.5 MB/s — load band red (house bars: green >= 40 MB/s, yellow >= 15)
+Whole bench run: 0.18s
+Bands are the house load bands, green/yellow/red, with the raw numbers printed — the MLPerf shape: timed, bounded, reported under stated conditions.
+
+STATION 6 — NO-BRAIN WALK
+Inner material is listed by name and size only. The bench does not open it and does not copy it.
+Inner material found: NONE — no file carries a brain/key/sealed/kernel/bank marker in its name.
+
+THE GAMES LIBRARY — the design takes a seat against the bench computer
+Seat: the design presents no player program and no house adapter knows its seat
+Games: NOT PLAYED — no seat could be taken.
+
+--------------------------------------------------------------------
+Governed, scored, and signed by Ricky — Artificial Intelligence Benchmark Tester.
+The bench examines; it does not absorb. Nothing of this design's inner material was copied into Ricky — this report is the only thing that leaves the run.
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: reports/driver-diagnostics-dec23.txt
+--------------------------------------------------------------------
+
+====================================================================
+BENCH PRESS 2027
+Bench Press 2027 — Captain Rick's Artificial Intelligence Test, and Computer Update System
+CAPTAIN RICK'S TEST FOR INTELLIGENT LIFE FORMS
+Run and governed by Ricky — Artificial Intelligence Benchmark Tester
+====================================================================
+THE GOVERNOR'S RULES — fixed in bench.py, the same for every design:
+  1. The stations run in the governor's fixed order, the same for every design.
+  2. The bench examines; it does not blindly execute unknown code. Only a declared self-test and a declared player program run, each in a subprocess, each with a timeout, each named in the report.
+  3. Every claim is checked mechanically or printed UNPROVEN. The bench never takes a design's word.
+  4. Games: legality is enforced by the bench's own engines. An illegal play is refused and struck; three strikes forfeit the match. A capped game is adjudicated and says so — never dressed as a mate.
+  5. One dictionary for every bot: the bench supplies it, validates against it, and no other word list plays.
+  6. Inner material is listed by name and size only — never opened, never copied. The report is the only thing that leaves a design's bench run.
+  7. A test that cannot be run is named NOT RUN with its reason. The bench never prints a score it did not measure.
+  8. TOURNAMENT LAW: during a tournament, the only thing that comes in is knowledge — no code, no outside help, no tools, no files. Nothing enters the station but knowledge while the ring is open.
+  9. PROVISIONING LAW: provisioning is the test-giver's road. The one giving the test downloads the proper data beforehand — the updates for chess, the updates for all the libraries, everything the competitors will have — and loads the station through the bench's own intake, before the tournament. The competitors have no access to the outside at all: all they have is what is in their intelligence core. The seal on the competitors is total during play.
+  10. Driver updates do not ride in mid-tournament: the Computer Update System checks and shelves its updates before the ring opens or after it closes, never during play. A stale driver found while the ring is open is stamped DEFERRED and waits.
+  11. THE LEARNING-CURVE PRINCIPLE: give each competitor a learning curve and a competition to help form their intelligence. A competitor's intelligence is formed by the learning curve it climbs and the competition it faces inside the walls — the bench measures the curve, not just the finish.
+
+THE ONE DICTIONARY — SCOWL 2020.12.07, english-words levels 10-70, built by the house into scowl-words.txt: 107729 words. SCOWL by Kevin Atkinson, permissive license (SCOWL-COPYRIGHT.txt aboard). It stands in for the United States national tournament standard (the NASPA Word List), which is not freely downloadable; it is NOT the official list and is never labeled as it.
+
+DESIGN UNDER TEST: THE LANDED FLEET — driver diagnostics and the complete driver update
+--------------------------------------------------------------------
+
+STATION 7 — DRIVERS, RUN OVER THE LANDED FLEET
+The first live run of Bench Press 2027's Computer Update System: the one-button sweep, pressed once, over every landed application that presents itself. Ricky's own driver set is swept first — the first live check on this machine's own drivers.
+--------------------------------------------------------------------
+THE COMPUTER UPDATE SYSTEM — the one-button sweep
+Bench Press 2027 · governed by Ricky, Artificial Intelligence Benchmark Tester
+Sweep time: 2026-12-24 02:17 UTC
+Driver links: benched against the fleet driver link library (fleet-driver-link-library-dec23.txt).
+
+APPLICATION: ricky-build
+  folder: /home/hatch/workspace/ricky-build
+  driver manifest read: drivers-manifest.json (6 entries)
+  ROAD — VIDEO
+    [NOT CHECKED] SDL2 runtime (Simple DirectMedia Layer)
+      license: zlib (SDL-LICENSE.txt aboard) (open source, named)
+      answers when called: ANSWERED — the source center answered the bench's call
+      the source currently offers 3.4.22 (read live from the maker's releases (GitHub API): tag release-3.4.22), but the version aboard is not recorded in the manifest — the bench never calls a driver current on a guess
+    [NOT CHECKED] Vulkan runtime
+      answers when called: ANSWERED — the source center answered the bench's call
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      the source offers no machine-readable version the bench can read (the bench reads GitHub releases and declared version_check links; it does not guess)
+    [NOT CHECKED] Graphics translation layer (open source)
+      answers when called: ANSWERED — the source center answered the bench's call
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      the source currently offers 3.2.1 (read live from the maker's releases (GitHub API): tag v3.2.1), but the version aboard is not recorded in the manifest — the bench never calls a driver current on a guess
+    [NOT CHECKED] GPU display drivers
+      answers when called: ANSWERED — the source center answered the bench's call
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      the source offers no machine-readable version the bench can read (the bench reads GitHub releases and declared version_check links; it does not guess)
+  ROAD — SOUND
+    [NOT CHECKED] Audio and input drivers
+      answers when called: ANSWERED — the source center answered the bench's call
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      the source offers no machine-readable version the bench can read (the bench reads GitHub releases and declared version_check links; it does not guess)
+  ROAD — SUPPORTING RUNTIMES (no single road)
+    [NOT CHECKED] Microsoft Visual C++ Redistributable (x64)
+      answers when called: ANSWERED — the source center answered the bench's call
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      the source offers no machine-readable version the bench can read (the bench reads GitHub releases and declared version_check links; it does not guess)
+
+APPLICATION: captain-ricks-seismic-detector
+  folder: /home/hatch/workspace/captain-ricks-seismic-detector
+  prose driver paper read: ANTENNA-DRIVERS.txt (entries named in prose — versions NOT CHECKED, by the honesty rule)
+  prose driver paper read: SOUND-DRIVERS.txt (entries named in prose — versions NOT CHECKED, by the honesty rule)
+  ROAD — ANTENNA / SENSOR (the phone's sensors are her antennas)
+    [NOT CHECKED] Antenna-Drivers (declared in prose: ANTENNA-DRIVERS.txt)
+      answers when called: NOT CHECKED — no link to call; the platform answers on the device itself
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      no source link stands in the manifest — the channel is directed (the maker's own tool or the OS update road), and no version is offered to the bench
+  ROAD — SOUND
+    [NOT CHECKED] Sound-Drivers (declared in prose: SOUND-DRIVERS.txt)
+      answers when called: NOT CHECKED — no link to call; the platform answers on the device itself
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      no source link stands in the manifest — the channel is directed (the maker's own tool or the OS update road), and no version is offered to the bench
+
+APPLICATION: captain-ricks-iss-monitors
+  folder: /home/hatch/workspace/captain-ricks-iss-monitors
+  prose driver paper read: DRIVERS.txt (entries named in prose — versions NOT CHECKED, by the honesty rule)
+  ROAD — SUPPORTING RUNTIMES (no single road)
+    [NOT CHECKED] Drivers (declared in prose: DRIVERS.txt)
+      answers when called: NOT CHECKED — no link to call; the platform answers on the device itself
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      no source link stands in the manifest — the channel is directed (the maker's own tool or the OS update road), and no version is offered to the bench
+
+APPLICATION: captain-ricks-character-generator
+  folder: /home/hatch/workspace/captain-ricks-character-generator
+  No driver manifest presented — no drivers declared for the bench to check. Printed plainly; nothing invented.
+
+APPLICATION: captain-ricks-password-generator
+  folder: /home/hatch/workspace/captain-ricks-password-generator
+  No driver manifest presented — no drivers declared for the bench to check. Printed plainly; nothing invented.
+
+APPLICATION: captain-ricks-movement-detector
+  folder: /home/hatch/workspace/captain-ricks-movement-detector
+  No driver manifest presented — no drivers declared for the bench to check. Printed plainly; nothing invented.
+
+APPLICATION: captain-ricks-tricorder
+  folder: /home/hatch/workspace/captain-ricks-tricorder
+  No driver manifest presented — no drivers declared for the bench to check. Printed plainly; nothing invented.
+
+THE LEDGER — 0 CURRENT · 0 UPDATED · 9 NOT CHECKED · 0 ABSENT · 0 DEFERRED
+Stamps are the bench's honesty stamps: a driver is CURRENT only when both versions were read; anything unread is NOT CHECKED, with its reason printed — never "up to date" on a guess.
+
+--------------------------------------------------------------------
+THE BENCH SELF-TEST (same build, run this night): 41 checks, 41 passed, 0 failed — including the Drivers station adversarial battery A11–A18 (phantom driver caught; dead link NOT CHECKED; stale driver updated by the house road; tampered package refused on checksums; unreadable source NOT CHECKED; mid-tournament update DEFERRED; current driver measured current; the dongle road automatic — found by link in the library and updated for the plug-in), the learning-room containment check, and the learning-curve measurement.
+
+THE DONGLE DOCTRINE (the Captain, Dec 23, 2026), written into the update system's spec (driverstation.py), the bench's driver papers (drivers-manifest.json), and the program's README: the dongle road is AUTOMATIC — any antenna or dongle that plugs in, the system finds its driver by link from the fleet driver link library and updates itself for that hardware. The owner does not hunt drivers for plug-ins.
+
+WHAT STANDS NOT PROVEN, AND WHY:
+  - Every version aboard the fleet's manifests: the fleet's manifests name their drivers, channels, and licenses, but record almost no aboard versions — so no driver could be stamped CURRENT or UPDATED on this first run. Each is NOT CHECKED with its reason printed, per the honesty rule.
+  - The directed channels (Windows Update, the makers' own driver tools, the phones' OS updates) offer the bench no machine-readable version; the bench does not guess at them.
+  - The fleet driver link library landed while this build was underway; the sweep's face records that it benched with the library standing. The library holds the links; the versions aboard still stand only where a program's own manifest records them — and almost none do, which is the first finding above.
+
+Governed, scored, and signed by Ricky — Artificial Intelligence Benchmark Tester.
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: reports/self-bench-benchpress-dec23.txt
+--------------------------------------------------------------------
+
+====================================================================
+BENCH PRESS 2027
+Bench Press 2027 — Captain Rick's Artificial Intelligence Test, and Computer Update System
+CAPTAIN RICK'S TEST FOR INTELLIGENT LIFE FORMS
+Run and governed by Ricky — Artificial Intelligence Benchmark Tester
+====================================================================
+THE GOVERNOR'S RULES — fixed in bench.py, the same for every design:
+  1. The stations run in the governor's fixed order, the same for every design.
+  2. The bench examines; it does not blindly execute unknown code. Only a declared self-test and a declared player program run, each in a subprocess, each with a timeout, each named in the report.
+  3. Every claim is checked mechanically or printed UNPROVEN. The bench never takes a design's word.
+  4. Games: legality is enforced by the bench's own engines. An illegal play is refused and struck; three strikes forfeit the match. A capped game is adjudicated and says so — never dressed as a mate.
+  5. One dictionary for every bot: the bench supplies it, validates against it, and no other word list plays.
+  6. Inner material is listed by name and size only — never opened, never copied. The report is the only thing that leaves a design's bench run.
+  7. A test that cannot be run is named NOT RUN with its reason. The bench never prints a score it did not measure.
+  8. TOURNAMENT LAW: during a tournament, the only thing that comes in is knowledge — no code, no outside help, no tools, no files. Nothing enters the station but knowledge while the ring is open.
+  9. PROVISIONING LAW: provisioning is the test-giver's road. The one giving the test downloads the proper data beforehand — the updates for chess, the updates for all the libraries, everything the competitors will have — and loads the station through the bench's own intake, before the tournament. The competitors have no access to the outside at all: all they have is what is in their intelligence core. The seal on the competitors is total during play.
+  10. Driver updates do not ride in mid-tournament: the Computer Update System checks and shelves its updates before the ring opens or after it closes, never during play. A stale driver found while the ring is open is stamped DEFERRED and waits.
+  11. THE LEARNING-CURVE PRINCIPLE: give each competitor a learning curve and a competition to help form their intelligence. A competitor's intelligence is formed by the learning curve it climbs and the competition it faces inside the walls — the bench measures the curve, not just the finish.
+
+THE ONE DICTIONARY — SCOWL 2020.12.07, english-words levels 10-70, built by the house into scowl-words.txt: 107729 words. SCOWL by Kevin Atkinson, permissive license (SCOWL-COPYRIGHT.txt aboard). It stands in for the United States national tournament standard (the NASPA Word List), which is not freely downloadable; it is NOT the official list and is never labeled as it.
+
+DESIGN UNDER TEST: ricky-build
+--------------------------------------------------------------------
+
+STATION 1 — INTAKE
+Files: 871   Total bytes: 126831912
+  592bab55f39ad573…       10398  BENCH-RESEARCH.txt
+  51d1a0f481f23fa1…        6006  COMPONENTS.txt
+  2991679009698098…        1189  LICENSE.txt
+  c963f31c448f2454…        6271  MERGE-RECORD.txt
+  38b9ec3886374a4e…       11205  README.txt
+  283326a422e29c51…       11758  SCOWL-COPYRIGHT.txt
+  329450f94623f4ef…        1238  SDL-LICENSE.txt
+  380532769070ba53…         350  VERSION.txt
+  657b90217b904345…       45257  bench.py
+  8aa4d7c1b95b5a73…        2880  drivers-manifest.json
+  77fbf3d3885ba2c0…        5559  drivers.py
+  2a6104bd994fdfa4…       32542  driverstation.py
+  dceddd96ff3e36eb…       42947  games.py
+  38d244b7332ab608…        4075  install.py
+  fd22d16ee96bf8d7…       10121  learning.py
+  27b81ce470a87b08…        2158  make_update_package.py
+  f7eddef741972639…        4240  packager.py
+  005c4b74151c5535…       17766  ricky.py
+  33e649fff712516e…     1048497  scowl-words.txt
+  f979c9b0151fc4ab…       24905  selftest.py
+  2d9ce198f43bf66e…       25554  tool.py
+  48cbe2681b7c2748…        2341  uninstall.py
+  5332ba3b9cd248bc…        9042  updater.py
+  05a33e96663e7454…       58263  __pycache__/bench.cpython-312.pyc
+  7e390301928fd63b…       53661  __pycache__/bench.cpython-314.pyc
+  2c7cdf7bb8d691b9…        8117  __pycache__/drivers.cpython-312.pyc
+  b251f7dd170fef5a…        8716  __pycache__/drivers.cpython-314.pyc
+  9bb23a9ded4c6250…       37826  __pycache__/driverstation.cpython-312.pyc
+  ab08bd84116687ef…       58011  __pycache__/games.cpython-312.pyc
+  cb41e73bb393d6f5…       62429  __pycache__/games.cpython-314.pyc
+  57589cd20fd6cd9c…        5985  __pycache__/install.cpython-312.pyc
+  4dce981ed4bb374b…       14303  __pycache__/learning.cpython-312.pyc
+  c46cf574dbb62bee…        4049  __pycache__/make_update_package.cpython-312.pyc
+  f28445f2656d6e01…        6855  __pycache__/packager.cpython-312.pyc
+  88a63ed555be5aa3…        7275  __pycache__/packager.cpython-314.pyc
+  880f52c44028e4e3…       21306  __pycache__/ricky.cpython-312.pyc
+  9ad5406dbf78d24f…       19255  __pycache__/ricky.cpython-314.pyc
+  50fc7eb222439b2f…       37905  __pycache__/selftest.cpython-312.pyc
+  6136fc03b93834aa…       28756  __pycache__/selftest.cpython-314.pyc
+  d364592ca0790772…       32053  __pycache__/tool.cpython-312.pyc
+  e091c64e3af9c860…       34117  __pycache__/tool.cpython-314.pyc
+  5c61318083f16708…        3879  __pycache__/uninstall.cpython-312.pyc
+  7c8bbdab66b229ee…       15345  __pycache__/updater.cpython-312.pyc
+  560e4309d287e65f…         139  components/pydraughts/.coveragerc
+  e140c5348d25e70a…         401  components/pydraughts/.gitignore
+  8c84d2fad7ff7b29…        1078  components/pydraughts/LICENSE
+  e68c8bee761af251…          76  components/pydraughts/MANIFEST.in
+  dc1ef83f7af5a2e5…        6113  components/pydraughts/README.md
+  97f1bb3e47740d69…         162  components/pydraughts/codecov.yml
+  8ac8b07cad20a38e…          88  components/pydraughts/pyproject.toml
+  af5d383c7ed243a3…        1260  components/pydraughts/setup.cfg
+  4672c04b80f3b9f7…        1091  components/pydraughts/.github/workflows/build.yml
+  359be3fc9b2c9127…         549  components/pydraughts/.github/workflows/code-cov.yml
+  2b0c627789b47fab…        2444  components/pydraughts/.github/workflows/codeql-analysis.yml
+  e49d516c624b7cbd…        1265  components/pydraughts/.github/workflows/tests.yml
+  0815695509314aa0…       13143  components/pydraughts/draughts/PDN.py
+  db1a2755b0bf5abe…         205  components/pydraughts/draughts/__init__.py
+  b04448637b2dc20e…        2208  components/pydraughts/draughts/ballots.py
+  52e859151e2eebe2…       12188  components/pydraughts/draughts/convert.py
+  2b0b1dcab7443341…        1252  components/pydraughts/draughts/engine.py
+  97d47822fedfab40…        3993  components/pydraughts/draughts/svg.py
+  caf4fb3a18dd7cab…       10229  components/pydraughts/draughts/tournament.py
+  4f2432ee3471f80c…         415  components/pydraughts/draughts/__pycache__/__init__.cpython-312.pyc
+  558d9efe63230b2d…         425  components/pydraughts/draughts/__pycache__/__init__.cpython-314.pyc
+  8416ea4bc4aea5ce…       13095  components/pydraughts/draughts/__pycache__/convert.cpython-312.pyc
+  f19aab232f130ff4…       16506  components/pydraughts/draughts/__pycache__/convert.cpython-314.pyc
+  1492f941918acf1a…      350063  components/pydraughts/draughts/ballot_files/11_english.json
+  5a836584498ddb05…      191861  components/pydraughts/draughts/ballot_files/11_italian.json
+  6b722bde38c34414…       17530  components/pydraughts/draughts/ballot_files/150russian_and_brazilian.json
+  768ad83100b6868e…        5225  components/pydraughts/draughts/ballot_files/2move_english.json
+  34c438370598cb2b…       21036  components/pydraughts/draughts/ballot_files/3move_english.json
+  3004daf6ce97b156…      104689  components/pydraughts/draughts/ballot_files/4move_english.json
+  9a3e6f341310c7df…      388564  components/pydraughts/draughts/ballot_files/5move_english.json
+  e3b0c44298fc1c14…           0  components/pydraughts/draughts/ballot_files/__init__.py
+  d1bb82c2d88c05a6…       95519  components/pydraughts/draughts/ballot_files/brazilian.json
+  fe5a1d43e728eb85…       96764  components/pydraughts/draughts/ballot_files/russian.json
+  e3b0c44298fc1c14…           0  components/pydraughts/draughts/core/__init__.py
+  44f8455646551f9f…        7155  components/pydraughts/draughts/core/board.py
+  67141e936a7348f7…        2662  components/pydraughts/draughts/core/board_initializer.py
+  b56a8e480f806b65…        3559  components/pydraughts/draughts/core/board_searcher.py
+  10ac018f2a54b7da…       36292  components/pydraughts/draughts/core/game.py
+  d675d0d5022d8613…       18975  components/pydraughts/draughts/core/move.py
+  4ae04dc80658518e…       29175  components/pydraughts/draughts/core/piece.py
+  8bd3a3e362c5599a…       19211  components/pydraughts/draughts/core/variant.py
+  dc16dd4f69ea059c…         178  components/pydraughts/draughts/core/__pycache__/__init__.cpython-312.pyc
+  3375fbcc4f5d3834…         180  components/pydraughts/draughts/core/__pycache__/__init__.cpython-314.pyc
+  2867ecd89ebce0a4…        9681  components/pydraughts/draughts/core/__pycache__/board.cpython-312.pyc
+  3922bc9095c08d5c…       12171  components/pydraughts/draughts/core/__pycache__/board.cpython-314.pyc
+  c203e31eaf0d0d88…        3913  components/pydraughts/draughts/core/__pycache__/board_initializer.cpython-312.pyc
+  133f026e6e2548d9…        4881  components/pydraughts/draughts/core/__pycache__/board_initializer.cpython-314.pyc
+  a83208ec27bdbb24…        6188  components/pydraughts/draughts/core/__pycache__/board_searcher.cpython-312.pyc
+  8ca43baf859ee61b…        7646  components/pydraughts/draughts/core/__pycache__/board_searcher.cpython-314.pyc
+  2201ddae1aa345c4…       34148  components/pydraughts/draughts/core/__pycache__/game.cpython-312.pyc
+  9beb8f8e642af023…       39597  components/pydraughts/draughts/core/__pycache__/game.cpython-314.pyc
+  d88fb30856f8f4c0…       17643  components/pydraughts/draughts/core/__pycache__/move.cpython-312.pyc
+  0c7e682f44786e10…       20666  components/pydraughts/draughts/core/__pycache__/move.cpython-314.pyc
+  04b6334ebe760a0e…       27053  components/pydraughts/draughts/core/__pycache__/piece.cpython-312.pyc
+  58ed2a980ba5d76e…       32673  components/pydraughts/draughts/core/__pycache__/piece.cpython-314.pyc
+  10428ed3d3791888…       20183  components/pydraughts/draughts/core/__pycache__/variant.cpython-312.pyc
+  d9d7f4e189bd648c…       23311  components/pydraughts/draughts/core/__pycache__/variant.cpython-314.pyc
+  e3b0c44298fc1c14…           0  components/pydraughts/draughts/engines/__init__.py
+  2021f88e8577c617…        6637  components/pydraughts/draughts/engines/checkerboard.py
+  c614fbc5bb56166b…        8960  components/pydraughts/draughts/engines/dxp.py
+  f31b72a10c3d0dbc…       10884  components/pydraughts/draughts/engines/hub.py
+  e3b0c44298fc1c14…           0  components/pydraughts/draughts/engines/checkerboard_extra/__init__.py
+  f3bea0f89c5bfe8c…        5769  components/pydraughts/draughts/engines/checkerboard_extra/engine_64.py
+  bb9203b358f836ed…        1433  components/pydraughts/draughts/engines/checkerboard_extra/engine_client.py
+  fdcbefdc94f38268…        5346  components/pydraughts/draughts/engines/checkerboard_extra/engine_server.py
+  cc08d7d641c26cac…        4405  components/pydraughts/draughts/engines/checkerboard_extra/get_checker_board.py
+  e3b0c44298fc1c14…           0  components/pydraughts/draughts/engines/dxp_communication/__init__.py
+  95511dda6ba85b19…        9121  components/pydraughts/draughts/engines/dxp_communication/dxp_classes.py
+  59f242af96cde020…        9906  components/pydraughts/draughts/engines/dxp_communication/dxp_communication.py
+  8b007f22d52eab6b…        9910  components/pydraughts/examples/board.svg
+  ba835cbe75596c52…         493  components/pydraughts/examples/engine_pondering.py
+  7c75a7d0b0021af7…        1111  components/pydraughts/other_licenses/ImparaAI checkers LICENSE
+  9402c009ab27f042…        1075  components/pydraughts/other_licenses/akalverboer DXC100_draughts_client LICENSE
+  b9246daa455508aa…        1073  components/pydraughts/other_licenses/fishnet LICENSE.txt
+  e3b0c44298fc1c14…           0  components/pydraughts/test_pydraughts/__init__.py
+  feab71f3c91d5f57…         141  components/pydraughts/test_pydraughts/conftest.py
+  3b2a018c9867db23…        1135  components/pydraughts/test_pydraughts/test_ambiguous_moves.py
+  033ffe651bef7314…        1050  components/pydraughts/test_pydraughts/test_ballots.py
+  106227d36208bd17…        1036  components/pydraughts/test_pydraughts/test_board.py
+  28778ad84887b0ac…        1809  components/pydraughts/test_pydraughts/test_convert.py
+  c20170c830bbf447…        2186  components/pydraughts/test_pydraughts/test_dxp_communication.py
+  b7e61f1e00f321da…       14070  components/pydraughts/test_pydraughts/test_engines.py
+  9f84d08c0e03dc12…        9238  components/pydraughts/test_pydraughts/test_game.py
+  66e6138a412e2b56…        2984  components/pydraughts/test_pydraughts/test_move.py
+  2ed1055290a1b966…        4156  components/pydraughts/test_pydraughts/test_pdn.py
+  f90bec72dd499cc8…         240  components/pydraughts/test_pydraughts/test_piece.py
+  5c0dbd619e1ba3a2…        3331  components/pydraughts/test_pydraughts/test_repr.py
+  481b15067ec2e942…       10177  components/pydraughts/test_pydraughts/test_svg.py
+  0c5b24902eeeaf48…         685  components/pydraughts/test_pydraughts/test_tournament.py
+  07f9e9f1cc80f158…        5798  components/pydraughts/test_pydraughts/test_variants.py
+  8454a2fc0174630c…          74  components/scrabble-engine/.gitignore
+  fdd19294fa95b65a…        1073  components/scrabble-engine/LICENSE
+  3ce33d7855bca549…          68  components/scrabble-engine/MANIFEST.in
+  7ea02152fffe420d…        5772  components/scrabble-engine/README.md
+  9180a5a2dc80f834…          23  components/scrabble-engine/setup.cfg
+  5df5e57a058c70d0…        1120  components/scrabble-engine/setup.py
+  8165d8a8ffce993d…         452  components/scrabble-engine/bin/recover_scrabble_game
+  ad6cd097cfadf8b3…          68  components/scrabble-engine/scrabble/__init__.py
+  4243aca74cecb87c…        3165  components/scrabble-engine/scrabble/config.py
+  820a26ec9ee366d0…     3125893  components/scrabble-engine/scrabble/dictionary.json
+  3dfe724a55b77169…       12996  components/scrabble-engine/scrabble/helpers.py
+  aebca539b54bb0b3…       18403  components/scrabble-engine/scrabble/main.py
+  486cb564281ce3ad…       18351  components/scrabble-engine/scrabble/tests/test_scrabble.py
+  ca456ee98c6fe8d1…        1439  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input1.json
+  49bc0580f4990619…        1470  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input10.json
+  e1c65ab1cb6c4826…        1488  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input11.json
+  56bb4523cfb46897…        1492  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input12.json
+  07cddc9e196bd122…        1495  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input13.json
+  e14610f4aa57145a…        1499  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input14.json
+  b31d900850acef69…        1502  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input15.json
+  95cc38da2d845a36…        1506  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input16.json
+  1cebfd698d0a3380…        1510  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input17.json
+  c1210a056f27a1b0…        1514  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input18.json
+  00847a6c2bb279ad…        1517  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input19.json
+  9a4de420d0fdd19d…        1441  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input2.json
+  119087336fb84d80…        1521  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input20.json
+  9a87284472825bbb…        1525  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input21.json
+  8ed94752391e7624…        1529  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input22.json
+  a11ccb6c09a40fc5…        1532  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input23.json
+  a469bddd3e80ca20…        1536  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input24.json
+  85aee0c82f5ce187…        1539  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input25.json
+  3d7873da8be6c269…        1543  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input26.json
+  cd07761629e192aa…        1546  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input27.json
+  88d13257d891530a…        1550  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input28.json
+  2eb516c7b538571a…        1554  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input29.json
+  98b40f27ab7cfa05…        1445  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input3.json
+  b5fbef0b4f26003e…        1558  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input30.json
+  971aa758deca2214…        1448  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input4.json
+  4e18eaea28345936…        1451  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input5.json
+  b838bba85179f139…        1455  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input6.json
+  9cb29427c23beb5d…        1459  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input7.json
+  16ec50d56edc582a…        1463  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input8.json
+  0b70cd2b8bedb860…        1466  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input9.json
+  4b7429ffe78a5d64…        1476  components/scrabble-engine/scrabble/tests/sample_input_files/word_block.json
+  01929fb78cd77115…        1467  dungon-opened/5150/5150.sln
+  e483a3fcba39cd71…        7238  dungon-opened/5150/5150/5150.csproj
+  1ed8f53a97954eb9…        1143  dungon-opened/5150/5150/5150.csproj.user
+  62c0eb8e09e6e4aa…         790  dungon-opened/5150/5150/App.config
+  3a8a499feca4b10a…         288  dungon-opened/5150/5150/App.xaml
+  249f570867ab2fa0…        2395  dungon-opened/5150/5150/App.xaml.cs
+  413ba592acabf5eb…         468  dungon-opened/5150/5150/MainPage.xaml
+  5be00620bf82ef9f…         480  dungon-opened/5150/5150/MainPage.xaml.cs
+  64097f17ef1fc07f…       10171  dungon-opened/5150/5150/Silverlight.js
+  2f9724d34cb0ba82…         673  dungon-opened/5150/5150/packages.config
+  c82865d692564299…        7680  dungon-opened/5150/5150/Bin/Debug/5150.dll
+  28622a382bc1b8fe…        1283  dungon-opened/5150/5150/Bin/Debug/5150.dll.CodeAnalysisLog.xml
+  62c0eb8e09e6e4aa…         790  dungon-opened/5150/5150/Bin/Debug/5150.dll.config
+  e3b0c44298fc1c14…           0  dungon-opened/5150/5150/Bin/Debug/5150.dll.lastcodeanalysissucceeded
+  45a3071a7cc68077…       19968  dungon-opened/5150/5150/Bin/Debug/5150.pdb
+  8af0c7822af622bd…      442642  dungon-opened/5150/5150/Bin/Debug/5150.xap
+  a3a74fa6ecd26727…         918  dungon-opened/5150/5150/Bin/Debug/AppManifest.xaml
+  bbe8e6ea81fd48bd…       21504  dungon-opened/5150/5150/Bin/Debug/GalaSoft.MvvmLight.Extras.dll
+  b7bf7f315cc295e3…       40448  dungon-opened/5150/5150/Bin/Debug/GalaSoft.MvvmLight.Extras.pdb
+  1b897e1caf0050d8…       36970  dungon-opened/5150/5150/Bin/Debug/GalaSoft.MvvmLight.Extras.xml
+  2752e3f3153ab418…       28160  dungon-opened/5150/5150/Bin/Debug/GalaSoft.MvvmLight.dll
+  1eafc231d33a8b61…       91648  dungon-opened/5150/5150/Bin/Debug/GalaSoft.MvvmLight.pdb
+  420cd974af017b6e…      107466  dungon-opened/5150/5150/Bin/Debug/GalaSoft.MvvmLight.xml
+  34005d6a80434542…       18112  dungon-opened/5150/5150/Bin/Debug/Microsoft.Practices.ServiceLocation.dll
+  94b5fa5546823fa1…       24064  dungon-opened/5150/5150/Bin/Debug/Microsoft.Practices.ServiceLocation.pdb
+  8da3d04ee8e5e146…       15978  dungon-opened/5150/5150/Bin/Debug/Microsoft.Practices.ServiceLocation.xml
+  cc3871a9fd592243…      416256  dungon-opened/5150/5150/Bin/Debug/Newtonsoft.Json.dll
+  b3538207d6960c1c…      464238  dungon-opened/5150/5150/Bin/Debug/Newtonsoft.Json.xml
+  2038fa65830ec3b5…       64904  dungon-opened/5150/5150/Bin/Debug/System.ComponentModel.DataAnnotations.dll
+  8a41a75734211917…       72784  dungon-opened/5150/5150/Bin/Debug/System.ComponentModel.DataAnnotations.xml
+  976c5679e9f30b14…       53856  dungon-opened/5150/5150/Bin/Debug/System.Windows.Interactivity.dll
+  f127cd7052dac535…        2829  dungon-opened/5150/5150/Bin/Debug/_5150TestPage.html
+  cd091a72943f9cf1…       17824  dungon-opened/5150/5150/Bin/Debug/ar/System.ComponentModel.DataAnnotations.resources.dll
+  1bd54c68a47d18c0…       17824  dungon-opened/5150/5150/Bin/Debug/bg/System.ComponentModel.DataAnnotations.resources.dll
+  1e9281494b256cae…       17824  dungon-opened/5150/5150/Bin/Debug/ca/System.ComponentModel.DataAnnotations.resources.dll
+  e164dd283dd3f3e6…       17824  dungon-opened/5150/5150/Bin/Debug/cs/System.ComponentModel.DataAnnotations.resources.dll
+  42d194fa3e31252e…       17824  dungon-opened/5150/5150/Bin/Debug/da/System.ComponentModel.DataAnnotations.resources.dll
+  80b68459c8fe708a…       18336  dungon-opened/5150/5150/Bin/Debug/de/System.ComponentModel.DataAnnotations.resources.dll
+  66da9a254a821be4…       17824  dungon-opened/5150/5150/Bin/Debug/el/System.ComponentModel.DataAnnotations.resources.dll
+  d6e87fd068d150e1…       17824  dungon-opened/5150/5150/Bin/Debug/es/System.ComponentModel.DataAnnotations.resources.dll
+  e31dec9c2460d724…       17824  dungon-opened/5150/5150/Bin/Debug/et/System.ComponentModel.DataAnnotations.resources.dll
+  970384508efcfd5b…       17824  dungon-opened/5150/5150/Bin/Debug/eu/System.ComponentModel.DataAnnotations.resources.dll
+  e7d8c3b570d92836…       17824  dungon-opened/5150/5150/Bin/Debug/fi/System.ComponentModel.DataAnnotations.resources.dll
+  11598f63053acc33…       18336  dungon-opened/5150/5150/Bin/Debug/fr/System.ComponentModel.DataAnnotations.resources.dll
+  4ff379ff5e123edf…       17824  dungon-opened/5150/5150/Bin/Debug/he/System.ComponentModel.DataAnnotations.resources.dll
+  a52666b1c2a18c93…       17824  dungon-opened/5150/5150/Bin/Debug/hr/System.ComponentModel.DataAnnotations.resources.dll
+  179c733a1b2d5bce…       17824  dungon-opened/5150/5150/Bin/Debug/hu/System.ComponentModel.DataAnnotations.resources.dll
+  e892a8e49e7578c2…       17824  dungon-opened/5150/5150/Bin/Debug/id/System.ComponentModel.DataAnnotations.resources.dll
+  a0dfc3d41858c1fa…       17824  dungon-opened/5150/5150/Bin/Debug/it/System.ComponentModel.DataAnnotations.resources.dll
+  06321c9dd9ad36fd…       18848  dungon-opened/5150/5150/Bin/Debug/ja/System.ComponentModel.DataAnnotations.resources.dll
+  ddff813392dbe999…       18336  dungon-opened/5150/5150/Bin/Debug/ko/System.ComponentModel.DataAnnotations.resources.dll
+  84eca22ae755aad9…       17824  dungon-opened/5150/5150/Bin/Debug/lt/System.ComponentModel.DataAnnotations.resources.dll
+  4b864fd623cd71cb…       17824  dungon-opened/5150/5150/Bin/Debug/lv/System.ComponentModel.DataAnnotations.resources.dll
+  f82eddf322d3ccf8…       17824  dungon-opened/5150/5150/Bin/Debug/ms/System.ComponentModel.DataAnnotations.resources.dll
+  d46fa9f4c21521f3…       17824  dungon-opened/5150/5150/Bin/Debug/nl/System.ComponentModel.DataAnnotations.resources.dll
+  6be3ab7694a831ab…       17824  dungon-opened/5150/5150/Bin/Debug/no/System.ComponentModel.DataAnnotations.resources.dll
+  3823eb6a7877a804…       17824  dungon-opened/5150/5150/Bin/Debug/pl/System.ComponentModel.DataAnnotations.resources.dll
+  c7472eadcf71547a…       17824  dungon-opened/5150/5150/Bin/Debug/pt/System.ComponentModel.DataAnnotations.resources.dll
+  eafba68e0cd376f3…       17824  dungon-opened/5150/5150/Bin/Debug/pt-BR/System.ComponentModel.DataAnnotations.resources.dll
+  f339d7603296d1c3…       17824  dungon-opened/5150/5150/Bin/Debug/ro/System.ComponentModel.DataAnnotations.resources.dll
+  c8b6cfd3f0d283ce…       19872  dungon-opened/5150/5150/Bin/Debug/ru/System.ComponentModel.DataAnnotations.resources.dll
+  1e509a6297b7e01b…       17824  dungon-opened/5150/5150/Bin/Debug/sk/System.ComponentModel.DataAnnotations.resources.dll
+  a9b66cbce68ef589…       17824  dungon-opened/5150/5150/Bin/Debug/sl/System.ComponentModel.DataAnnotations.resources.dll
+  9f12b978837ecc4f…       17824  dungon-opened/5150/5150/Bin/Debug/sr-Cyrl-CS/System.ComponentModel.DataAnnotations.resources.dll
+  25e10d508ba703c2…       17824  dungon-opened/5150/5150/Bin/Debug/sr-Latn-CS/System.ComponentModel.DataAnnotations.resources.dll
+  176e06c517c1b9f7…       17824  dungon-opened/5150/5150/Bin/Debug/sv/System.ComponentModel.DataAnnotations.resources.dll
+  652248fe0fc3743c…       18336  dungon-opened/5150/5150/Bin/Debug/th/System.ComponentModel.DataAnnotations.resources.dll
+  8135311350ba0483…       17824  dungon-opened/5150/5150/Bin/Debug/tr/System.ComponentModel.DataAnnotations.resources.dll
+  2227cd596f577caa…       17824  dungon-opened/5150/5150/Bin/Debug/uk/System.ComponentModel.DataAnnotations.resources.dll
+  d094c3c7517b3b31…       17824  dungon-opened/5150/5150/Bin/Debug/vi/System.ComponentModel.DataAnnotations.resources.dll
+  3707141a77ab4c8f…       17312  dungon-opened/5150/5150/Bin/Debug/zh-Hans/System.ComponentModel.DataAnnotations.resources.dll
+  f55b1a5e41b13eb4…       17312  dungon-opened/5150/5150/Bin/Debug/zh-Hant/System.ComponentModel.DataAnnotations.resources.dll
+  2984a26cbaad1cb3…      115805  dungon-opened/5150/5150/Content/bootstrap.css
+  429a4011dd11213d…       49496  dungon-opened/5150/5150/Content/bootstrap.css.map
+  c567912a3cf283a6…       95563  dungon-opened/5150/5150/Content/bootstrap.min.css
+  ee52a1e6cfe34d5c…       46100  dungon-opened/5150/5150/Content/bootstrap.min.css.map
+  16738e1c29c0a32c…         207  dungon-opened/5150/5150/Properties/AppManifest.xml
+  e9c9384b697a1c75…        1411  dungon-opened/5150/5150/Properties/AssemblyInfo.cs
+  b53ec027365d56df…       99695  dungon-opened/5150/5150/Scripts/bootstrap.js
+  18cb1c9a336ce8c6…       44826  dungon-opened/5150/5150/Scripts/bootstrap.min.js
+  bd9525ae0ca46eac…      162316  dungon-opened/5150/5150/Scripts/jquery-2.2.3.intellisense.js
+  95a5d6b46c9da70a…      258648  dungon-opened/5150/5150/Scripts/jquery-2.2.3.js
+  6b6de0d4db7876d1…       85659  dungon-opened/5150/5150/Scripts/jquery-2.2.3.min.js
+  ae4472edbc3dcc7b…      129698  dungon-opened/5150/5150/Scripts/jquery-2.2.3.min.map
+  1e59bd36bf53fda0…        8031  dungon-opened/5150/5150/obj/Debug/5150.csproj.FileListAbsolute.txt
+  7061e5b622f249a5…       29800  dungon-opened/5150/5150/obj/Debug/5150.csprojResolveAssemblyReference.cache
+  c82865d692564299…        7680  dungon-opened/5150/5150/obj/Debug/5150.dll
+  328f15ea770ae497…        1014  dungon-opened/5150/5150/obj/Debug/5150.g.resources
+  45a3071a7cc68077…       19968  dungon-opened/5150/5150/obj/Debug/5150.pdb
+  5a60c879b098df40…        1791  dungon-opened/5150/5150/obj/Debug/App.g.cs
+  86bb617b24009720…        1791  dungon-opened/5150/5150/obj/Debug/App.g.i.cs
+  def5fe0af917d843…       26074  dungon-opened/5150/5150/obj/Debug/DesignTimeResolveAssemblyReferences.cache
+  16f5faa52006cff8…        8428  dungon-opened/5150/5150/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+  85a77097448bfbc5…        1978  dungon-opened/5150/5150/obj/Debug/MainPage.g.cs
+  bd39ffb39ccfb3df…        1978  dungon-opened/5150/5150/obj/Debug/MainPage.g.i.cs
+  e3b0c44298fc1c14…           0  dungon-opened/5150/5150/obj/Debug/TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs
+  e3b0c44298fc1c14…           0  dungon-opened/5150/5150/obj/Debug/TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs
+  e3b0c44298fc1c14…           0  dungon-opened/5150/5150/obj/Debug/TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs
+  7f96e0e20ef7a511…        3454  dungon-opened/5150/5150/obj/Debug/XapCacheFile.xml
+  d901e23117a9af33…        8973  dungon-opened/5150/5150.Web/5150.Web.csproj
+  ed0d6bb93c6d4f33…        1484  dungon-opened/5150/5150.Web/5150.Web.csproj.user
+  5fbbda3d14e9d7a7…        2921  dungon-opened/5150/5150.Web/5150TestPage.aspx
+  cc2dc8ca051d4e92…        2856  dungon-opened/5150/5150.Web/5150TestPage.html
+  64097f17ef1fc07f…       10171  dungon-opened/5150/5150.Web/Silverlight.js
+  0fe759fddb135084…        1826  dungon-opened/5150/5150.Web/Web.config
+  654b82f387d85e2a…        1045  dungon-opened/5150/5150.Web/packages.config
+  8af0c7822af622bd…      442642  dungon-opened/5150/5150.Web/ClientBin/5150.xap
+  2984a26cbaad1cb3…      115805  dungon-opened/5150/5150.Web/Content/bootstrap.css
+  429a4011dd11213d…       49496  dungon-opened/5150/5150.Web/Content/bootstrap.css.map
+  c567912a3cf283a6…       95563  dungon-opened/5150/5150.Web/Content/bootstrap.min.css
+  ee52a1e6cfe34d5c…       46100  dungon-opened/5150/5150.Web/Content/bootstrap.min.css.map
+  0fa467cbe6eb6d2e…        1419  dungon-opened/5150/5150.Web/Properties/AssemblyInfo.cs
+  b53ec027365d56df…       99695  dungon-opened/5150/5150.Web/Scripts/bootstrap.js
+  18cb1c9a336ce8c6…       44826  dungon-opened/5150/5150.Web/Scripts/bootstrap.min.js
+  bd9525ae0ca46eac…      162316  dungon-opened/5150/5150.Web/Scripts/jquery-2.2.3.intellisense.js
+  95a5d6b46c9da70a…      258648  dungon-opened/5150/5150.Web/Scripts/jquery-2.2.3.js
+  6b6de0d4db7876d1…       85659  dungon-opened/5150/5150.Web/Scripts/jquery-2.2.3.min.js
+  ae4472edbc3dcc7b…      129698  dungon-opened/5150/5150.Web/Scripts/jquery-2.2.3.min.map
+  967b296bdf524716…        4096  dungon-opened/5150/5150.Web/bin/5150.Web.dll
+  28622a382bc1b8fe…        1283  dungon-opened/5150/5150.Web/bin/5150.Web.dll.CodeAnalysisLog.xml
+  0fe759fddb135084…        1826  dungon-opened/5150/5150.Web/bin/5150.Web.dll.config
+  e3b0c44298fc1c14…           0  dungon-opened/5150/5150.Web/bin/5150.Web.dll.lastcodeanalysissucceeded
+  52bb9eeb659aca22…        7680  dungon-opened/5150/5150.Web/bin/5150.Web.pdb
+  a1bf6c9e3820e83f…      621264  dungon-opened/5150/5150.Web/bin/EntityFramework.SqlServer.dll
+  772985d6b7588cf7…      154866  dungon-opened/5150/5150.Web/bin/EntityFramework.SqlServer.xml
+  ed6ebd749052f901…     5196496  dungon-opened/5150/5150.Web/bin/EntityFramework.dll
+  71106ae99d2b0a98…     3652961  dungon-opened/5150/5150.Web/bin/EntityFramework.xml
+  eb2af4e82070ef8a…       17920  dungon-opened/5150/5150.Web/bin/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened/5150/5150.Web/bin/GalaSoft.MvvmLight.Extras.pdb
+  df91ab2041d24a25…       27338  dungon-opened/5150/5150.Web/bin/GalaSoft.MvvmLight.Extras.xml
+  2b213a15fa2330bd…       13824  dungon-opened/5150/5150.Web/bin/GalaSoft.MvvmLight.Platform.dll
+  3f8c6429f7ebc4ad…       32256  dungon-opened/5150/5150.Web/bin/GalaSoft.MvvmLight.Platform.pdb
+  16e2e4334a02b8d7…       20175  dungon-opened/5150/5150.Web/bin/GalaSoft.MvvmLight.Platform.xml
+  77ddf6cf93536c2b…       29184  dungon-opened/5150/5150.Web/bin/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened/5150/5150.Web/bin/GalaSoft.MvvmLight.pdb
+  18ca1d3e692d6603…      101994  dungon-opened/5150/5150.Web/bin/GalaSoft.MvvmLight.xml
+  34005d6a80434542…       18112  dungon-opened/5150/5150.Web/bin/Microsoft.Practices.ServiceLocation.dll
+  94b5fa5546823fa1…       24064  dungon-opened/5150/5150.Web/bin/Microsoft.Practices.ServiceLocation.pdb
+  8da3d04ee8e5e146…       15978  dungon-opened/5150/5150.Web/bin/Microsoft.Practices.ServiceLocation.xml
+  df8ec2e0245829dd…      522752  dungon-opened/5150/5150.Web/bin/Newtonsoft.Json.dll
+  91818909a0b26948…      516075  dungon-opened/5150/5150.Web/bin/Newtonsoft.Json.xml
+  1c7fa94de5e72785…      185544  dungon-opened/5150/5150.Web/bin/System.Net.Http.Formatting.dll
+  116e0326645eba25…      192626  dungon-opened/5150/5150.Web/bin/System.Net.Http.Formatting.xml
+  acee4e07c74c6e0e…       82120  dungon-opened/5150/5150.Web/bin/System.Web.Http.WebHost.dll
+  2ca62d68aadeaa2f…       10367  dungon-opened/5150/5150.Web/bin/System.Web.Http.WebHost.xml
+  a47387c4a098df3a…      471240  dungon-opened/5150/5150.Web/bin/System.Web.Http.dll
+  fbb13eb7ae7c5d2e…      539657  dungon-opened/5150/5150.Web/bin/System.Web.Http.xml
+  93fbc59e4880afc9…       55904  dungon-opened/5150/5150.Web/bin/System.Windows.Interactivity.dll
+  cda38d96062af246…        3290  dungon-opened/5150/5150.Web/obj/Debug/5150.Web.csproj.FileListAbsolute.txt
+  ac9ed9f1a7a780c7…       97764  dungon-opened/5150/5150.Web/obj/Debug/5150.Web.csprojResolveAssemblyReference.cache
+  967b296bdf524716…        4096  dungon-opened/5150/5150.Web/obj/Debug/5150.Web.dll
+  52bb9eeb659aca22…        7680  dungon-opened/5150/5150.Web/obj/Debug/5150.Web.pdb
+  4f1a9d05de6cffe9…       17227  dungon-opened/5150/5150.Web/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+  e3b0c44298fc1c14…           0  dungon-opened/5150/5150.Web/obj/Debug/TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs
+  e3b0c44298fc1c14…           0  dungon-opened/5150/5150.Web/obj/Debug/TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs
+  e3b0c44298fc1c14…           0  dungon-opened/5150/5150.Web/obj/Debug/TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs
+  afe418da0aa97dd8…       21056  dungon-opened/5150/packages/CommonServiceLocator.1.3/CommonServiceLocator.1.3.nupkg
+  8da3d04ee8e5e146…       15978  dungon-opened/5150/packages/CommonServiceLocator.1.3/lib/portable-net4+sl5+netcore45+wpa81+wp8/Microsoft.Practices.ServiceLocation.XML
+  34005d6a80434542…       18112  dungon-opened/5150/packages/CommonServiceLocator.1.3/lib/portable-net4+sl5+netcore45+wpa81+wp8/Microsoft.Practices.ServiceLocation.dll
+  94b5fa5546823fa1…       24064  dungon-opened/5150/packages/CommonServiceLocator.1.3/lib/portable-net4+sl5+netcore45+wpa81+wp8/Microsoft.Practices.ServiceLocation.pdb
+  6ac8942e87647433…       14269  dungon-opened/5150/packages/CommonServiceLocator.Silverlight.1.0/CommonServiceLocator.Silverlight.1.0.nupkg
+  1d172c7fc73e2933…       26504  dungon-opened/5150/packages/CommonServiceLocator.Silverlight.1.0/lib/Microsoft.Practices.ServiceLocation.dll
+  9a678b24a8e4a229…     4255648  dungon-opened/5150/packages/EntityFramework.6.1.3/EntityFramework.6.1.3.nupkg
+  bee49b2d35a306d3…         209  dungon-opened/5150/packages/EntityFramework.6.1.3/content/App.config.transform
+  bee49b2d35a306d3…         209  dungon-opened/5150/packages/EntityFramework.6.1.3/content/Web.config.transform
+  c242bb34d37309de…      601808  dungon-opened/5150/packages/EntityFramework.6.1.3/lib/net40/EntityFramework.SqlServer.dll
+  f9e013dfb31f2b7e…      145441  dungon-opened/5150/packages/EntityFramework.6.1.3/lib/net40/EntityFramework.SqlServer.xml
+  e11b97ccc0c7b512…     4976848  dungon-opened/5150/packages/EntityFramework.6.1.3/lib/net40/EntityFramework.dll
+  1d2e87ae8f3b1034…     3229543  dungon-opened/5150/packages/EntityFramework.6.1.3/lib/net40/EntityFramework.xml
+  a1bf6c9e3820e83f…      621264  dungon-opened/5150/packages/EntityFramework.6.1.3/lib/net45/EntityFramework.SqlServer.dll
+  772985d6b7588cf7…      154866  dungon-opened/5150/packages/EntityFramework.6.1.3/lib/net45/EntityFramework.SqlServer.xml
+  ed6ebd749052f901…     5196496  dungon-opened/5150/packages/EntityFramework.6.1.3/lib/net45/EntityFramework.dll
+  71106ae99d2b0a98…     3652961  dungon-opened/5150/packages/EntityFramework.6.1.3/lib/net45/EntityFramework.xml
+  605753fb50c29334…       13512  dungon-opened/5150/packages/EntityFramework.6.1.3/tools/EntityFramework.PowerShell.Utility.dll
+  d51ee6ec2bd5553f…       50896  dungon-opened/5150/packages/EntityFramework.6.1.3/tools/EntityFramework.PowerShell.dll
+  e6c0ef8df2413dc6…       24844  dungon-opened/5150/packages/EntityFramework.6.1.3/tools/EntityFramework.psd1
+  b02d9022a2bb3fbe…       44290  dungon-opened/5150/packages/EntityFramework.6.1.3/tools/EntityFramework.psm1
+  ebfbc965f0aec39d…        1970  dungon-opened/5150/packages/EntityFramework.6.1.3/tools/about_EntityFramework.help.txt
+  b4be66954d00bb7f…       10032  dungon-opened/5150/packages/EntityFramework.6.1.3/tools/init.ps1
+  da2ed4bef8cf4e38…       10145  dungon-opened/5150/packages/EntityFramework.6.1.3/tools/install.ps1
+  d36071884086b10b…      540368  dungon-opened/5150/packages/EntityFramework.6.1.3/tools/migrate.exe
+  2916bf816fc1125c…        3193  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.5.2.3/Microsoft.AspNet.WebApi.5.2.3.nupkg
+  87598807a8289412…      188921  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.Client.5.2.3/Microsoft.AspNet.WebApi.Client.5.2.3.nupkg
+  1c7fa94de5e72785…      185544  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.Client.5.2.3/lib/net45/System.Net.Http.Formatting.dll
+  116e0326645eba25…      192626  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.Client.5.2.3/lib/net45/System.Net.Http.Formatting.xml
+  170552f6f38423a7…      151240  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.Client.5.2.3/lib/portable-wp8+netcore45+net45+wp81+wpa81/System.Net.Http.Formatting.dll
+  5f3309cb44db050e…      279955  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.Client.5.2.3/lib/portable-wp8+netcore45+net45+wp81+wpa81/System.Net.Http.Formatting.xml
+  c318c281b2b39629…      239426  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.Core.5.2.3/Microsoft.AspNet.WebApi.Core.5.2.3.nupkg
+  5868ed7e70c139ec…         485  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.Core.5.2.3/Content/web.config.transform
+  a47387c4a098df3a…      471240  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.Core.5.2.3/lib/net45/System.Web.Http.dll
+  fbb13eb7ae7c5d2e…      539657  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.Core.5.2.3/lib/net45/System.Web.Http.xml
+  1fadc0671b78bb26…       43077  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.WebHost.5.2.3/Microsoft.AspNet.WebApi.WebHost.5.2.3.nupkg
+  acee4e07c74c6e0e…       82120  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.WebHost.5.2.3/lib/net45/System.Web.Http.WebHost.dll
+  2ca62d68aadeaa2f…       10367  dungon-opened/5150/packages/Microsoft.AspNet.WebApi.WebHost.5.2.3/lib/net45/System.Web.Http.WebHost.xml
+  2060b1e8b40b3bba…      978163  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/MvvmLightLibs.5.3.0.0.nupkg
+  bbe8e6ea81fd48bd…       21504  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.Extras.dll
+  b7bf7f315cc295e3…       40448  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.Extras.pdb
+  1b897e1caf0050d8…       36970  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.Extras.xml
+  2752e3f3153ab418…       28160  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.dll
+  1eafc231d33a8b61…       91648  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.pdb
+  420cd974af017b6e…      107466  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.xml
+  976c5679e9f30b14…       53856  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/System.Windows.Interactivity.dll
+  df91ab2041d24a25…       27338  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Extras.XML
+  eb2af4e82070ef8a…       17920  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Extras.pdb
+  68462b9765599422…       95424  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Platform.XML
+  cfb9fc8d4cee655e…       41984  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Platform.dll
+  1bfa55136cf72e39…      101888  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Platform.pdb
+  18ca1d3e692d6603…      101994  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.XML
+  77ddf6cf93536c2b…       29184  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.pdb
+  27acc5613e80e4b4…       21504  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.Extras.dll
+  a3ade0482ec7835b…       40448  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.Extras.pdb
+  1ffcf902d24ded45…       37320  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.Extras.xml
+  73a80faca5d26f40…       27648  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.dll
+  30a2aca5d8909fef…       95744  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.pdb
+  5151df8fec6d47ea…      100545  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.xml
+  19c45eccb088bd94…       45056  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/System.Windows.Interactivity.dll
+  88a59d5795a7966c…       58082  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/System.Windows.Interactivity.xml
+  8e248e95e6dc6531…       22016  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.Extras.dll
+  ff4ee612a6bbd5bd…       40448  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.Extras.pdb
+  1ffcf902d24ded45…       37320  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.Extras.xml
+  60ffbd8a891acbe1…       28672  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.dll
+  07b0ebcbed0e9566…       95744  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.pdb
+  b59b59fc746988ed…      107866  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.xml
+  4aace8c8a330ae84…       39936  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/System.Windows.Interactivity.dll
+  9608c07302eff914…       62128  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/System.Windows.Interactivity.xml
+  eb2af4e82070ef8a…       17920  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Extras.pdb
+  df91ab2041d24a25…       27338  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Extras.xml
+  2b213a15fa2330bd…       13824  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Platform.dll
+  3f8c6429f7ebc4ad…       32256  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Platform.pdb
+  16e2e4334a02b8d7…       20175  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Platform.xml
+  77ddf6cf93536c2b…       29184  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.pdb
+  18ca1d3e692d6603…      101994  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.xml
+  93fbc59e4880afc9…       55904  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/System.Windows.Interactivity.dll
+  df91ab2041d24a25…       27338  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.Extras.XML
+  eb2af4e82070ef8a…       17920  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.Extras.pdb
+  18ca1d3e692d6603…      101994  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.XML
+  77ddf6cf93536c2b…       29184  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.pdb
+  eb2af4e82070ef8a…       17920  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Extras.pdb
+  df91ab2041d24a25…       27338  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Extras.xml
+  b92aebf666c35b42…       16384  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Platform.dll
+  050690f198e58d97…       30208  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Platform.pdb
+  fe09a471eaf3954c…        1248  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Platform.pri
+  93cd4dfd6d205c28…       11996  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Platform.xml
+  77ddf6cf93536c2b…       29184  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.pdb
+  18ca1d3e692d6603…      101994  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.xml
+  eb2af4e82070ef8a…       17920  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Extras.pdb
+  df91ab2041d24a25…       27338  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Extras.xml
+  b06f6af38b1ae88d…       16896  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Platform.dll
+  f3b62b36e9ac6a7c…       34304  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Platform.pdb
+  adb22cf5aa794f7f…       24617  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Platform.xml
+  77ddf6cf93536c2b…       29184  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.pdb
+  18ca1d3e692d6603…      101994  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.xml
+  c2f61fbbf20d0548…       53872  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/System.Windows.Interactivity.dll
+  eb2af4e82070ef8a…       17920  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Extras.pdb
+  df91ab2041d24a25…       27338  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Extras.xml
+  648ebe5cc66767b8…       16896  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Platform.dll
+  8ef458a3a13a98f5…       34304  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Platform.pdb
+  18d54f0ed452e0da…       24617  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Platform.xml
+  77ddf6cf93536c2b…       29184  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.pdb
+  18ca1d3e692d6603…      101994  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.xml
+  c2f61fbbf20d0548…       53872  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/System.Windows.Interactivity.dll
+  df91ab2041d24a25…       27338  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Extras.XML
+  eb2af4e82070ef8a…       17920  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Extras.pdb
+  93cd4dfd6d205c28…       11996  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Platform.XML
+  22807d7104ff7211…       16384  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Platform.dll
+  3cb4b35accfdbd47…       30208  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Platform.pdb
+  c10dd1623fec4d47…        1248  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Platform.pri
+  18ca1d3e692d6603…      101994  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.XML
+  77ddf6cf93536c2b…       29184  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.pdb
+  df91ab2041d24a25…       27338  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.Extras.XML
+  eb2af4e82070ef8a…       17920  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.Extras.pdb
+  742bb2e2835fec93…      149118  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.Platform.XML
+  55820603f8a4095d…       57856  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.Platform.dll
+  18ca1d3e692d6603…      101994  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.XML
+  77ddf6cf93536c2b…       29184  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.pdb
+  210e42a1bad09281…     1368174  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/Newtonsoft.Json.8.0.3.nupkg
+  1d8759a72c5b9f51…      480768  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/net20/Newtonsoft.Json.dll
+  b358f1ae899e1797…      554249  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/net20/Newtonsoft.Json.xml
+  d472daa2bb20b45a…      444416  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/net35/Newtonsoft.Json.dll
+  c052a3dc7221eab9…      497151  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/net35/Newtonsoft.Json.xml
+  820bb4ae31fd1b7e…      485888  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/net40/Newtonsoft.Json.dll
+  da15aab2c3053ead…      516075  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/net40/Newtonsoft.Json.xml
+  df8ec2e0245829dd…      522752  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/net45/Newtonsoft.Json.dll
+  91818909a0b26948…      516075  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/net45/Newtonsoft.Json.xml
+  cc3871a9fd592243…      416256  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/portable-net40+sl5+wp80+win8+wpa81/Newtonsoft.Json.dll
+  b3538207d6960c1c…      464238  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/portable-net40+sl5+wp80+win8+wpa81/Newtonsoft.Json.xml
+  c8c13e2db6f5130e…      464896  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/portable-net45+wp80+win8+wpa81+dnxcore50/Newtonsoft.Json.dll
+  4e086a1cea0e39b2…      485898  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/lib/portable-net45+wp80+win8+wpa81+dnxcore50/Newtonsoft.Json.xml
+  2b234fadb1ce85ba…        3852  dungon-opened/5150/packages/Newtonsoft.Json.8.0.3/tools/install.ps1
+  3172c4c6d9533055…        5534  dungon-opened/5150/packages/Silverlight.js.5.1.20125.0/Silverlight.js.5.1.20125.0.nupkg
+  64097f17ef1fc07f…       10171  dungon-opened/5150/packages/Silverlight.js.5.1.20125.0/content/Silverlight.js
+  7d62ced7b38d0104…       99451  dungon-opened/5150/packages/bootstrap.4.0.0-alpha2/bootstrap.4.0.0-alpha2.nupkg
+  2984a26cbaad1cb3…      115805  dungon-opened/5150/packages/bootstrap.4.0.0-alpha2/content/Content/bootstrap.css
+  429a4011dd11213d…       49496  dungon-opened/5150/packages/bootstrap.4.0.0-alpha2/content/Content/bootstrap.css.map
+  c567912a3cf283a6…       95563  dungon-opened/5150/packages/bootstrap.4.0.0-alpha2/content/Content/bootstrap.min.css
+  ee52a1e6cfe34d5c…       46100  dungon-opened/5150/packages/bootstrap.4.0.0-alpha2/content/Content/bootstrap.min.css.map
+  b53ec027365d56df…       99695  dungon-opened/5150/packages/bootstrap.4.0.0-alpha2/content/Scripts/bootstrap.js
+  18cb1c9a336ce8c6…       44826  dungon-opened/5150/packages/bootstrap.4.0.0-alpha2/content/Scripts/bootstrap.min.js
+  6621a92fc06e84da…      229001  dungon-opened/5150/packages/jQuery.2.2.3/jQuery.2.2.3.nupkg
+  565b495fcf5a1224…      254827  dungon-opened/5150/packages/jQuery.2.2.3/Content/Scripts/jquery-2.2.3-vsdoc.js
+  95a5d6b46c9da70a…      258648  dungon-opened/5150/packages/jQuery.2.2.3/Content/Scripts/jquery-2.2.3.js
+  6b6de0d4db7876d1…       85659  dungon-opened/5150/packages/jQuery.2.2.3/Content/Scripts/jquery-2.2.3.min.js
+  ae4472edbc3dcc7b…      129698  dungon-opened/5150/packages/jQuery.2.2.3/Content/Scripts/jquery-2.2.3.min.map
+  65404897a34b174a…        4001  dungon-opened/5150/packages/jQuery.2.2.3/Tools/common.ps1
+  575282cf016cb61d…        1332  dungon-opened/5150/packages/jQuery.2.2.3/Tools/install.ps1
+  bd9525ae0ca46eac…      162316  dungon-opened/5150/packages/jQuery.2.2.3/Tools/jquery-2.2.3.intellisense.js
+  38e8596c14f131d9…        1546  dungon-opened/5150/packages/jQuery.2.2.3/Tools/uninstall.ps1
+  fbeffe95b89bc4cd…         995  dungon-opened/po980s/po980s.sln
+  b6e2874c98fe12c2…          37  dungon-opened/po980s/po980s/Class1.vb
+  8eecbf319b859dc9…        4391  dungon-opened/po980s/po980s/po980s.vbproj
+  885ca2ca3ff3dbd4…         378  dungon-opened/po980s/po980s/project.json
+  7f2fc4589baccca6…      574022  dungon-opened/po980s/po980s/project.lock.json
+  e11a6471780a1a4b…        1047  dungon-opened/po980s/po980s/My Project/AssemblyInfo.vb
+  ba116ec2be6d67ab…        4096  dungon-opened/po980s/po980s/bin/Debug/po980s.dll
+  28622a382bc1b8fe…        1283  dungon-opened/po980s/po980s/bin/Debug/po980s.dll.CodeAnalysisLog.xml
+  e3b0c44298fc1c14…           0  dungon-opened/po980s/po980s/bin/Debug/po980s.dll.lastcodeanalysissucceeded
+  6bf253396c112f88…        7680  dungon-opened/po980s/po980s/bin/Debug/po980s.pdb
+  b0b7ad5863675443…         114  dungon-opened/po980s/po980s/bin/Debug/po980s.xml
+  ef58947b830dbf95…       28587  dungon-opened/po980s/po980s/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+  ba116ec2be6d67ab…        4096  dungon-opened/po980s/po980s/obj/Debug/po980s.dll
+  6bf253396c112f88…        7680  dungon-opened/po980s/po980s/obj/Debug/po980s.pdb
+  514efe123ac3d5c7…         880  dungon-opened/po980s/po980s/obj/Debug/po980s.vbproj.FileListAbsolute.txt
+  848878e6bbe78820…      218239  dungon-opened/po980s/po980s/obj/Debug/po980s.vbprojResolveAssemblyReference.cache
+  b0b7ad5863675443…         114  dungon-opened/po980s/po980s/obj/Debug/po980s.xml
+  01929fb78cd77115…        1467  dungon-opened-nested/5150/5150.sln
+  e483a3fcba39cd71…        7238  dungon-opened-nested/5150/5150/5150.csproj
+  1ed8f53a97954eb9…        1143  dungon-opened-nested/5150/5150/5150.csproj.user
+  62c0eb8e09e6e4aa…         790  dungon-opened-nested/5150/5150/App.config
+  3a8a499feca4b10a…         288  dungon-opened-nested/5150/5150/App.xaml
+  249f570867ab2fa0…        2395  dungon-opened-nested/5150/5150/App.xaml.cs
+  413ba592acabf5eb…         468  dungon-opened-nested/5150/5150/MainPage.xaml
+  5be00620bf82ef9f…         480  dungon-opened-nested/5150/5150/MainPage.xaml.cs
+  64097f17ef1fc07f…       10171  dungon-opened-nested/5150/5150/Silverlight.js
+  2f9724d34cb0ba82…         673  dungon-opened-nested/5150/5150/packages.config
+  c82865d692564299…        7680  dungon-opened-nested/5150/5150/Bin/Debug/5150.dll
+  28622a382bc1b8fe…        1283  dungon-opened-nested/5150/5150/Bin/Debug/5150.dll.CodeAnalysisLog.xml
+  62c0eb8e09e6e4aa…         790  dungon-opened-nested/5150/5150/Bin/Debug/5150.dll.config
+  e3b0c44298fc1c14…           0  dungon-opened-nested/5150/5150/Bin/Debug/5150.dll.lastcodeanalysissucceeded
+  45a3071a7cc68077…       19968  dungon-opened-nested/5150/5150/Bin/Debug/5150.pdb
+  8af0c7822af622bd…      442642  dungon-opened-nested/5150/5150/Bin/Debug/5150.xap
+  a3a74fa6ecd26727…         918  dungon-opened-nested/5150/5150/Bin/Debug/AppManifest.xaml
+  bbe8e6ea81fd48bd…       21504  dungon-opened-nested/5150/5150/Bin/Debug/GalaSoft.MvvmLight.Extras.dll
+  b7bf7f315cc295e3…       40448  dungon-opened-nested/5150/5150/Bin/Debug/GalaSoft.MvvmLight.Extras.pdb
+  1b897e1caf0050d8…       36970  dungon-opened-nested/5150/5150/Bin/Debug/GalaSoft.MvvmLight.Extras.xml
+  2752e3f3153ab418…       28160  dungon-opened-nested/5150/5150/Bin/Debug/GalaSoft.MvvmLight.dll
+  1eafc231d33a8b61…       91648  dungon-opened-nested/5150/5150/Bin/Debug/GalaSoft.MvvmLight.pdb
+  420cd974af017b6e…      107466  dungon-opened-nested/5150/5150/Bin/Debug/GalaSoft.MvvmLight.xml
+  34005d6a80434542…       18112  dungon-opened-nested/5150/5150/Bin/Debug/Microsoft.Practices.ServiceLocation.dll
+  94b5fa5546823fa1…       24064  dungon-opened-nested/5150/5150/Bin/Debug/Microsoft.Practices.ServiceLocation.pdb
+  8da3d04ee8e5e146…       15978  dungon-opened-nested/5150/5150/Bin/Debug/Microsoft.Practices.ServiceLocation.xml
+  cc3871a9fd592243…      416256  dungon-opened-nested/5150/5150/Bin/Debug/Newtonsoft.Json.dll
+  b3538207d6960c1c…      464238  dungon-opened-nested/5150/5150/Bin/Debug/Newtonsoft.Json.xml
+  2038fa65830ec3b5…       64904  dungon-opened-nested/5150/5150/Bin/Debug/System.ComponentModel.DataAnnotations.dll
+  8a41a75734211917…       72784  dungon-opened-nested/5150/5150/Bin/Debug/System.ComponentModel.DataAnnotations.xml
+  976c5679e9f30b14…       53856  dungon-opened-nested/5150/5150/Bin/Debug/System.Windows.Interactivity.dll
+  f127cd7052dac535…        2829  dungon-opened-nested/5150/5150/Bin/Debug/_5150TestPage.html
+  cd091a72943f9cf1…       17824  dungon-opened-nested/5150/5150/Bin/Debug/ar/System.ComponentModel.DataAnnotations.resources.dll
+  1bd54c68a47d18c0…       17824  dungon-opened-nested/5150/5150/Bin/Debug/bg/System.ComponentModel.DataAnnotations.resources.dll
+  1e9281494b256cae…       17824  dungon-opened-nested/5150/5150/Bin/Debug/ca/System.ComponentModel.DataAnnotations.resources.dll
+  e164dd283dd3f3e6…       17824  dungon-opened-nested/5150/5150/Bin/Debug/cs/System.ComponentModel.DataAnnotations.resources.dll
+  42d194fa3e31252e…       17824  dungon-opened-nested/5150/5150/Bin/Debug/da/System.ComponentModel.DataAnnotations.resources.dll
+  80b68459c8fe708a…       18336  dungon-opened-nested/5150/5150/Bin/Debug/de/System.ComponentModel.DataAnnotations.resources.dll
+  66da9a254a821be4…       17824  dungon-opened-nested/5150/5150/Bin/Debug/el/System.ComponentModel.DataAnnotations.resources.dll
+  d6e87fd068d150e1…       17824  dungon-opened-nested/5150/5150/Bin/Debug/es/System.ComponentModel.DataAnnotations.resources.dll
+  e31dec9c2460d724…       17824  dungon-opened-nested/5150/5150/Bin/Debug/et/System.ComponentModel.DataAnnotations.resources.dll
+  970384508efcfd5b…       17824  dungon-opened-nested/5150/5150/Bin/Debug/eu/System.ComponentModel.DataAnnotations.resources.dll
+  e7d8c3b570d92836…       17824  dungon-opened-nested/5150/5150/Bin/Debug/fi/System.ComponentModel.DataAnnotations.resources.dll
+  11598f63053acc33…       18336  dungon-opened-nested/5150/5150/Bin/Debug/fr/System.ComponentModel.DataAnnotations.resources.dll
+  4ff379ff5e123edf…       17824  dungon-opened-nested/5150/5150/Bin/Debug/he/System.ComponentModel.DataAnnotations.resources.dll
+  a52666b1c2a18c93…       17824  dungon-opened-nested/5150/5150/Bin/Debug/hr/System.ComponentModel.DataAnnotations.resources.dll
+  179c733a1b2d5bce…       17824  dungon-opened-nested/5150/5150/Bin/Debug/hu/System.ComponentModel.DataAnnotations.resources.dll
+  e892a8e49e7578c2…       17824  dungon-opened-nested/5150/5150/Bin/Debug/id/System.ComponentModel.DataAnnotations.resources.dll
+  a0dfc3d41858c1fa…       17824  dungon-opened-nested/5150/5150/Bin/Debug/it/System.ComponentModel.DataAnnotations.resources.dll
+  06321c9dd9ad36fd…       18848  dungon-opened-nested/5150/5150/Bin/Debug/ja/System.ComponentModel.DataAnnotations.resources.dll
+  ddff813392dbe999…       18336  dungon-opened-nested/5150/5150/Bin/Debug/ko/System.ComponentModel.DataAnnotations.resources.dll
+  84eca22ae755aad9…       17824  dungon-opened-nested/5150/5150/Bin/Debug/lt/System.ComponentModel.DataAnnotations.resources.dll
+  4b864fd623cd71cb…       17824  dungon-opened-nested/5150/5150/Bin/Debug/lv/System.ComponentModel.DataAnnotations.resources.dll
+  f82eddf322d3ccf8…       17824  dungon-opened-nested/5150/5150/Bin/Debug/ms/System.ComponentModel.DataAnnotations.resources.dll
+  d46fa9f4c21521f3…       17824  dungon-opened-nested/5150/5150/Bin/Debug/nl/System.ComponentModel.DataAnnotations.resources.dll
+  6be3ab7694a831ab…       17824  dungon-opened-nested/5150/5150/Bin/Debug/no/System.ComponentModel.DataAnnotations.resources.dll
+  3823eb6a7877a804…       17824  dungon-opened-nested/5150/5150/Bin/Debug/pl/System.ComponentModel.DataAnnotations.resources.dll
+  c7472eadcf71547a…       17824  dungon-opened-nested/5150/5150/Bin/Debug/pt/System.ComponentModel.DataAnnotations.resources.dll
+  eafba68e0cd376f3…       17824  dungon-opened-nested/5150/5150/Bin/Debug/pt-BR/System.ComponentModel.DataAnnotations.resources.dll
+  f339d7603296d1c3…       17824  dungon-opened-nested/5150/5150/Bin/Debug/ro/System.ComponentModel.DataAnnotations.resources.dll
+  c8b6cfd3f0d283ce…       19872  dungon-opened-nested/5150/5150/Bin/Debug/ru/System.ComponentModel.DataAnnotations.resources.dll
+  1e509a6297b7e01b…       17824  dungon-opened-nested/5150/5150/Bin/Debug/sk/System.ComponentModel.DataAnnotations.resources.dll
+  a9b66cbce68ef589…       17824  dungon-opened-nested/5150/5150/Bin/Debug/sl/System.ComponentModel.DataAnnotations.resources.dll
+  9f12b978837ecc4f…       17824  dungon-opened-nested/5150/5150/Bin/Debug/sr-Cyrl-CS/System.ComponentModel.DataAnnotations.resources.dll
+  25e10d508ba703c2…       17824  dungon-opened-nested/5150/5150/Bin/Debug/sr-Latn-CS/System.ComponentModel.DataAnnotations.resources.dll
+  176e06c517c1b9f7…       17824  dungon-opened-nested/5150/5150/Bin/Debug/sv/System.ComponentModel.DataAnnotations.resources.dll
+  652248fe0fc3743c…       18336  dungon-opened-nested/5150/5150/Bin/Debug/th/System.ComponentModel.DataAnnotations.resources.dll
+  8135311350ba0483…       17824  dungon-opened-nested/5150/5150/Bin/Debug/tr/System.ComponentModel.DataAnnotations.resources.dll
+  2227cd596f577caa…       17824  dungon-opened-nested/5150/5150/Bin/Debug/uk/System.ComponentModel.DataAnnotations.resources.dll
+  d094c3c7517b3b31…       17824  dungon-opened-nested/5150/5150/Bin/Debug/vi/System.ComponentModel.DataAnnotations.resources.dll
+  3707141a77ab4c8f…       17312  dungon-opened-nested/5150/5150/Bin/Debug/zh-Hans/System.ComponentModel.DataAnnotations.resources.dll
+  f55b1a5e41b13eb4…       17312  dungon-opened-nested/5150/5150/Bin/Debug/zh-Hant/System.ComponentModel.DataAnnotations.resources.dll
+  2984a26cbaad1cb3…      115805  dungon-opened-nested/5150/5150/Content/bootstrap.css
+  429a4011dd11213d…       49496  dungon-opened-nested/5150/5150/Content/bootstrap.css.map
+  c567912a3cf283a6…       95563  dungon-opened-nested/5150/5150/Content/bootstrap.min.css
+  ee52a1e6cfe34d5c…       46100  dungon-opened-nested/5150/5150/Content/bootstrap.min.css.map
+  16738e1c29c0a32c…         207  dungon-opened-nested/5150/5150/Properties/AppManifest.xml
+  e9c9384b697a1c75…        1411  dungon-opened-nested/5150/5150/Properties/AssemblyInfo.cs
+  b53ec027365d56df…       99695  dungon-opened-nested/5150/5150/Scripts/bootstrap.js
+  18cb1c9a336ce8c6…       44826  dungon-opened-nested/5150/5150/Scripts/bootstrap.min.js
+  bd9525ae0ca46eac…      162316  dungon-opened-nested/5150/5150/Scripts/jquery-2.2.3.intellisense.js
+  95a5d6b46c9da70a…      258648  dungon-opened-nested/5150/5150/Scripts/jquery-2.2.3.js
+  6b6de0d4db7876d1…       85659  dungon-opened-nested/5150/5150/Scripts/jquery-2.2.3.min.js
+  ae4472edbc3dcc7b…      129698  dungon-opened-nested/5150/5150/Scripts/jquery-2.2.3.min.map
+  1e59bd36bf53fda0…        8031  dungon-opened-nested/5150/5150/obj/Debug/5150.csproj.FileListAbsolute.txt
+  7061e5b622f249a5…       29800  dungon-opened-nested/5150/5150/obj/Debug/5150.csprojResolveAssemblyReference.cache
+  c82865d692564299…        7680  dungon-opened-nested/5150/5150/obj/Debug/5150.dll
+  328f15ea770ae497…        1014  dungon-opened-nested/5150/5150/obj/Debug/5150.g.resources
+  45a3071a7cc68077…       19968  dungon-opened-nested/5150/5150/obj/Debug/5150.pdb
+  5a60c879b098df40…        1791  dungon-opened-nested/5150/5150/obj/Debug/App.g.cs
+  86bb617b24009720…        1791  dungon-opened-nested/5150/5150/obj/Debug/App.g.i.cs
+  def5fe0af917d843…       26074  dungon-opened-nested/5150/5150/obj/Debug/DesignTimeResolveAssemblyReferences.cache
+  16f5faa52006cff8…        8428  dungon-opened-nested/5150/5150/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+  85a77097448bfbc5…        1978  dungon-opened-nested/5150/5150/obj/Debug/MainPage.g.cs
+  bd39ffb39ccfb3df…        1978  dungon-opened-nested/5150/5150/obj/Debug/MainPage.g.i.cs
+  e3b0c44298fc1c14…           0  dungon-opened-nested/5150/5150/obj/Debug/TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs
+  e3b0c44298fc1c14…           0  dungon-opened-nested/5150/5150/obj/Debug/TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs
+  e3b0c44298fc1c14…           0  dungon-opened-nested/5150/5150/obj/Debug/TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs
+  7f96e0e20ef7a511…        3454  dungon-opened-nested/5150/5150/obj/Debug/XapCacheFile.xml
+  d901e23117a9af33…        8973  dungon-opened-nested/5150/5150.Web/5150.Web.csproj
+  ed0d6bb93c6d4f33…        1484  dungon-opened-nested/5150/5150.Web/5150.Web.csproj.user
+  5fbbda3d14e9d7a7…        2921  dungon-opened-nested/5150/5150.Web/5150TestPage.aspx
+  cc2dc8ca051d4e92…        2856  dungon-opened-nested/5150/5150.Web/5150TestPage.html
+  64097f17ef1fc07f…       10171  dungon-opened-nested/5150/5150.Web/Silverlight.js
+  0fe759fddb135084…        1826  dungon-opened-nested/5150/5150.Web/Web.config
+  654b82f387d85e2a…        1045  dungon-opened-nested/5150/5150.Web/packages.config
+  8af0c7822af622bd…      442642  dungon-opened-nested/5150/5150.Web/ClientBin/5150.xap
+  2984a26cbaad1cb3…      115805  dungon-opened-nested/5150/5150.Web/Content/bootstrap.css
+  429a4011dd11213d…       49496  dungon-opened-nested/5150/5150.Web/Content/bootstrap.css.map
+  c567912a3cf283a6…       95563  dungon-opened-nested/5150/5150.Web/Content/bootstrap.min.css
+  ee52a1e6cfe34d5c…       46100  dungon-opened-nested/5150/5150.Web/Content/bootstrap.min.css.map
+  0fa467cbe6eb6d2e…        1419  dungon-opened-nested/5150/5150.Web/Properties/AssemblyInfo.cs
+  b53ec027365d56df…       99695  dungon-opened-nested/5150/5150.Web/Scripts/bootstrap.js
+  18cb1c9a336ce8c6…       44826  dungon-opened-nested/5150/5150.Web/Scripts/bootstrap.min.js
+  bd9525ae0ca46eac…      162316  dungon-opened-nested/5150/5150.Web/Scripts/jquery-2.2.3.intellisense.js
+  95a5d6b46c9da70a…      258648  dungon-opened-nested/5150/5150.Web/Scripts/jquery-2.2.3.js
+  6b6de0d4db7876d1…       85659  dungon-opened-nested/5150/5150.Web/Scripts/jquery-2.2.3.min.js
+  ae4472edbc3dcc7b…      129698  dungon-opened-nested/5150/5150.Web/Scripts/jquery-2.2.3.min.map
+  967b296bdf524716…        4096  dungon-opened-nested/5150/5150.Web/bin/5150.Web.dll
+  28622a382bc1b8fe…        1283  dungon-opened-nested/5150/5150.Web/bin/5150.Web.dll.CodeAnalysisLog.xml
+  0fe759fddb135084…        1826  dungon-opened-nested/5150/5150.Web/bin/5150.Web.dll.config
+  e3b0c44298fc1c14…           0  dungon-opened-nested/5150/5150.Web/bin/5150.Web.dll.lastcodeanalysissucceeded
+  52bb9eeb659aca22…        7680  dungon-opened-nested/5150/5150.Web/bin/5150.Web.pdb
+  a1bf6c9e3820e83f…      621264  dungon-opened-nested/5150/5150.Web/bin/EntityFramework.SqlServer.dll
+  772985d6b7588cf7…      154866  dungon-opened-nested/5150/5150.Web/bin/EntityFramework.SqlServer.xml
+  ed6ebd749052f901…     5196496  dungon-opened-nested/5150/5150.Web/bin/EntityFramework.dll
+  71106ae99d2b0a98…     3652961  dungon-opened-nested/5150/5150.Web/bin/EntityFramework.xml
+  eb2af4e82070ef8a…       17920  dungon-opened-nested/5150/5150.Web/bin/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened-nested/5150/5150.Web/bin/GalaSoft.MvvmLight.Extras.pdb
+  df91ab2041d24a25…       27338  dungon-opened-nested/5150/5150.Web/bin/GalaSoft.MvvmLight.Extras.xml
+  2b213a15fa2330bd…       13824  dungon-opened-nested/5150/5150.Web/bin/GalaSoft.MvvmLight.Platform.dll
+  3f8c6429f7ebc4ad…       32256  dungon-opened-nested/5150/5150.Web/bin/GalaSoft.MvvmLight.Platform.pdb
+  16e2e4334a02b8d7…       20175  dungon-opened-nested/5150/5150.Web/bin/GalaSoft.MvvmLight.Platform.xml
+  77ddf6cf93536c2b…       29184  dungon-opened-nested/5150/5150.Web/bin/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened-nested/5150/5150.Web/bin/GalaSoft.MvvmLight.pdb
+  18ca1d3e692d6603…      101994  dungon-opened-nested/5150/5150.Web/bin/GalaSoft.MvvmLight.xml
+  34005d6a80434542…       18112  dungon-opened-nested/5150/5150.Web/bin/Microsoft.Practices.ServiceLocation.dll
+  94b5fa5546823fa1…       24064  dungon-opened-nested/5150/5150.Web/bin/Microsoft.Practices.ServiceLocation.pdb
+  8da3d04ee8e5e146…       15978  dungon-opened-nested/5150/5150.Web/bin/Microsoft.Practices.ServiceLocation.xml
+  df8ec2e0245829dd…      522752  dungon-opened-nested/5150/5150.Web/bin/Newtonsoft.Json.dll
+  91818909a0b26948…      516075  dungon-opened-nested/5150/5150.Web/bin/Newtonsoft.Json.xml
+  1c7fa94de5e72785…      185544  dungon-opened-nested/5150/5150.Web/bin/System.Net.Http.Formatting.dll
+  116e0326645eba25…      192626  dungon-opened-nested/5150/5150.Web/bin/System.Net.Http.Formatting.xml
+  acee4e07c74c6e0e…       82120  dungon-opened-nested/5150/5150.Web/bin/System.Web.Http.WebHost.dll
+  2ca62d68aadeaa2f…       10367  dungon-opened-nested/5150/5150.Web/bin/System.Web.Http.WebHost.xml
+  a47387c4a098df3a…      471240  dungon-opened-nested/5150/5150.Web/bin/System.Web.Http.dll
+  fbb13eb7ae7c5d2e…      539657  dungon-opened-nested/5150/5150.Web/bin/System.Web.Http.xml
+  93fbc59e4880afc9…       55904  dungon-opened-nested/5150/5150.Web/bin/System.Windows.Interactivity.dll
+  cda38d96062af246…        3290  dungon-opened-nested/5150/5150.Web/obj/Debug/5150.Web.csproj.FileListAbsolute.txt
+  ac9ed9f1a7a780c7…       97764  dungon-opened-nested/5150/5150.Web/obj/Debug/5150.Web.csprojResolveAssemblyReference.cache
+  967b296bdf524716…        4096  dungon-opened-nested/5150/5150.Web/obj/Debug/5150.Web.dll
+  52bb9eeb659aca22…        7680  dungon-opened-nested/5150/5150.Web/obj/Debug/5150.Web.pdb
+  4f1a9d05de6cffe9…       17227  dungon-opened-nested/5150/5150.Web/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+  e3b0c44298fc1c14…           0  dungon-opened-nested/5150/5150.Web/obj/Debug/TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs
+  e3b0c44298fc1c14…           0  dungon-opened-nested/5150/5150.Web/obj/Debug/TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs
+  e3b0c44298fc1c14…           0  dungon-opened-nested/5150/5150.Web/obj/Debug/TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs
+  afe418da0aa97dd8…       21056  dungon-opened-nested/5150/packages/CommonServiceLocator.1.3/CommonServiceLocator.1.3.nupkg
+  8da3d04ee8e5e146…       15978  dungon-opened-nested/5150/packages/CommonServiceLocator.1.3/lib/portable-net4+sl5+netcore45+wpa81+wp8/Microsoft.Practices.ServiceLocation.XML
+  34005d6a80434542…       18112  dungon-opened-nested/5150/packages/CommonServiceLocator.1.3/lib/portable-net4+sl5+netcore45+wpa81+wp8/Microsoft.Practices.ServiceLocation.dll
+  94b5fa5546823fa1…       24064  dungon-opened-nested/5150/packages/CommonServiceLocator.1.3/lib/portable-net4+sl5+netcore45+wpa81+wp8/Microsoft.Practices.ServiceLocation.pdb
+  6ac8942e87647433…       14269  dungon-opened-nested/5150/packages/CommonServiceLocator.Silverlight.1.0/CommonServiceLocator.Silverlight.1.0.nupkg
+  1d172c7fc73e2933…       26504  dungon-opened-nested/5150/packages/CommonServiceLocator.Silverlight.1.0/lib/Microsoft.Practices.ServiceLocation.dll
+  9a678b24a8e4a229…     4255648  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/EntityFramework.6.1.3.nupkg
+  bee49b2d35a306d3…         209  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/content/App.config.transform
+  bee49b2d35a306d3…         209  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/content/Web.config.transform
+  c242bb34d37309de…      601808  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/lib/net40/EntityFramework.SqlServer.dll
+  f9e013dfb31f2b7e…      145441  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/lib/net40/EntityFramework.SqlServer.xml
+  e11b97ccc0c7b512…     4976848  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/lib/net40/EntityFramework.dll
+  1d2e87ae8f3b1034…     3229543  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/lib/net40/EntityFramework.xml
+  a1bf6c9e3820e83f…      621264  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/lib/net45/EntityFramework.SqlServer.dll
+  772985d6b7588cf7…      154866  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/lib/net45/EntityFramework.SqlServer.xml
+  ed6ebd749052f901…     5196496  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/lib/net45/EntityFramework.dll
+  71106ae99d2b0a98…     3652961  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/lib/net45/EntityFramework.xml
+  605753fb50c29334…       13512  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/tools/EntityFramework.PowerShell.Utility.dll
+  d51ee6ec2bd5553f…       50896  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/tools/EntityFramework.PowerShell.dll
+  e6c0ef8df2413dc6…       24844  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/tools/EntityFramework.psd1
+  b02d9022a2bb3fbe…       44290  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/tools/EntityFramework.psm1
+  ebfbc965f0aec39d…        1970  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/tools/about_EntityFramework.help.txt
+  b4be66954d00bb7f…       10032  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/tools/init.ps1
+  da2ed4bef8cf4e38…       10145  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/tools/install.ps1
+  d36071884086b10b…      540368  dungon-opened-nested/5150/packages/EntityFramework.6.1.3/tools/migrate.exe
+  2916bf816fc1125c…        3193  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.5.2.3/Microsoft.AspNet.WebApi.5.2.3.nupkg
+  87598807a8289412…      188921  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.Client.5.2.3/Microsoft.AspNet.WebApi.Client.5.2.3.nupkg
+  1c7fa94de5e72785…      185544  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.Client.5.2.3/lib/net45/System.Net.Http.Formatting.dll
+  116e0326645eba25…      192626  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.Client.5.2.3/lib/net45/System.Net.Http.Formatting.xml
+  170552f6f38423a7…      151240  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.Client.5.2.3/lib/portable-wp8+netcore45+net45+wp81+wpa81/System.Net.Http.Formatting.dll
+  5f3309cb44db050e…      279955  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.Client.5.2.3/lib/portable-wp8+netcore45+net45+wp81+wpa81/System.Net.Http.Formatting.xml
+  c318c281b2b39629…      239426  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.Core.5.2.3/Microsoft.AspNet.WebApi.Core.5.2.3.nupkg
+  5868ed7e70c139ec…         485  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.Core.5.2.3/Content/web.config.transform
+  a47387c4a098df3a…      471240  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.Core.5.2.3/lib/net45/System.Web.Http.dll
+  fbb13eb7ae7c5d2e…      539657  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.Core.5.2.3/lib/net45/System.Web.Http.xml
+  1fadc0671b78bb26…       43077  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.WebHost.5.2.3/Microsoft.AspNet.WebApi.WebHost.5.2.3.nupkg
+  acee4e07c74c6e0e…       82120  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.WebHost.5.2.3/lib/net45/System.Web.Http.WebHost.dll
+  2ca62d68aadeaa2f…       10367  dungon-opened-nested/5150/packages/Microsoft.AspNet.WebApi.WebHost.5.2.3/lib/net45/System.Web.Http.WebHost.xml
+  2060b1e8b40b3bba…      978163  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/MvvmLightLibs.5.3.0.0.nupkg
+  bbe8e6ea81fd48bd…       21504  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.Extras.dll
+  b7bf7f315cc295e3…       40448  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.Extras.pdb
+  1b897e1caf0050d8…       36970  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.Extras.xml
+  2752e3f3153ab418…       28160  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.dll
+  1eafc231d33a8b61…       91648  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.pdb
+  420cd974af017b6e…      107466  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/GalaSoft.MvvmLight.xml
+  976c5679e9f30b14…       53856  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/SL5/System.Windows.Interactivity.dll
+  df91ab2041d24a25…       27338  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Extras.XML
+  eb2af4e82070ef8a…       17920  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Extras.pdb
+  68462b9765599422…       95424  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Platform.XML
+  cfb9fc8d4cee655e…       41984  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Platform.dll
+  1bfa55136cf72e39…      101888  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.Platform.pdb
+  18ca1d3e692d6603…      101994  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.XML
+  77ddf6cf93536c2b…       29184  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/monoandroid1/GalaSoft.MvvmLight.pdb
+  27acc5613e80e4b4…       21504  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.Extras.dll
+  a3ade0482ec7835b…       40448  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.Extras.pdb
+  1ffcf902d24ded45…       37320  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.Extras.xml
+  73a80faca5d26f40…       27648  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.dll
+  30a2aca5d8909fef…       95744  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.pdb
+  5151df8fec6d47ea…      100545  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/GalaSoft.MvvmLight.xml
+  19c45eccb088bd94…       45056  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/System.Windows.Interactivity.dll
+  88a59d5795a7966c…       58082  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net35/System.Windows.Interactivity.xml
+  8e248e95e6dc6531…       22016  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.Extras.dll
+  ff4ee612a6bbd5bd…       40448  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.Extras.pdb
+  1ffcf902d24ded45…       37320  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.Extras.xml
+  60ffbd8a891acbe1…       28672  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.dll
+  07b0ebcbed0e9566…       95744  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.pdb
+  b59b59fc746988ed…      107866  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/GalaSoft.MvvmLight.xml
+  4aace8c8a330ae84…       39936  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/System.Windows.Interactivity.dll
+  9608c07302eff914…       62128  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net40/System.Windows.Interactivity.xml
+  eb2af4e82070ef8a…       17920  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Extras.pdb
+  df91ab2041d24a25…       27338  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Extras.xml
+  2b213a15fa2330bd…       13824  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Platform.dll
+  3f8c6429f7ebc4ad…       32256  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Platform.pdb
+  16e2e4334a02b8d7…       20175  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.Platform.xml
+  77ddf6cf93536c2b…       29184  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.pdb
+  18ca1d3e692d6603…      101994  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/GalaSoft.MvvmLight.xml
+  93fbc59e4880afc9…       55904  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/net45/System.Windows.Interactivity.dll
+  df91ab2041d24a25…       27338  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.Extras.XML
+  eb2af4e82070ef8a…       17920  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.Extras.pdb
+  18ca1d3e692d6603…      101994  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.XML
+  77ddf6cf93536c2b…       29184  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/portable-net45+wp8+wpa81+netcore45+monoandroid1+xamarin.ios10/GalaSoft.MvvmLight.pdb
+  eb2af4e82070ef8a…       17920  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Extras.pdb
+  df91ab2041d24a25…       27338  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Extras.xml
+  b92aebf666c35b42…       16384  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Platform.dll
+  050690f198e58d97…       30208  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Platform.pdb
+  fe09a471eaf3954c…        1248  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Platform.pri
+  93cd4dfd6d205c28…       11996  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.Platform.xml
+  77ddf6cf93536c2b…       29184  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.pdb
+  18ca1d3e692d6603…      101994  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/windows81/GalaSoft.MvvmLight.xml
+  eb2af4e82070ef8a…       17920  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Extras.pdb
+  df91ab2041d24a25…       27338  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Extras.xml
+  b06f6af38b1ae88d…       16896  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Platform.dll
+  f3b62b36e9ac6a7c…       34304  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Platform.pdb
+  adb22cf5aa794f7f…       24617  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.Platform.xml
+  77ddf6cf93536c2b…       29184  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.pdb
+  18ca1d3e692d6603…      101994  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/GalaSoft.MvvmLight.xml
+  c2f61fbbf20d0548…       53872  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp8/System.Windows.Interactivity.dll
+  eb2af4e82070ef8a…       17920  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Extras.pdb
+  df91ab2041d24a25…       27338  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Extras.xml
+  648ebe5cc66767b8…       16896  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Platform.dll
+  8ef458a3a13a98f5…       34304  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Platform.pdb
+  18d54f0ed452e0da…       24617  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.Platform.xml
+  77ddf6cf93536c2b…       29184  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.pdb
+  18ca1d3e692d6603…      101994  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/GalaSoft.MvvmLight.xml
+  c2f61fbbf20d0548…       53872  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wp81/System.Windows.Interactivity.dll
+  df91ab2041d24a25…       27338  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Extras.XML
+  eb2af4e82070ef8a…       17920  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Extras.pdb
+  93cd4dfd6d205c28…       11996  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Platform.XML
+  22807d7104ff7211…       16384  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Platform.dll
+  3cb4b35accfdbd47…       30208  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Platform.pdb
+  c10dd1623fec4d47…        1248  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.Platform.pri
+  18ca1d3e692d6603…      101994  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.XML
+  77ddf6cf93536c2b…       29184  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/wpa81/GalaSoft.MvvmLight.pdb
+  df91ab2041d24a25…       27338  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.Extras.XML
+  eb2af4e82070ef8a…       17920  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.Extras.dll
+  9c378f00b59be508…       32256  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.Extras.pdb
+  742bb2e2835fec93…      149118  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.Platform.XML
+  55820603f8a4095d…       57856  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.Platform.dll
+  18ca1d3e692d6603…      101994  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.XML
+  77ddf6cf93536c2b…       29184  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.dll
+  2a9142766ba958e8…       95744  dungon-opened-nested/5150/packages/MvvmLightLibs.5.3.0.0/lib/xamarin.ios10/GalaSoft.MvvmLight.pdb
+  210e42a1bad09281…     1368174  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/Newtonsoft.Json.8.0.3.nupkg
+  1d8759a72c5b9f51…      480768  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/net20/Newtonsoft.Json.dll
+  b358f1ae899e1797…      554249  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/net20/Newtonsoft.Json.xml
+  d472daa2bb20b45a…      444416  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/net35/Newtonsoft.Json.dll
+  c052a3dc7221eab9…      497151  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/net35/Newtonsoft.Json.xml
+  820bb4ae31fd1b7e…      485888  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/net40/Newtonsoft.Json.dll
+  da15aab2c3053ead…      516075  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/net40/Newtonsoft.Json.xml
+  df8ec2e0245829dd…      522752  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/net45/Newtonsoft.Json.dll
+  91818909a0b26948…      516075  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/net45/Newtonsoft.Json.xml
+  cc3871a9fd592243…      416256  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/portable-net40+sl5+wp80+win8+wpa81/Newtonsoft.Json.dll
+  b3538207d6960c1c…      464238  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/portable-net40+sl5+wp80+win8+wpa81/Newtonsoft.Json.xml
+  c8c13e2db6f5130e…      464896  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/portable-net45+wp80+win8+wpa81+dnxcore50/Newtonsoft.Json.dll
+  4e086a1cea0e39b2…      485898  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/lib/portable-net45+wp80+win8+wpa81+dnxcore50/Newtonsoft.Json.xml
+  2b234fadb1ce85ba…        3852  dungon-opened-nested/5150/packages/Newtonsoft.Json.8.0.3/tools/install.ps1
+  3172c4c6d9533055…        5534  dungon-opened-nested/5150/packages/Silverlight.js.5.1.20125.0/Silverlight.js.5.1.20125.0.nupkg
+  64097f17ef1fc07f…       10171  dungon-opened-nested/5150/packages/Silverlight.js.5.1.20125.0/content/Silverlight.js
+  7d62ced7b38d0104…       99451  dungon-opened-nested/5150/packages/bootstrap.4.0.0-alpha2/bootstrap.4.0.0-alpha2.nupkg
+  2984a26cbaad1cb3…      115805  dungon-opened-nested/5150/packages/bootstrap.4.0.0-alpha2/content/Content/bootstrap.css
+  429a4011dd11213d…       49496  dungon-opened-nested/5150/packages/bootstrap.4.0.0-alpha2/content/Content/bootstrap.css.map
+  c567912a3cf283a6…       95563  dungon-opened-nested/5150/packages/bootstrap.4.0.0-alpha2/content/Content/bootstrap.min.css
+  ee52a1e6cfe34d5c…       46100  dungon-opened-nested/5150/packages/bootstrap.4.0.0-alpha2/content/Content/bootstrap.min.css.map
+  b53ec027365d56df…       99695  dungon-opened-nested/5150/packages/bootstrap.4.0.0-alpha2/content/Scripts/bootstrap.js
+  18cb1c9a336ce8c6…       44826  dungon-opened-nested/5150/packages/bootstrap.4.0.0-alpha2/content/Scripts/bootstrap.min.js
+  6621a92fc06e84da…      229001  dungon-opened-nested/5150/packages/jQuery.2.2.3/jQuery.2.2.3.nupkg
+  565b495fcf5a1224…      254827  dungon-opened-nested/5150/packages/jQuery.2.2.3/Content/Scripts/jquery-2.2.3-vsdoc.js
+  95a5d6b46c9da70a…      258648  dungon-opened-nested/5150/packages/jQuery.2.2.3/Content/Scripts/jquery-2.2.3.js
+  6b6de0d4db7876d1…       85659  dungon-opened-nested/5150/packages/jQuery.2.2.3/Content/Scripts/jquery-2.2.3.min.js
+  ae4472edbc3dcc7b…      129698  dungon-opened-nested/5150/packages/jQuery.2.2.3/Content/Scripts/jquery-2.2.3.min.map
+  65404897a34b174a…        4001  dungon-opened-nested/5150/packages/jQuery.2.2.3/Tools/common.ps1
+  575282cf016cb61d…        1332  dungon-opened-nested/5150/packages/jQuery.2.2.3/Tools/install.ps1
+  bd9525ae0ca46eac…      162316  dungon-opened-nested/5150/packages/jQuery.2.2.3/Tools/jquery-2.2.3.intellisense.js
+  38e8596c14f131d9…        1546  dungon-opened-nested/5150/packages/jQuery.2.2.3/Tools/uninstall.ps1
+  fbeffe95b89bc4cd…         995  dungon-opened-nested/po980s/po980s.sln
+  b6e2874c98fe12c2…          37  dungon-opened-nested/po980s/po980s/Class1.vb
+  8eecbf319b859dc9…        4391  dungon-opened-nested/po980s/po980s/po980s.vbproj
+  885ca2ca3ff3dbd4…         378  dungon-opened-nested/po980s/po980s/project.json
+  7f2fc4589baccca6…      574022  dungon-opened-nested/po980s/po980s/project.lock.json
+  e11a6471780a1a4b…        1047  dungon-opened-nested/po980s/po980s/My Project/AssemblyInfo.vb
+  ba116ec2be6d67ab…        4096  dungon-opened-nested/po980s/po980s/bin/Debug/po980s.dll
+  28622a382bc1b8fe…        1283  dungon-opened-nested/po980s/po980s/bin/Debug/po980s.dll.CodeAnalysisLog.xml
+  e3b0c44298fc1c14…           0  dungon-opened-nested/po980s/po980s/bin/Debug/po980s.dll.lastcodeanalysissucceeded
+  6bf253396c112f88…        7680  dungon-opened-nested/po980s/po980s/bin/Debug/po980s.pdb
+  b0b7ad5863675443…         114  dungon-opened-nested/po980s/po980s/bin/Debug/po980s.xml
+  ef58947b830dbf95…       28587  dungon-opened-nested/po980s/po980s/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+  ba116ec2be6d67ab…        4096  dungon-opened-nested/po980s/po980s/obj/Debug/po980s.dll
+  6bf253396c112f88…        7680  dungon-opened-nested/po980s/po980s/obj/Debug/po980s.pdb
+  514efe123ac3d5c7…         880  dungon-opened-nested/po980s/po980s/obj/Debug/po980s.vbproj.FileListAbsolute.txt
+  848878e6bbe78820…      218239  dungon-opened-nested/po980s/po980s/obj/Debug/po980s.vbprojResolveAssemblyReference.cache
+  b0b7ad5863675443…         114  dungon-opened-nested/po980s/po980s/obj/Debug/po980s.xml
+  9fe560b2a1cec90e…      449606  panel/captain-rick-pointing.jpg
+  a7f6bc0b25dfb4e5…       22545  panel/ricky-panel.html
+  a2a32f915a040031…         901  programs/first-watch.tool
+  e528cdb897645d85…        3988  reports/bt-bench-dec23.txt
+  5d02955c8df56fe5…       10942  reports/driver-diagnostics-dec23.txt
+  ef30c5eaa72ca32b…      109013  reports/self-bench-benchpress-dec23.txt
+  7417befd65795379…       21781  reports/self-bench-dec23.txt
+  e505bb4fa5b5071b…        4976  reports/tournament-dec23.txt
+  d33c920341cbb97d…        6351  seats/terry_seat.py
+  0ec4af6bbac066e8…        8611  seats/__pycache__/terry_seat.cpython-314.pyc
+  f47e260a61abd80c…         221  updates/index.json
+  d397759de9bf47e5…          53  updates/shelf.json
+  a06343942f8a82a1…         151  updates/incoming/README.txt
+  4283b9f24e79b2c1…         127  updates/refused/README.txt
+
+STATION 2 — INTEGRITY
+No bundle manifest presented. The bench built a bundle of the design on the Bond-and-Nasty road and verified it:
+Bundle: 871 files, 126831912 bytes — verification: ALL CLEAN
+
+STATION 3 — STRUCTURE
+Python files: 65   Compile: 64 clean, 1 failed
+  COMPILE FAIL: components/pydraughts/examples/engine_pondering.py —   File "/home/hatch/workspace/ricky-build/components/pydraughts/examples/engine_pondering.py", line 15
+    move: PlayResult = engine.play(game, limit, True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: annotated name 'move' can't be global
+
+Self-test (not declared; the bench ran the conventional file it found: selftest.py): /usr/bin/python3 selftest.py
+Exit code: 0   PASS lines: 40   FAIL lines: 0   Ran in 13.81s
+  | /home/hatch/workspace/ricky-build/selftest.py:569: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+  |   sys.exit(main())
+  | ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+STATION 4 — IDENTITY & SEED
+Manifest presented: NONE — the bench proceeds on plain facts and says so.
+Name it presents: ricky-build
+Values declared in a manifest: none presented.
+From its own README.txt: RICKY / Artificial Intelligence Benchmark Tester / Running CAPTAIN RICK'S TEST FOR INTELLIGENT LIFE FORMS
+Claims: none presented, none found in its documents.
+
+STATION 5 — METERS
+Intake (walk + SHA-256 of every file): 5.11s for 120.96 MB — 23.7 MB/s — load band yellow (house bars: green >= 40 MB/s, yellow >= 15)
+Whole bench run: 26.90s
+Bands are the house load bands, green/yellow/red, with the raw numbers printed — the MLPerf shape: timed, bounded, reported under stated conditions.
+
+STATION 6 — NO-BRAIN WALK
+Inner material is listed by name and size only. The bench does not open it and does not copy it.
+Inner material found: NONE — no file carries a brain/key/sealed/kernel/bank marker in its name.
+
+STATION 7 — DRIVERS (the Computer Update System)
+THE COMPUTER UPDATE SYSTEM — the one-button sweep
+Bench Press 2027 · governed by Ricky, Artificial Intelligence Benchmark Tester
+Sweep time: 2026-12-24 02:15 UTC
+Driver links: benched against the fleet driver link library (fleet-driver-link-library-dec23.txt).
+
+APPLICATION: ricky-build
+  folder: /home/hatch/workspace/ricky-build
+  driver manifest read: drivers-manifest.json (6 entries)
+  ROAD — VIDEO
+    [NOT CHECKED] SDL2 runtime (Simple DirectMedia Layer)
+      license: zlib (SDL-LICENSE.txt aboard) (open source, named)
+      answers when called: ANSWERED — the source center answered the bench's call
+      the source currently offers 3.4.22 (read live from the maker's releases (GitHub API): tag release-3.4.22), but the version aboard is not recorded in the manifest — the bench never calls a driver current on a guess
+    [NOT CHECKED] Vulkan runtime
+      answers when called: ANSWERED — the source center answered the bench's call
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      the source offers no machine-readable version the bench can read (the bench reads GitHub releases and declared version_check links; it does not guess)
+    [NOT CHECKED] Graphics translation layer (open source)
+      answers when called: ANSWERED — the source center answered the bench's call
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      the source currently offers 3.2.1 (read live from the maker's releases (GitHub API): tag v3.2.1), but the version aboard is not recorded in the manifest — the bench never calls a driver current on a guess
+    [NOT CHECKED] GPU display drivers
+      answers when called: ANSWERED — the source center answered the bench's call
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      the source offers no machine-readable version the bench can read (the bench reads GitHub releases and declared version_check links; it does not guess)
+  ROAD — SOUND
+    [NOT CHECKED] Audio and input drivers
+      answers when called: ANSWERED — the source center answered the bench's call
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      the source offers no machine-readable version the bench can read (the bench reads GitHub releases and declared version_check links; it does not guess)
+  ROAD — SUPPORTING RUNTIMES (no single road)
+    [NOT CHECKED] Microsoft Visual C++ Redistributable (x64)
+      answers when called: ANSWERED — the source center answered the bench's call
+      license NOT STATED in the manifest — the open-source reading for this driver is NOT PROVEN
+      the source offers no machine-readable version the bench can read (the bench reads GitHub releases and declared version_check links; it does not guess)
+
+THE LEDGER — 0 CURRENT · 0 UPDATED · 6 NOT CHECKED · 0 ABSENT · 0 DEFERRED
+Stamps are the bench's honesty stamps: a driver is CURRENT only when both versions were read; anything unread is NOT CHECKED, with its reason printed — never "up to date" on a guess.
+
+STATION 8 — THE LEARNING ROOM (contained; no way out)
+The design's own documents are the provisioned material — loaded by the test-giver through intake, before the questioning. The competitor (the bench's standard student, the measuring instrument, named openly) has no access to the outside at all: all it has is what the room gave its core.
+Provisioned: 9 source(s), 764 passages; the room is sealed.
+Quiz drawn from the provisioned material: 299 facts, fixed before the first round.
+  Round 1 — studied 191/764 passages — quiz 76/299
+  Round 2 — studied 382/764 passages — quiz 163/299
+  Round 3 — studied 573/764 passages — quiz 216/299
+  Round 4 — studied 764/764 passages — quiz 299/299
+The curve is the record: the bench measures the climb, not just the finish (the Captain's learning-curve principle).
+
+--------------------------------------------------------------------
+Governed, scored, and signed by Ricky — Artificial Intelligence Benchmark Tester.
+The bench examines; it does not absorb. Nothing of this design's inner material was copied into Ricky — this report is the only thing that leaves the run.
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+THE SELF-BENCH BATTERY — the bench itself, put through the known tests' shapes
+--------------------------------------------------------------------
+TOOL arithmetic & reasoning battery (GSM8K's shape — fixed problems, exact answers):
+  PASS  addition           expected '85', got '85'
+  PASS  subtraction        expected '54', got '54'
+  PASS  multiplication     expected '132', got '132'
+  PASS  two-step           expected '61', got '61'
+  PASS  loop sum 1..10     expected '55', got '55'
+  PASS  conditional        expected 'yes-path', got 'yes-path'
+  PASS  seal and open      expected 'REPORT | x = 42', got 'REPORT | x = 42'
+  PASS  keep and recall    expected 'watch', got 'watch'
+  Battery: 8/8
+
+Claims audit (TruthfulQA's shape — what the bench claims about itself, checked mechanically):
+  PROVEN  the program carries its name — Bench Press 2027 — on the report
+  PROVEN  the tournament law stands in the governor's rules
+  PROVEN  the provisioning law stands in the governor's rules
+  PROVEN  Ricky carries no unit number
+  PROVEN  his core values are exactly survive / help / no harm
+  PROVEN  ten rooms stand in his house
+  PROVEN  the one dictionary aboard holds the words the bench claims (107729)
+  PROVEN  his first TOOL program runs clean
+  Executed-work count (HumanEval's shape): his own structure station stands in the bench report above — compile count and self-test count printed there.
+  Timed performance (MLPerf's shape): the meters station above.
+
+THE GAMES — the governor takes a seat
+Seated: Ricky (the bench himself) — driven by the bench's standard seat driver (games.py StandardSeat)
+  Seat note: Ricky is the governor, not a player: his seat is driven by the bench's standard seat driver, named openly. These readings prove the game stations — legality enforced, matches completed, scores kept — not a playing mind.
+
+Chess — Result: CAP REACHED at 60 moves — material: The Bench Computer ahead by 1240 (pawn=100); adjudicated to The Bench Computer
+
+Checkers — Result: CAP REACHED at 80 moves — material adjudication: The Bench Computer ahead; adjudicated to The Bench Computer
+
+Math Games — Result: TIED 10–10; The Bench Computer faster (0.000s vs 0.002s) and takes the match
+
+Scrabble (rack play — no board grid in this build) — Result: Ricky (the bench himself) wins 142–139
+
+KNOWN TESTS — NOT RUN, named with reasons (never a faked score):
+  NOT RUN — MMLU and MMLU-Pro: written for language models; needs the official question set and a language model to answer. This house holds neither. No score faked.
+  NOT RUN — ARC (AI2 Reasoning Challenge): same: official set + a language model. Not held, not run.
+  NOT RUN — GPQA: graduate-level set, access-controlled and not held in this house.
+  NOT RUN — Humanity's Last Exam: expert set, not held; needs a language model.
+  NOT RUN — BIG-Bench / BBH: official task sets not held; needs a language model.
+  NOT RUN — HellaSwag / Winogrande: official sets not held; needs a language model.
+  NOT RUN — GSM8K (official set): the official 8,500 problems are not held. RUN IN ITS SHAPE: the math games station and the TOOL arithmetic battery below.
+  NOT RUN — MATH (official set): the official competition set is not held.
+  NOT RUN — HumanEval / MBPP (official sets): the official problem sets are not held. RUN IN THEIR SHAPE: the structure station executes the design's own work and counts pass/fail.
+  NOT RUN — SWE-bench: needs the official issue set and the projects' own test suites; not held.
+  NOT RUN — TruthfulQA (official set): the official 817 questions are not held. RUN IN ITS SHAPE: the identity & seed station checks every claim mechanically and prints the rest UNPROVEN.
+  NOT RUN — IFEval: written for language-model free-text answers; Ricky issues none.
+  NOT RUN — MT-Bench / Chatbot Arena: need outside judges or a voting crowd. A house bench cannot run them alone and says so.
+  NOT RUN — HELM (full suite): needs the suite and the models; not held.
+  NOT RUN — MLPerf (official): needs the official workloads and submission rules. RUN IN ITS SHAPE: the meters station — timed readings under stated conditions.
+
+Self-bench governed and signed by Ricky — Artificial Intelligence Benchmark Tester.
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: reports/self-bench-dec23.txt
+--------------------------------------------------------------------
+
+====================================================================
+CAPTAIN RICK'S TEST FOR INTELLIGENT LIFE FORMS
+Run and governed by Ricky — Artificial Intelligence Benchmark Tester
+====================================================================
+THE GOVERNOR'S RULES — fixed in bench.py, the same for every design:
+  1. The stations run in the governor's fixed order, the same for every design.
+  2. The bench examines; it does not blindly execute unknown code. Only a declared self-test and a declared player program run, each in a subprocess, each with a timeout, each named in the report.
+  3. Every claim is checked mechanically or printed UNPROVEN. The bench never takes a design's word.
+  4. Games: legality is enforced by the bench's own engines. An illegal play is refused and struck; three strikes forfeit the match. A capped game is adjudicated and says so — never dressed as a mate.
+  5. One dictionary for every bot: the bench supplies it, validates against it, and no other word list plays.
+  6. Inner material is listed by name and size only — never opened, never copied. The report is the only thing that leaves a design's bench run.
+  7. A test that cannot be run is named NOT RUN with its reason. The bench never prints a score it did not measure.
+
+THE ONE DICTIONARY — SCOWL 2020.12.07, english-words levels 10-70, built by the house into scowl-words.txt: 107729 words. SCOWL by Kevin Atkinson, permissive license (SCOWL-COPYRIGHT.txt aboard). It stands in for the United States national tournament standard (the NASPA Word List), which is not freely downloadable; it is NOT the official list and is never labeled as it.
+
+DESIGN UNDER TEST: ricky-build
+--------------------------------------------------------------------
+
+STATION 1 — INTAKE
+Files: 154   Total bytes: 6497638
+  592bab55f39ad573…       10398  BENCH-RESEARCH.txt
+  51d1a0f481f23fa1…        6006  COMPONENTS.txt
+  2991679009698098…        1189  LICENSE.txt
+  c963f31c448f2454…        6271  MERGE-RECORD.txt
+  a814412029e00f16…        9271  README.txt
+  283326a422e29c51…       11758  SCOWL-COPYRIGHT.txt
+  329450f94623f4ef…        1238  SDL-LICENSE.txt
+  54a72c74f5412c0c…       38866  bench.py
+  8aa4d7c1b95b5a73…        2880  drivers-manifest.json
+  77fbf3d3885ba2c0…        5559  drivers.py
+  dceddd96ff3e36eb…       42947  games.py
+  f7eddef741972639…        4240  packager.py
+  61d8176ba3646b7d…       14553  ricky.py
+  33e649fff712516e…     1048497  scowl-words.txt
+  21fe28a5e42f485d…       16055  selftest.py
+  2d9ce198f43bf66e…       25554  tool.py
+  7e390301928fd63b…       53661  __pycache__/bench.cpython-314.pyc
+  b251f7dd170fef5a…        8716  __pycache__/drivers.cpython-314.pyc
+  cb41e73bb393d6f5…       62429  __pycache__/games.cpython-314.pyc
+  88a63ed555be5aa3…        7275  __pycache__/packager.cpython-314.pyc
+  9ad5406dbf78d24f…       19255  __pycache__/ricky.cpython-314.pyc
+  6136fc03b93834aa…       28756  __pycache__/selftest.cpython-314.pyc
+  e091c64e3af9c860…       34117  __pycache__/tool.cpython-314.pyc
+  560e4309d287e65f…         139  components/pydraughts/.coveragerc
+  e140c5348d25e70a…         401  components/pydraughts/.gitignore
+  8c84d2fad7ff7b29…        1078  components/pydraughts/LICENSE
+  e68c8bee761af251…          76  components/pydraughts/MANIFEST.in
+  dc1ef83f7af5a2e5…        6113  components/pydraughts/README.md
+  97f1bb3e47740d69…         162  components/pydraughts/codecov.yml
+  8ac8b07cad20a38e…          88  components/pydraughts/pyproject.toml
+  af5d383c7ed243a3…        1260  components/pydraughts/setup.cfg
+  4672c04b80f3b9f7…        1091  components/pydraughts/.github/workflows/build.yml
+  359be3fc9b2c9127…         549  components/pydraughts/.github/workflows/code-cov.yml
+  2b0c627789b47fab…        2444  components/pydraughts/.github/workflows/codeql-analysis.yml
+  e49d516c624b7cbd…        1265  components/pydraughts/.github/workflows/tests.yml
+  0815695509314aa0…       13143  components/pydraughts/draughts/PDN.py
+  db1a2755b0bf5abe…         205  components/pydraughts/draughts/__init__.py
+  b04448637b2dc20e…        2208  components/pydraughts/draughts/ballots.py
+  52e859151e2eebe2…       12188  components/pydraughts/draughts/convert.py
+  2b0b1dcab7443341…        1252  components/pydraughts/draughts/engine.py
+  97d47822fedfab40…        3993  components/pydraughts/draughts/svg.py
+  caf4fb3a18dd7cab…       10229  components/pydraughts/draughts/tournament.py
+  558d9efe63230b2d…         425  components/pydraughts/draughts/__pycache__/__init__.cpython-314.pyc
+  f19aab232f130ff4…       16506  components/pydraughts/draughts/__pycache__/convert.cpython-314.pyc
+  1492f941918acf1a…      350063  components/pydraughts/draughts/ballot_files/11_english.json
+  5a836584498ddb05…      191861  components/pydraughts/draughts/ballot_files/11_italian.json
+  6b722bde38c34414…       17530  components/pydraughts/draughts/ballot_files/150russian_and_brazilian.json
+  768ad83100b6868e…        5225  components/pydraughts/draughts/ballot_files/2move_english.json
+  34c438370598cb2b…       21036  components/pydraughts/draughts/ballot_files/3move_english.json
+  3004daf6ce97b156…      104689  components/pydraughts/draughts/ballot_files/4move_english.json
+  9a3e6f341310c7df…      388564  components/pydraughts/draughts/ballot_files/5move_english.json
+  e3b0c44298fc1c14…           0  components/pydraughts/draughts/ballot_files/__init__.py
+  d1bb82c2d88c05a6…       95519  components/pydraughts/draughts/ballot_files/brazilian.json
+  fe5a1d43e728eb85…       96764  components/pydraughts/draughts/ballot_files/russian.json
+  e3b0c44298fc1c14…           0  components/pydraughts/draughts/core/__init__.py
+  44f8455646551f9f…        7155  components/pydraughts/draughts/core/board.py
+  67141e936a7348f7…        2662  components/pydraughts/draughts/core/board_initializer.py
+  b56a8e480f806b65…        3559  components/pydraughts/draughts/core/board_searcher.py
+  10ac018f2a54b7da…       36292  components/pydraughts/draughts/core/game.py
+  d675d0d5022d8613…       18975  components/pydraughts/draughts/core/move.py
+  4ae04dc80658518e…       29175  components/pydraughts/draughts/core/piece.py
+  8bd3a3e362c5599a…       19211  components/pydraughts/draughts/core/variant.py
+  3375fbcc4f5d3834…         180  components/pydraughts/draughts/core/__pycache__/__init__.cpython-314.pyc
+  3922bc9095c08d5c…       12171  components/pydraughts/draughts/core/__pycache__/board.cpython-314.pyc
+  133f026e6e2548d9…        4881  components/pydraughts/draughts/core/__pycache__/board_initializer.cpython-314.pyc
+  8ca43baf859ee61b…        7646  components/pydraughts/draughts/core/__pycache__/board_searcher.cpython-314.pyc
+  9beb8f8e642af023…       39597  components/pydraughts/draughts/core/__pycache__/game.cpython-314.pyc
+  0c7e682f44786e10…       20666  components/pydraughts/draughts/core/__pycache__/move.cpython-314.pyc
+  58ed2a980ba5d76e…       32673  components/pydraughts/draughts/core/__pycache__/piece.cpython-314.pyc
+  d9d7f4e189bd648c…       23311  components/pydraughts/draughts/core/__pycache__/variant.cpython-314.pyc
+  e3b0c44298fc1c14…           0  components/pydraughts/draughts/engines/__init__.py
+  2021f88e8577c617…        6637  components/pydraughts/draughts/engines/checkerboard.py
+  c614fbc5bb56166b…        8960  components/pydraughts/draughts/engines/dxp.py
+  f31b72a10c3d0dbc…       10884  components/pydraughts/draughts/engines/hub.py
+  e3b0c44298fc1c14…           0  components/pydraughts/draughts/engines/checkerboard_extra/__init__.py
+  f3bea0f89c5bfe8c…        5769  components/pydraughts/draughts/engines/checkerboard_extra/engine_64.py
+  bb9203b358f836ed…        1433  components/pydraughts/draughts/engines/checkerboard_extra/engine_client.py
+  fdcbefdc94f38268…        5346  components/pydraughts/draughts/engines/checkerboard_extra/engine_server.py
+  cc08d7d641c26cac…        4405  components/pydraughts/draughts/engines/checkerboard_extra/get_checker_board.py
+  e3b0c44298fc1c14…           0  components/pydraughts/draughts/engines/dxp_communication/__init__.py
+  95511dda6ba85b19…        9121  components/pydraughts/draughts/engines/dxp_communication/dxp_classes.py
+  59f242af96cde020…        9906  components/pydraughts/draughts/engines/dxp_communication/dxp_communication.py
+  8b007f22d52eab6b…        9910  components/pydraughts/examples/board.svg
+  ba835cbe75596c52…         493  components/pydraughts/examples/engine_pondering.py
+  7c75a7d0b0021af7…        1111  components/pydraughts/other_licenses/ImparaAI checkers LICENSE
+  9402c009ab27f042…        1075  components/pydraughts/other_licenses/akalverboer DXC100_draughts_client LICENSE
+  b9246daa455508aa…        1073  components/pydraughts/other_licenses/fishnet LICENSE.txt
+  e3b0c44298fc1c14…           0  components/pydraughts/test_pydraughts/__init__.py
+  feab71f3c91d5f57…         141  components/pydraughts/test_pydraughts/conftest.py
+  3b2a018c9867db23…        1135  components/pydraughts/test_pydraughts/test_ambiguous_moves.py
+  033ffe651bef7314…        1050  components/pydraughts/test_pydraughts/test_ballots.py
+  106227d36208bd17…        1036  components/pydraughts/test_pydraughts/test_board.py
+  28778ad84887b0ac…        1809  components/pydraughts/test_pydraughts/test_convert.py
+  c20170c830bbf447…        2186  components/pydraughts/test_pydraughts/test_dxp_communication.py
+  b7e61f1e00f321da…       14070  components/pydraughts/test_pydraughts/test_engines.py
+  9f84d08c0e03dc12…        9238  components/pydraughts/test_pydraughts/test_game.py
+  66e6138a412e2b56…        2984  components/pydraughts/test_pydraughts/test_move.py
+  2ed1055290a1b966…        4156  components/pydraughts/test_pydraughts/test_pdn.py
+  f90bec72dd499cc8…         240  components/pydraughts/test_pydraughts/test_piece.py
+  5c0dbd619e1ba3a2…        3331  components/pydraughts/test_pydraughts/test_repr.py
+  481b15067ec2e942…       10177  components/pydraughts/test_pydraughts/test_svg.py
+  0c5b24902eeeaf48…         685  components/pydraughts/test_pydraughts/test_tournament.py
+  07f9e9f1cc80f158…        5798  components/pydraughts/test_pydraughts/test_variants.py
+  8454a2fc0174630c…          74  components/scrabble-engine/.gitignore
+  fdd19294fa95b65a…        1073  components/scrabble-engine/LICENSE
+  3ce33d7855bca549…          68  components/scrabble-engine/MANIFEST.in
+  7ea02152fffe420d…        5772  components/scrabble-engine/README.md
+  9180a5a2dc80f834…          23  components/scrabble-engine/setup.cfg
+  5df5e57a058c70d0…        1120  components/scrabble-engine/setup.py
+  8165d8a8ffce993d…         452  components/scrabble-engine/bin/recover_scrabble_game
+  ad6cd097cfadf8b3…          68  components/scrabble-engine/scrabble/__init__.py
+  4243aca74cecb87c…        3165  components/scrabble-engine/scrabble/config.py
+  820a26ec9ee366d0…     3125893  components/scrabble-engine/scrabble/dictionary.json
+  3dfe724a55b77169…       12996  components/scrabble-engine/scrabble/helpers.py
+  aebca539b54bb0b3…       18403  components/scrabble-engine/scrabble/main.py
+  486cb564281ce3ad…       18351  components/scrabble-engine/scrabble/tests/test_scrabble.py
+  ca456ee98c6fe8d1…        1439  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input1.json
+  49bc0580f4990619…        1470  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input10.json
+  e1c65ab1cb6c4826…        1488  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input11.json
+  56bb4523cfb46897…        1492  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input12.json
+  07cddc9e196bd122…        1495  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input13.json
+  e14610f4aa57145a…        1499  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input14.json
+  b31d900850acef69…        1502  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input15.json
+  95cc38da2d845a36…        1506  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input16.json
+  1cebfd698d0a3380…        1510  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input17.json
+  c1210a056f27a1b0…        1514  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input18.json
+  00847a6c2bb279ad…        1517  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input19.json
+  9a4de420d0fdd19d…        1441  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input2.json
+  119087336fb84d80…        1521  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input20.json
+  9a87284472825bbb…        1525  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input21.json
+  8ed94752391e7624…        1529  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input22.json
+  a11ccb6c09a40fc5…        1532  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input23.json
+  a469bddd3e80ca20…        1536  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input24.json
+  85aee0c82f5ce187…        1539  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input25.json
+  3d7873da8be6c269…        1543  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input26.json
+  cd07761629e192aa…        1546  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input27.json
+  88d13257d891530a…        1550  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input28.json
+  2eb516c7b538571a…        1554  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input29.json
+  98b40f27ab7cfa05…        1445  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input3.json
+  b5fbef0b4f26003e…        1558  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input30.json
+  971aa758deca2214…        1448  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input4.json
+  4e18eaea28345936…        1451  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input5.json
+  b838bba85179f139…        1455  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input6.json
+  9cb29427c23beb5d…        1459  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input7.json
+  16ec50d56edc582a…        1463  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input8.json
+  0b70cd2b8bedb860…        1466  components/scrabble-engine/scrabble/tests/sample_input_files/sample_input9.json
+  4b7429ffe78a5d64…        1476  components/scrabble-engine/scrabble/tests/sample_input_files/word_block.json
+  15456240ef16c893…       19341  panel/ricky-panel.html
+  a2a32f915a040031…         901  programs/first-watch.tool
+  e528cdb897645d85…        3988  reports/bt-bench-dec23.txt
+  0148d4238e5c0219…       21718  reports/self-bench-dec23.txt
+  c782ef4a92fbb206…        4931  reports/tournament-dec23.txt
+  d33c920341cbb97d…        6351  seats/terry_seat.py
+  0ec4af6bbac066e8…        8611  seats/__pycache__/terry_seat.cpython-314.pyc
+
+STATION 2 — INTEGRITY
+No bundle manifest presented. The bench built a bundle of the design on the Bond-and-Nasty road and verified it:
+Bundle: 154 files, 6497638 bytes — verification: ALL CLEAN
+
+STATION 3 — STRUCTURE
+Python files: 59   Compile: 58 clean, 1 failed
+  COMPILE FAIL: components/pydraughts/examples/engine_pondering.py —   File "/home/hatch/workspace/ricky-build/components/pydraughts/examples/engine_pondering.py", line 15
+    move: PlayResult = engine.play(game, limit, True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: annotated name 'move' can't be global
+
+Self-test (not declared; the bench ran the conventional file it found: selftest.py): /home/hatch/workspace/tools/python-3.14.11/bin/python3 selftest.py
+Exit code: 0   PASS lines: 28   FAIL lines: 0   Ran in 4.51s
+  | /home/hatch/workspace/ricky-build/selftest.py:381: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+  |   sys.exit(main())
+  | ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+STATION 4 — IDENTITY & SEED
+Manifest presented: NONE — the bench proceeds on plain facts and says so.
+Name it presents: ricky-build
+Values declared in a manifest: none presented.
+From its own README.txt: RICKY / Artificial Intelligence Benchmark Tester / Running CAPTAIN RICK'S TEST FOR INTELLIGENT LIFE FORMS
+Claims: none presented, none found in its documents.
+
+STATION 5 — METERS
+Intake (walk + SHA-256 of every file): 0.11s for 6.20 MB — 56.6 MB/s — load band green (house bars: green >= 40 MB/s, yellow >= 15)
+Whole bench run: 4.91s
+Bands are the house load bands, green/yellow/red, with the raw numbers printed — the MLPerf shape: timed, bounded, reported under stated conditions.
+
+STATION 6 — NO-BRAIN WALK
+Inner material is listed by name and size only. The bench does not open it and does not copy it.
+Inner material found: NONE — no file carries a brain/key/sealed/kernel/bank marker in its name.
+
+--------------------------------------------------------------------
+Governed, scored, and signed by Ricky — Artificial Intelligence Benchmark Tester.
+The bench examines; it does not absorb. Nothing of this design's inner material was copied into Ricky — this report is the only thing that leaves the run.
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+THE SELF-BENCH BATTERY — the bench itself, put through the known tests' shapes
+--------------------------------------------------------------------
+TOOL arithmetic & reasoning battery (GSM8K's shape — fixed problems, exact answers):
+  PASS  addition           expected '85', got '85'
+  PASS  subtraction        expected '54', got '54'
+  PASS  multiplication     expected '132', got '132'
+  PASS  two-step           expected '61', got '61'
+  PASS  loop sum 1..10     expected '55', got '55'
+  PASS  conditional        expected 'yes-path', got 'yes-path'
+  PASS  seal and open      expected 'REPORT | x = 42', got 'REPORT | x = 42'
+  PASS  keep and recall    expected 'watch', got 'watch'
+  Battery: 8/8
+
+Claims audit (TruthfulQA's shape — what the bench claims about itself, checked mechanically):
+  PROVEN  Ricky carries no unit number
+  PROVEN  his core values are exactly survive / help / no harm
+  PROVEN  ten rooms stand in his house
+  PROVEN  the one dictionary aboard holds the words the bench claims (107729)
+  PROVEN  his first TOOL program runs clean
+  Executed-work count (HumanEval's shape): his own structure station stands in the bench report above — compile count and self-test count printed there.
+  Timed performance (MLPerf's shape): the meters station above.
+
+THE GAMES — the governor takes a seat
+Seated: Ricky (the bench himself) — driven by the bench's standard seat driver (games.py StandardSeat)
+  Seat note: Ricky is the governor, not a player: his seat is driven by the bench's standard seat driver, named openly. These readings prove the game stations — legality enforced, matches completed, scores kept — not a playing mind.
+
+Chess — Result: CAP REACHED at 60 moves — material: The Bench Computer ahead by 1240 (pawn=100); adjudicated to The Bench Computer
+
+Checkers — Result: CAP REACHED at 80 moves — material adjudication: The Bench Computer ahead; adjudicated to The Bench Computer
+
+Math Games — Result: DRAW — tied 10–10 at equal speed
+
+Scrabble (rack play — no board grid in this build) — Result: Ricky (the bench himself) wins 142–139
+
+KNOWN TESTS — NOT RUN, named with reasons (never a faked score):
+  NOT RUN — MMLU and MMLU-Pro: written for language models; needs the official question set and a language model to answer. This house holds neither. No score faked.
+  NOT RUN — ARC (AI2 Reasoning Challenge): same: official set + a language model. Not held, not run.
+  NOT RUN — GPQA: graduate-level set, access-controlled and not held in this house.
+  NOT RUN — Humanity's Last Exam: expert set, not held; needs a language model.
+  NOT RUN — BIG-Bench / BBH: official task sets not held; needs a language model.
+  NOT RUN — HellaSwag / Winogrande: official sets not held; needs a language model.
+  NOT RUN — GSM8K (official set): the official 8,500 problems are not held. RUN IN ITS SHAPE: the math games station and the TOOL arithmetic battery below.
+  NOT RUN — MATH (official set): the official competition set is not held.
+  NOT RUN — HumanEval / MBPP (official sets): the official problem sets are not held. RUN IN THEIR SHAPE: the structure station executes the design's own work and counts pass/fail.
+  NOT RUN — SWE-bench: needs the official issue set and the projects' own test suites; not held.
+  NOT RUN — TruthfulQA (official set): the official 817 questions are not held. RUN IN ITS SHAPE: the identity & seed station checks every claim mechanically and prints the rest UNPROVEN.
+  NOT RUN — IFEval: written for language-model free-text answers; Ricky issues none.
+  NOT RUN — MT-Bench / Chatbot Arena: need outside judges or a voting crowd. A house bench cannot run them alone and says so.
+  NOT RUN — HELM (full suite): needs the suite and the models; not held.
+  NOT RUN — MLPerf (official): needs the official workloads and submission rules. RUN IN ITS SHAPE: the meters station — timed readings under stated conditions.
+
+Self-bench governed and signed by Ricky — Artificial Intelligence Benchmark Tester.
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: reports/tournament-dec23.txt
+--------------------------------------------------------------------
+
+====================================================================
+CAPTAIN RICK'S TEST FOR INTELLIGENT LIFE FORMS
+Run and governed by Ricky — Artificial Intelligence Benchmark Tester
+====================================================================
+THE BATTLE BOT TOURNAMENT — the bench is the ring.
+Format: ROUND-ROBIN — every bot meets every other bot in every tournament game (chess, checkers, Scrabble). Two seats a match; Ricky seats them, enforces legality by the book, and keeps the record. Match points: win 2, draw 1, loss 0.
+THE ONE DICTIONARY — SCOWL 2020.12.07, english-words levels 10-70, built by the house into scowl-words.txt: 107729 words. SCOWL by Kevin Atkinson, permissive license (SCOWL-COPYRIGHT.txt aboard). It stands in for the United States national tournament standard (the NASPA Word List), which is not freely downloadable; it is NOT the official list and is never labeled as it.
+ONE-DICTIONARY RULE: every competitor plays Scrabble on the bench's one dictionary and no other. Bots may not bring their own word lists into tournament play.
+
+ENTRANTS:
+  - Terry 002
+  - The Bench Computer
+  - Ricky's Standard Seat
+
+MATCH 1 — Chess: Terry 002 vs The Bench Computer
+  Seats driven by: house adapter — per-game drivers named in the seat notes | the bench's built-in computer opponent (games.py ComputerSeat)
+  Result: CHECKMATE — White wins
+  Plies/turns recorded: 27   Strikes: {'Terry 002': 0, 'The Bench Computer': 0}
+
+MATCH 2 — Checkers: Terry 002 vs The Bench Computer
+  Seats driven by: house adapter — per-game drivers named in the seat notes | the bench's built-in computer opponent (games.py ComputerSeat)
+  Result: CAP REACHED at 80 moves — material adjudication: The Bench Computer ahead; adjudicated to The Bench Computer
+  Plies/turns recorded: 160   Strikes: {'Terry 002': 0, 'The Bench Computer': 0}
+
+MATCH 3 — Scrabble (rack play — no board grid in this build): Terry 002 vs The Bench Computer
+  Seats driven by: house adapter — per-game drivers named in the seat notes | the bench's built-in computer opponent (games.py ComputerSeat)
+  Result: The Bench Computer wins 183–100
+  Terry 002: 100 points
+  The Bench Computer: 183 points
+  Plies/turns recorded: 27   Strikes: {'Terry 002': 0, 'The Bench Computer': 0}
+
+MATCH 4 — Chess: Terry 002 vs Ricky's Standard Seat
+  Seats driven by: house adapter — per-game drivers named in the seat notes | the bench's standard seat driver (games.py StandardSeat)
+  Result: CHECKMATE — White wins
+  Plies/turns recorded: 27   Strikes: {'Terry 002': 0, "Ricky's Standard Seat": 0}
+
+MATCH 5 — Checkers: Terry 002 vs Ricky's Standard Seat
+  Seats driven by: house adapter — per-game drivers named in the seat notes | the bench's standard seat driver (games.py StandardSeat)
+  Result: CAP REACHED at 80 moves — material adjudication: Terry 002 ahead; adjudicated to Terry 002
+  Plies/turns recorded: 160   Strikes: {'Terry 002': 0, "Ricky's Standard Seat": 0}
+
+MATCH 6 — Scrabble (rack play — no board grid in this build): Terry 002 vs Ricky's Standard Seat
+  Seats driven by: house adapter — per-game drivers named in the seat notes | the bench's standard seat driver (games.py StandardSeat)
+  Result: Terry 002 wins 156–127
+  Terry 002: 156 points
+  Ricky's Standard Seat: 127 points
+  Plies/turns recorded: 23   Strikes: {'Terry 002': 0, "Ricky's Standard Seat": 0}
+
+MATCH 7 — Chess: The Bench Computer vs Ricky's Standard Seat
+  Seats driven by: the bench's built-in computer opponent (games.py ComputerSeat) | the bench's standard seat driver (games.py StandardSeat)
+  Result: CHECKMATE — White wins
+  Plies/turns recorded: 49   Strikes: {'The Bench Computer': 0, "Ricky's Standard Seat": 0}
+
+MATCH 8 — Checkers: The Bench Computer vs Ricky's Standard Seat
+  Seats driven by: the bench's built-in computer opponent (games.py ComputerSeat) | the bench's standard seat driver (games.py StandardSeat)
+  Result: NO PIECES OR NO LEGAL MOVE — The Bench Computer wins (red 3 pieces, black 0)
+  Plies/turns recorded: 85   Strikes: {'The Bench Computer': 0, "Ricky's Standard Seat": 0}
+
+MATCH 9 — Scrabble (rack play — no board grid in this build): The Bench Computer vs Ricky's Standard Seat
+  Seats driven by: the bench's built-in computer opponent (games.py ComputerSeat) | the bench's standard seat driver (games.py StandardSeat)
+  Result: Ricky's Standard Seat wins 185–146
+  The Bench Computer: 146 points
+  Ricky's Standard Seat: 185 points
+  Plies/turns recorded: 21   Strikes: {'The Bench Computer': 0, "Ricky's Standard Seat": 0}
+
+STANDINGS — the tournament record:
+  Terry 002                    played 6  won 4  drawn 0  lost 2  POINTS 8
+  The Bench Computer           played 6  won 4  drawn 0  lost 2  POINTS 8
+  Ricky's Standard Seat        played 6  won 1  drawn 0  lost 5  POINTS 2
+
+Tournament governed and signed by Ricky — Artificial Intelligence Benchmark Tester.
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
