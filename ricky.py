@@ -258,7 +258,7 @@ def bench_summary():
         "program": PROGRAM_NAME,
         "program_title": PROGRAM_TITLE,
         "release": ("BENCH PRESS 2027 — THE INITIAL "
-                    "(Version 1.7): a standalone program to "
+                    "(Version 1.8): a standalone program to "
                     "test artificial intelligence. Free for "
                     "the world; developers worldwide are "
                     "invited to pull her from GitHub, "
@@ -383,7 +383,7 @@ def _library_summary():
                  "dictionary, the bylaws in full, and the "
                  "charter papers, bound in one volume; THE "
                  "CHARTER — the school chartered as a course; "
-                 "and THE BYLAWS — the seventeen articles the "
+                 "and THE BYLAWS — the eighteen articles the "
                  "whole school stands on."),
         "dictionary": {"present": False, "entries": [],
                        "count": 0, "captains_words": 0,

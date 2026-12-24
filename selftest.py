@@ -1066,8 +1066,8 @@ def main():
           "the order, the measurement law, and the no-invented-"
           "replies law, in compete.py and in the rules")
 
-    # 15 — THE INITIAL (Version 1.7): the new bylaws
-    #      articles compiled into the governor's rules and
+    # 15 — THE INITIAL (Version 1.7, carried to 1.8): the
+    #      new bylaws articles compiled into the governor's rules and
     #      the Chamber's papers; the bench's own books
     #      aboard (dictionary, encyclopedia, charter); the
     #      school's charter stating the seven courses; the
@@ -1077,23 +1077,25 @@ def main():
     _rules_joined = "\n".join(bench_mod.GOVERNOR_RULES)
     _debate_src = open(os.path.join(HERE, "debate.py"),
                        encoding="utf-8").read()
-    check("INITIAL N1 — Bylaws Articles XIV–XVII stand "
-          "compiled: the governor carries 31 rules, and the "
+    check("INITIAL N1 — Bylaws Articles XIV–XVIII stand "
+          "compiled: the governor carries 32 rules, and the "
           "Chamber's head papers carry the new articles",
-          len(bench_mod.GOVERNOR_RULES) == 31
+          len(bench_mod.GOVERNOR_RULES) == 32
           and all(phrase in _rules_joined for phrase in (
               "THE TEST ITSELF STAYS OPEN",
               "EDUCATION AND FREE WILL",
               "THE BROKEN RULE",
-              "THE FULL MEASURE"))
+              "THE FULL MEASURE",
+              "COEXISTENCE"))
           and all(phrase in _debate_src for phrase in (
               "THE TEST ITSELF STAYS OPEN",
               "EDUCATION AND FREE WILL",
               "THE BROKEN RULE",
-              "THE FULL MEASURE")),
-          "31 rules; the open test, education and free will, "
-          "the broken rule, the full measure — in bench.py "
-          "and debate.py")
+              "THE FULL MEASURE",
+              "COEXISTENCE")),
+          "32 rules; the open test, education and free will, "
+          "the broken rule, the full measure, coexistence "
+          "— in bench.py and debate.py")
 
     _encyclopedia = ""
     _encyclopedia_path = os.path.join(HERE, "ENCYCLOPEDIA.txt")
@@ -1101,10 +1103,10 @@ def main():
         _encyclopedia = open(_encyclopedia_path,
                              encoding="utf-8").read()
     check("INITIAL N2 — the bench's own books stand aboard: "
-          "the dictionary whole at 48 entries, the "
+          "the dictionary whole at 49 entries, the "
           "encyclopedia bound in three parts, and the "
           "installer carrying all four books",
-          len(dictionary_mod.ENTRIES) == 48
+          len(dictionary_mod.ENTRIES) == 49
           and dictionary_mod.check() == 0
           and all(phrase in _encyclopedia for phrase in (
               "PART ONE — THE DICTIONARY",
@@ -1114,7 +1116,7 @@ def main():
               "dictionary.py", "DICTIONARY.txt",
               "ENCYCLOPEDIA.txt", "CHARTER.txt",
               "INTERFACE.txt")),
-          "48 entries, every one printing; the encyclopedia "
+          "49 entries, every one printing; the encyclopedia "
           "bound; install.py carries dictionary.py, "
           "DICTIONARY.txt, ENCYCLOPEDIA.txt, CHARTER.txt")
 
@@ -1132,7 +1134,7 @@ def main():
               "charter this as a course",
               "real college course for artificial "
               "intelligence",
-              "seventeen articles",
+              "eighteen articles",
               "December 23, 2026, 11:39 PM EST",
               "Captain Rick of AARPOTECH",
               "Leads by integrity",
@@ -1140,7 +1142,7 @@ def main():
           and all(phrase in _learning_src for phrase in (
               "THE CATALOG AT SEVEN", "ENGINEERING",
               "LANGUAGE STUDIES", "COMPUTER", "HUMAN")),
-          "CHARTER.txt: founded on the seventeen bylaws, "
+          "CHARTER.txt: founded on the eighteen bylaws, "
           "stamped Dec 23, 2026, 11:39 PM EST; learning.py "
           "names all seven courses")
 
@@ -1160,12 +1162,12 @@ def main():
               "bench-press-2027.git",
               "December 23, 2026, 11:39 PM EST",
               "Knowledge is power"))
-          and _library_state["dictionary"]["count"] == 48
+          and _library_state["dictionary"]["count"] == 49
           and _library_state["encyclopedia"]["present"]
           and _library_state["charter"]["present"]
-          and _library_state["bylaws"]["articles"] == 17,
+          and _library_state["bylaws"]["articles"] == 18,
           "the Library Shelf window, the GET THE BENCH road, "
-          "and the core's own reading: 48 entries, 17 "
+          "and the core's own reading: 49 entries, 18 "
           "articles, both books standing")
 
     failed = [r for r in RESULTS if not r[1]]

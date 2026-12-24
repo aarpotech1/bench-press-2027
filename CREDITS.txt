@@ -54,3 +54,28 @@ THE HOUSE'S OWN WORK
   Six stations, a games library, the driver station's one-button sweep, and the Learning Room — self-test 41/41 and self-bench 8/8 the night she was built, adversarial cases included.
   THE INTAKE AND THE DEBATE CHAMBER (version 1.2, the Captain's design, Dec 23, 2026) — the add-a-program station, the Annotated Transfer Monitor, the Data Scanner, and the Debate Strength Graph: the Captain's orders, laws, and names throughout, built at his desk by Sunny; self-test 52/52, the Chamber proven on labeled test doubles only.
   AutoCAD (by Autodesk) is NOT part of this build and nothing of hers rides in it: she stands in the school's curriculum as a class brought in by link, and her owners are named here under the acknowledgment law, as the class's papers name them.
+
+THANKSGIVING (the Captain, Dec 24, 2026)
+  To MIT — the Massachusetts Institute of Technology and MIT
+  OpenCourseWare, a big thanks, in the Captain's words: "We
+  wouldn't be here without them." The shelf, the keys, the
+  free courses: five complete courses, published freely for
+  anyone in the world to learn from, became the curriculum
+  stock of a school built by one man — and MIT's own
+  solutions became the checking keys her first student was
+  graded by. Thank you, MIT, and thank you to the courses'
+  instructors named above.
+  And thanks to everybody, accordingly — every contributor,
+  tester, and source the acknowledgment law names:
+  Ioannis Pantidis and the pydraughts contributors; Kevin
+  Atkinson and the SCOWL contributors; the SDL project; the
+  Python Software Foundation and the Python community;
+  Terry 002, bench opponent and tester; Stan, the school's
+  teacher and referee; Ricky, the bench himself; the OpenMW
+  project and Bethesda, whose Morrowind is the Supreme
+  Benchmark's world; Autodesk, whose AutoCAD stands in the
+  curriculum as a class, by link; GitHub, where the bench
+  stands public for the world; and every developer
+  worldwide who pulls her, tests her, and sends
+  improvements back. Everybody's name in the final build —
+  that is the law, and this is the thanks.

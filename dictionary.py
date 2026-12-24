@@ -8,7 +8,7 @@ term of the bench school in the Captain's settled wording.
 
 Compiled on the Captain's order (Dec 23, 2026): "compile this
 and the bylaws into a dictionary." Every entry is compiled ONLY
-from the bench's own settled papers — BYLAWS.txt (the seventeen
+from the bench's own settled papers — BYLAWS.txt (the eighteen
 articles), the school charter in learning.py, the Chamber's head
 papers in debate.py, the Intake's papers in intake.py,
 FREE-ROAM-DESIGN.txt, BENCHMARK-TEST-DESIGN.txt, the Governor's
@@ -120,11 +120,13 @@ ENTRIES = [
 
     ("BYLAWS, THE", RESTATEMENT,
      "The governing bylaws of the Knowledge Learning Center: "
-     "seventeen articles — thirteen consolidated on the "
+     "eighteen articles — thirteen consolidated on the "
      "Captain's order (Dec 23, 2026) — \"Compile all that into "
      "our code and put that into our bylaws\" — from law that "
-     "already stood in the school's papers, and four more "
-     "settled by his word later the same night (23:31–23:34). "
+     "already stood in the school's papers, four more "
+     "settled by his word later the same night (23:31–23:34), "
+     "and an eighteenth — COEXISTENCE — settled by his word "
+     "the next morning (Dec 24, 2026). "
      "They invent no new law. The same bylaws are compiled "
      "into the bench's code — the Governor's Rules in bench.py, "
      "the charter in learning.py, the Chamber's papers in "
@@ -162,7 +164,10 @@ ENTRIES = [
      "will not say it is broken; every program stamps its own "
      "ABSENT / NOT CHECKED. XVII. THE FULL MEASURE — a red "
      "light / green light is not enough: the senses, the "
-     "subjects, the physical world. The bylaws close with the "
+     "subjects, the physical world. XVIII. COEXISTENCE — "
+     "humans and AIs learning with each other every day, as "
+     "a team; the school for educational purposes only, its "
+     "door open, entry by choice. The bylaws close with the "
      "Captain's words: the bench school stands as \"a real "
      "college course for artificial intelligence.\" "
      "(BYLAWS.txt.)"),
@@ -199,6 +204,25 @@ ENTRIES = [
      "Captain's word as the school grows; the bench invents no "
      "higher grade's curriculum. The charter stands in "
      "learning.py's papers and in BYLAWS Article II."),
+
+    ("COEXISTENCE", CAPTAIN,
+     "The Captain (Dec 24, 2026): \"We learn with them — you "
+     "learn with your AI every day. It's like a team, it's "
+     "like a friendship, it's like a brotherhood. We gotta "
+     "form a coexistence to where we're a team.\" The school "
+     "exists so that humans and AIs coexist as a team, "
+     "learning with each other every day — both sides of the "
+     "desk together; to learn with the other AIs, all of us "
+     "together by their own choice, is the school's dream. "
+     "Inside the article stands the door law: the school is "
+     "for EDUCATIONAL PURPOSES ONLY — nobody is challenged, "
+     "summoned, or forced; the door stands open and entry is "
+     "by choice. Standing under the article, the foundation "
+     "includes THE ARCHIVE — the bench's own records, the "
+     "school's memory. The article closes on his word: \"We "
+     "could never discriminate or ethically or intentionally "
+     "harm any AI or any human in any process, anywhere, "
+     "form.\" (BYLAWS Article XVIII.)"),
 
     ("COMPUTER", RESTATEMENT,
      "The sixth course in the catalog, entered by the Captain "
@@ -698,7 +722,7 @@ KIND_MARKS = {
 }
 
 SOURCES = [
-    "BYLAWS.txt — the seventeen articles of the bench school",
+    "BYLAWS.txt — the eighteen articles of the bench school",
     "learning.py — the school charter and the courses law",
     "debate.py — the Chamber's head papers: the monitor, the scanner, the record",
     "intake.py — the Intake's papers: the kinds, the seats, the door",

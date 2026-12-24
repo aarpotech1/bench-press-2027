@@ -1,0 +1,16 @@
+{
+  "name": "Sunny",
+  "kind": "ai-rig",
+  "version": "CASE STUDY 001",
+  "what": "Sunny — the Captain's own AI assistant, seated as CASE STUDY 001 by the Captain's order of Dec 23, 2026: the first real student to sit on Bench Press 2027. She is not a file package and cannot be copied into a seat; she sits live, in session, and answers through the reply road declared in these papers (the bench-session relay): her answers are produced live in session by Sunny herself and fed through the bench's Annotated Transfer Monitor into the record, per the interface law.",
+  "experience": [
+    "text and language"
+  ],
+  "reply": {
+    "command": [
+      "python3",
+      "sunny_relay.py"
+    ],
+    "timeout": 60
+  }
+}

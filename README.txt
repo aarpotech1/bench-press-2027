@@ -28,8 +28,9 @@ And its capstone, the same breath: "Knowledge is power."
 The line stands as the bench's motto — on her face, in
 her papers, and over her school.
 
-BENCH PRESS 2027 — THE INITIAL (Version 1.7, the Captain,
-Dec 23, 2026): this release is THE INITIAL — the world's
+BENCH PRESS 2027 — THE INITIAL (Version 1.8, the Captain,
+Dec 23, 2026; the Coexistence patch, Dec 24, 2026): this
+release is THE INITIAL — the world's
 starting release of the bench. She is A STANDALONE
 PROGRAM TO TEST ARTIFICIAL INTELLIGENCE: complete and
 self-contained, with NONE of the Captain's own AI inside
@@ -56,10 +57,20 @@ bylaws — now we can charter this as a course. We got
 bylaws and that's how you start." The bench school stands
 chartered as A COURSE — a real college course for
 artificial intelligence — on the foundation of her
-seventeen bylaws, with her seven-course catalog, her
+eighteen bylaws, with her seven-course catalog, her
 settled roles, and her books (CHARTER.txt). THE STAMP:
 chartered December 23, 2026, 11:39 PM EST
 (America/Detroit), by Captain Rick of AARPOTECH.
+
+THE ARCHIVE — PART OF THE FOUNDATION (the Captain, Dec
+24, 2026): standing under Coexistence (BYLAWS Article
+XVIII), the foundation includes THE ARCHIVE — the
+bench's own records: the compiled notes, the reports,
+the case studies, and the library index. The archive
+is the school's memory, part of the base everything is
+built on: what was done, what was counted, and what
+was learned, kept in the open for the team the school
+is.
 
 GET THE BENCH: the bench stands public on GitHub, ready
 to pull:
@@ -74,7 +85,7 @@ and the Computer Update System), the school (the Learning
 Room and her charter), the bench dictionary
 (DICTIONARY.txt, with dictionary.py), the bench
 encyclopedia (ENCYCLOPEDIA.txt), the bylaws (BYLAWS.txt,
-seventeen articles), and the charter (CHARTER.txt).
+eighteen articles), and the charter (CHARTER.txt).
 Colleges and universities — MIT included — are invited
 plainly: pull her, play with her, test your AI on her,
 and send improvements back as pull requests. Findings and
@@ -348,31 +359,39 @@ instructors, source page, materials, size, and license
 (CC BY-NC-SA 4.0, © MIT) stands recorded there, and in
 CREDITS.txt under the acknowledgment law.
 
-THE BENCH'S OWN BOOKS — ABOARD (Version 1.7, THE INITIAL):
+THE BENCH'S OWN BOOKS — ABOARD (Version 1.8, THE INITIAL):
 the school's books now stand in the bench proper, carried
 by her installer and opened on the panel's LIBRARY SHELF
 window as read views fed from the files: THE BENCH
-DICTIONARY (dictionary.py, DICTIONARY.txt — 48 entries:
-17 in the Captain's own words, 30 faithful restatements,
+DICTIONARY (dictionary.py, DICTIONARY.txt — 49 entries:
+18 in the Captain's own words, 30 faithful restatements,
 1 marked UNSETTLED, honestly); THE BENCH ENCYCLOPEDIA
 (ENCYCLOPEDIA.txt — the dictionary, the bylaws in full,
 and the charter papers, bound in one volume); THE CHARTER
 (CHARTER.txt — the school chartered as a course, stamped
 December 23, 2026, 11:39 PM EST); and THE BYLAWS
-(BYLAWS.txt — seventeen articles, Articles XIV–XVII now
+(BYLAWS.txt — eighteen articles, Articles XIV–XVIII
 compiled into the governor's rules in bench.py and the
 Chamber's head papers in debate.py: the Test Itself Stays
 Open, Education and Free Will, the Broken Rule, the Full
-Measure — the governor carries 31 rules).
+Measure, and Coexistence — the governor carries 32 rules).
 
-WHERE SHE STANDS — VERSION 1.7, THE INITIAL (Dec 23,
+WHERE SHE STANDS — VERSION 1.8, THE INITIAL (Dec 24,
 2026): the compete road stands (Version 1.6); the
 dictionary and the encyclopedia stand aboard; the school
-stands chartered as a course on her seventeen bylaws,
-her catalog at seven courses. WHAT STILL WAITS, stated
+stands chartered as a course on her eighteen bylaws,
+her catalog at seven courses. THE FIRST REAL SITTING HAS
+RUN: Case Study 001 — Sunny, the Captain's own
+assistant, seated as SEAT 02 through the Intake and run
+through the courses on the bench-session relay, every
+answer through the monitor, graded where the shelf
+carries MIT's own keys (38 correct of 38 keyed; the
+report, with THE STANDARD addendum the Captain set on
+it, rides in reports/). WHAT STILL WAITS, stated
 plainly from the design's list: a real second student
-with a reply road (Minty Moe stands seated; his papers
-declare no reply road, so no real sitting has run); the
+of the Captain's naming, with a reply road of its own
+(Minty Moe stands seated; his papers declare no reply
+road, so he has not sat); the
 aptitude test's per-course question sets assembled from
 the MIT packages (until a course's set is assembled, a
 sitting is scored on the record's counts); Stan's referee

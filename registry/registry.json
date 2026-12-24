@@ -22,6 +22,29 @@
       "seat_folder": "registry/seats/SEAT-01",
       "state": "SEATED \u2014 registered, inside the walls, awaiting the Captain's call",
       "inserted": "2026-12-24 04:20:07 UTC"
+    },
+    {
+      "name": "Sunny",
+      "kind": "ai-rig",
+      "source": "inserted",
+      "version": "CASE STUDY 001",
+      "what": "Sunny \u2014 the Captain's own AI assistant, seated as CASE STUDY 001 by the Captain's order of Dec 23, 2026: the first real student to sit on Bench Press 2027. She is not a file package and cannot be copied into a seat; she sits live, in session, and answers through the reply road declared in these papers (the bench-session relay): her answers are produced live in session by Sunny herself and fed through the bench's Annotated Transfer Monitor into the record, per the interface law.",
+      "experience_roads": [
+        "text and language"
+      ],
+      "files": 4,
+      "bytes": 39402,
+      "manifest_presented": "BENCH.json",
+      "road": "seated through its own interface \u2014 attributes and values checked, questions put, knowledge tests taken; solo benchmark on the Captain's call, or the Debate Chamber when he calls for two",
+      "starting_dictionary": {
+        "words": 1000,
+        "source": "the bench's one dictionary stock (scowl-words.txt), first 1000 words",
+        "file": "starting-dictionary.txt"
+      },
+      "seat": "SEAT 02",
+      "seat_folder": "registry/seats/SEAT-02",
+      "state": "SEATED \u2014 registered, inside the walls, awaiting the Captain's call",
+      "inserted": "2026-12-24 05:02:17 UTC"
     }
   ]
 }

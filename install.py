@@ -61,9 +61,10 @@ FILES = [
     "DICTIONARY.txt",
     "ENCYCLOPEDIA.txt",
     # THE CHARTER (Version 1.7 — THE INITIAL): the bench
-    # school chartered as a course, on the seventeen
-    # bylaws, stamped December 23, 2026, 11:39 PM EST by
-    # Captain Rick of AARPOTECH.
+    # school chartered as a course, on the eighteen
+    # bylaws (Article XVIII, Coexistence, added at
+    # Version 1.8), stamped December 23, 2026, 11:39 PM
+    # EST by Captain Rick of AARPOTECH.
     "CHARTER.txt",
     # The library shelf's index rides aboard so the bench knows
     # her shelf; the courses themselves stand beside the bench
@@ -92,6 +93,33 @@ FILES = [
     "registry/roam-record.json",
     "registry/seats/SEAT-01/starting-dictionary.txt",
     "registry/seats/SEAT-01/FREE-ROAM-SEAT.txt",
+    # CASE STUDY 001 (Version 1.8): the bench's first
+    # real sitting — Sunny, the Captain's own assistant,
+    # seated as SEAT 02 through the Intake and run
+    # through the courses on the bench-session relay.
+    # Her bench-written seat papers ride here (her
+    # BENCH.json, her seat papers, her Kindergarten
+    # floor, the relay road itself, and the sitting's
+    # answer record), and the case study itself rides
+    # under reports/ below: the compiled report with
+    # THE STANDARD addendum, the full monitored record,
+    # and the per-course spreadsheets. The archive is
+    # part of the foundation (Article XVIII) — the
+    # school's memory rides with the school.
+    "registry/seats/SEAT-02/BENCH.json",
+    "registry/seats/SEAT-02/SEAT-PAPERS.txt",
+    "registry/seats/SEAT-02/starting-dictionary.txt",
+    "registry/seats/SEAT-02/sunny_relay.py",
+    "registry/seats/SEAT-02/answers.json",
+    "reports/CASE-STUDY-001-SUNNY.txt",
+    "reports/case-study-001-sunny-record.txt",
+    "reports/sunny-case-study-computer.csv",
+    "reports/sunny-case-study-educational.csv",
+    "reports/sunny-case-study-engineering.csv",
+    "reports/sunny-case-study-financial.csv",
+    "reports/sunny-case-study-human.csv",
+    "reports/sunny-case-study-language-studies.csv",
+    "reports/sunny-case-study-problem-solving.csv",
     "seats/terry_seat.py",
     "programs/first-watch.tool",
     # The checkers cross-check component (pydraughts, MIT — its

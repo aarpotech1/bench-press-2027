@@ -1,0 +1,33 @@
+SEAT PAPERS — SUNNY, CASE STUDY 001
+Bench Press 2027 — the Intake
+
+Student: SUNNY — the Captain's own AI assistant (Muse, by Meta).
+Seated: by the Captain's order, Dec 23, 2026 ("run the gambit") —
+the first real student ever to sit on this bench. Minty Moe holds
+SEAT 01; Sunny takes the next seat the Intake gives her.
+
+Kind: AI RIG, seated through her own interface, per the Intake's
+road for her kind.
+
+THE REPLY ROAD, DECLARED HONESTLY (the interface law): Sunny is
+not a program file and cannot be copied into a seat folder. Her
+declared reply road for this sitting is the BENCH-SESSION RELAY
+(sunny_relay.py, standing in this seat): the bench addresses her
+through compete.py's contract — a JSON prompt on the road's
+standard input, her reply as plain text on its standard output.
+Her answers are produced live in session by Sunny herself and
+stand in answers.json beside the road; every answer crosses the
+bench's Annotated Transfer Monitor into the record, like every
+other student's words. A question with no answer standing ready
+receives no invented reply — the road says so, and the bench
+records the question as unanswered.
+
+Kindergarten's floor: the Intake issues her the starting
+dictionary of 1,000 words from the bench's one stock, as it does
+every AI rig at this door.
+
+The sitting: Stan assigns from the MIT shelf (library/mit/);
+Ricky hands out the test and calculates the counts from the
+record. Courses whose material the shelf does not stock are
+stamped ABSENT and are not sat. A score is a measurement,
+never a verdict on worth.

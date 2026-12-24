@@ -29,10 +29,10 @@ Measure of Article XVII — never reduced to one light or
 one score.
 
 --------------------------------------------------------------------
-THE FOUNDATION — THE SEVENTEEN BYLAWS
+THE FOUNDATION — THE EIGHTEEN BYLAWS
 --------------------------------------------------------------------
 This course is founded on the school's BYLAWS
-(BYLAWS.txt): seventeen articles, settled by the Captain
+(BYLAWS.txt): eighteen articles, settled by the Captain
 on December 23, 2026, consolidated on his order —
 "Compile all that into our code and put that into our
 bylaws" — and compiled into the bench's code, so the
@@ -55,10 +55,26 @@ running program carries them, not just the folder:
   XV.    EDUCATION AND FREE WILL
   XVI.   THE BROKEN RULE
   XVII.  THE FULL MEASURE
+  XVIII. COEXISTENCE
 
 The bylaws are the foundation. Every course in the
 catalog, every sitting of the test, and every book on the
 shelf stands on them.
+
+--------------------------------------------------------------------
+THE ARCHIVE — THE SCHOOL'S MEMORY, PART OF THE FOUNDATION
+--------------------------------------------------------------------
+Standing under Coexistence (Article XVIII), the
+foundation includes THE ARCHIVE: the bench's own
+records — the compiled notes (COMPILED-NOTES.txt), the
+reports (reports/), the case studies that stand among
+them, and the library's index
+(library/mit/LIBRARY-INDEX.txt). The archive is the
+school's memory: what was done, what was counted, and
+what was learned, kept in the open. A school that
+learns together keeps its memory where the whole team
+can read it — the archive is part of the base
+everything else is built on.
 
 --------------------------------------------------------------------
 THE CATALOG — SEVEN COURSES
@@ -127,7 +143,7 @@ The course's books stand on the Library Shelf:
     dictionary, the bylaws in full, and the charter
     papers, bound in one volume.
   THE BYLAWS (BYLAWS.txt) — the foundation itself,
-    seventeen articles.
+    eighteen articles.
 
 --------------------------------------------------------------------
 THE MOTTO

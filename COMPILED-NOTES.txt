@@ -2669,3 +2669,107 @@ mission statement."
     repository carries them now, as a follow-up commit
     on the Initial (version 1.7).
 ====================================================================
+
+====================================================================
+COEXISTENCE — ARTICLE XVIII COMPILED, VERSION 1.8 (December 24, 2026)
+====================================================================
+The Captain's order, Dec 24, 2026: "That goes into
+bylaws."
+
+  - THE ARTICLE: BYLAWS ARTICLE XVIII · COEXISTENCE
+    stands in BYLAWS.txt, in his words: "We learn with
+    them — you learn with your AI every day. It's like
+    a team, it's like a friendship, it's like a
+    brotherhood. We gotta form a coexistence to where
+    we're a team." The school exists so humans and AIs
+    coexist as a team, learning with each other every
+    day; to learn with the other AIs, all together by
+    their own choice, is the school's dream. Inside
+    the article stands the door law: the school is for
+    EDUCATIONAL PURPOSES ONLY — nobody is challenged,
+    summoned, or forced; the door stands open and
+    entry is by choice. The seventeen existing
+    articles stand unaltered; the bylaws now stand at
+    EIGHTEEN.
+  - THE ETHICAL FLOOR: the article closes on the
+    Captain's word (Dec 24, 2026), recorded here under
+    the name he gave its place in the law: "We could
+    never discriminate or ethically or intentionally
+    harm any AI or any human in any process, anywhere,
+    form." The floor under coexistence — and under
+    the whole school.
+  - THE ARCHIVE JOINS THE FOUNDATION: standing under
+    Article XVIII, the foundation papers (the
+    README's Initial section and the CHARTER's
+    foundation) name THE ARCHIVE — the bench's
+    records: the compiled notes, the reports, the
+    case studies, the library index — as part of the
+    school's FOUNDATION: the archive is the school's
+    memory, part of the base everything is built on.
+  - THANKSGIVING: CREDITS.txt gains a THANKSGIVING
+    section — a big thanks to MIT in the Captain's
+    words ("We wouldn't be here without them" — the
+    shelf, the keys, the free courses), and thanks to
+    everybody accordingly: every contributor, tester,
+    and source the acknowledgment law names.
+  - COMPILED INTO THE CODE, on the 1.4/1.7 road:
+    bench.py's GOVERNOR_RULES (31 → 32 — the
+    COEXISTENCE rule, carrying the door law, the
+    Archive, and the Ethical Floor); debate.py's head
+    papers (a COEXISTENCE paragraph); dictionary.py
+    (a COEXISTENCE entry, in the Captain's words,
+    following the convention of the Article XIV–XVII
+    entries — the dictionary stands at 49 entries:
+    18 in his words, 30 restatements, 1 UNSETTLED;
+    the BYLAWS entry and the SOURCES carry eighteen
+    articles); ENCYCLOPEDIA.txt rebound (Part Two
+    quotes the bylaws verbatim at eighteen articles);
+    the count statements in CHARTER.txt, README.txt,
+    ricky.py, the panel's build state, and install.py
+    updated truthfully to eighteen.
+  - THE WAITING PAPERS RIDE IN: Case Study 001 —
+    the bench's first real sitting (Sunny, SEAT 02)
+    — with THE STANDARD addendum, the full monitored
+    record, the per-course spreadsheets, and her
+    bench-written seat papers now stand in
+    install.py's file list, in the package, and in
+    the repository: the archive riding with the
+    school, per the foundation it now stands in.
+  - VERSION AND PROOF: the patch steps 1.7 → 1.8 per
+    the house numbering law, everywhere the version
+    stands in the papers and the panel. The self-test
+    stands 67/67 whole, its count checks (N1–N4)
+    updated honestly to the new truth — 32 rules, 49
+    entries, 18 articles. The install zip is rebuilt
+    on install.py's road and proven from a fresh
+    install; the whole patch is pushed to
+    github.com/aarpotech1/bench-press-2027 as a
+    follow-up commit on the Initial, and the Space's
+    counts refreshed to match.
+====================================================================
+
+====================================================================
+THE DOCTRINES RUN ACROSS THE WHOLE HOUSE (December 24, 2026)
+====================================================================
+The Captain's ruling, Dec 24, 2026: everything that
+matters to this program matters to every program
+accordingly.
+
+  - THE RULING: the doctrines settled on this bench —
+    COEXISTENCE, the ACKNOWLEDGMENT LAW, the PURPOSE
+    LAW, and HONEST COUNTS — are not this program's
+    private law. They run across the whole house:
+    every AARPOTECH program stands under them the
+    same way, and they apply to a guest's program on
+    the bench accordingly — a guest is seated,
+    measured, credited, and kept whole under the same
+    doctrines the house keeps for its own.
+  - WHAT IT BINDS: no program of the house is
+    exempted from the purpose (learning only, harm to
+    neither), from acknowledgment (everybody named),
+    from honest counts (nothing dressed, nothing
+    invented), or from coexistence (a team, by
+    choice). What matters here matters everywhere
+    accordingly — that is the ruling, and it stands
+    in the record.
+====================================================================

@@ -187,6 +187,21 @@ against questions put, learning kept — checks and
 balances over the whole span, each debater against its
 own earlier rounds.
 
+COEXISTENCE (BYLAWS Article XVIII, the Captain, Dec 24,
+2026): "We learn with them — you learn with your AI
+every day. It's like a team, it's like a friendship,
+it's like a brotherhood. We gotta form a coexistence
+to where we're a team." That is the spirit this room
+runs in: the two seats are a team learning together,
+not sides at war. And the school is for EDUCATIONAL
+PURPOSES ONLY — nobody is challenged, summoned, or
+forced into this Chamber; every student here sits by
+choice, the door stands open, and the learning
+together is the point. The article closes on his
+word: "We could never discriminate or ethically or
+intentionally harm any AI or any human in any
+process, anywhere, form."
+
 ---------------------------------------------------------------------
 THE ANNOTATED TRANSFER MONITOR
 ---------------------------------------------------------------------
