@@ -2617,3 +2617,29 @@ compiled — the rest without my artificial intelligence" ·
     substance; one check's phrase was matched across a
     line wrap by reading the charter whole-word.
 ====================================================================
+
+====================================================================
+AUTHORSHIP — COMPILED INTO THE INITIAL'S PAPERS (December 23, 2026)
+====================================================================
+The Captain's order, Dec 23, 2026: "I didn't have 20,
+50 — I didn't have a thousand IT techs. It was just
+me. So go ahead and compile all that."
+
+  - THE STATEMENT: Bench Press 2027 and the AARPOTECH
+    body of work were designed and built by one man —
+    Captain Rick of AARPOTECH. No team of twenty, no
+    fifty, no thousand IT techs. Just him. His words:
+    "I didn't have 20, 50 I didn't have a thousand IT
+    techs it was just me."
+  - WHERE IT STANDS: the README's Initial section (an
+    AUTHORSHIP note), CREDITS.txt (the first credit, in
+    THE MAKERS — the designer and builder, one man), and
+    CHARTER.txt (a colophon at the foot of the charter,
+    riding beneath the stamp; the stamp itself is
+    unaltered).
+  - PAPERS ONLY: no version step, and the install zip
+    is NOT rebuilt for this entry — these paper changes
+    catch up in the zip at the next patch step. The
+    repository carries them now, as a follow-up commit
+    on the Initial (version 1.7).
+====================================================================

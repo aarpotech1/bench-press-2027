@@ -36,6 +36,13 @@ improve her: the road in is GitHub Issues and Pull
 Requests (CONTRIBUTING.md at the repository root walks
 the pull-request road in plain words).
 
+AUTHORSHIP (the Captain, Dec 23, 2026): "I didn't have
+20, 50 I didn't have a thousand IT techs it was just
+me." Bench Press 2027 — and the AARPOTECH body of work
+she stands in — was designed and built by one man:
+Captain Rick of AARPOTECH. No team of twenty, no fifty,
+no thousand IT techs. Just him.
+
 THE CHARTER (the Captain, Dec 23, 2026): "There's our
 bylaws — now we can charter this as a course. We got
 bylaws and that's how you start." The bench school stands

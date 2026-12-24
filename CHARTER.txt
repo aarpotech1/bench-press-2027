@@ -153,6 +153,15 @@ papers, under the acknowledgment law: the owners of
 everything the school uses are thanked in CREDITS.txt,
 MIT and its instructors among them.
 
+--------------------------------------------------------------------
+COLOPHON
+--------------------------------------------------------------------
+Designed and built by one man — Captain Rick of
+AARPOTECH. In his words (Dec 23, 2026): "I didn't have
+20, 50 I didn't have a thousand IT techs it was just
+me." No team of twenty, no fifty, no thousand IT
+techs. Just him.
+
 ====================================================================
 "Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
 ====================================================================
