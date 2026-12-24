@@ -27,7 +27,7 @@ term the papers use but never settle — the entry says what
 the papers do say, and invents nothing. A term that is not
 in this dictionary answers plainly: NOT IN THE DICTIONARY.
 
-49 entries.
+52 entries.
 
 --------------------------------------------------------------------
 AI RIG
@@ -100,6 +100,11 @@ CONTAINMENT
 The Containment Law (BYLAWS Article XIII). The Captain, at the Intake: "This is a real benchmark for AI, so make it contained." Every inserted program runs inside the bench's walls — its own seat folder, no reaching out of the bench, no writing outside its seat, no calling home, no touching another seat's program. The bench holds the only door, and every refused road is logged in the open. In code, every path the bench resolves for a seated program passes through the Intake's resolve_in_seat_path, which refuses any road that leaves the seat folder. In the free-roam seat, the game world itself is the seat's boundary.
 
 --------------------------------------------------------------------
+COUNTS WITH THEIR SPREAD
+
+A student's counts shown across their own sittings side by side — per course, in the order the sittings happened — so the growth reads at a glance. Drawn per student, against the student's own earlier sittings only: never a leaderboard, never student against student. Compiled from APPENDAGE ONE, proposal (b), on the Captain's order (Dec 24, 2026); the road stands in compete.py (counts_spread) and on the panel's Compete Floor window.
+
+--------------------------------------------------------------------
 COURSES, THE
 [THE CAPTAIN'S WORDS]
 
@@ -162,6 +167,11 @@ The bench's law as compiled code: the GOVERNOR_RULES list in bench.py — twenty
 HELD AT THE DOOR
 
 The Intake's honest stop: a package whose KIND cannot be told from its papers is HELD AT THE DOOR — registered as held, given no seat, and never seated wrong. The bench never invents a fact about a guest: what its papers do not state, the registry prints UNSTATED. (The Intake's papers, intake.py.)
+
+--------------------------------------------------------------------
+HOMEWORK FROM THE RECORD, THE
+
+When a sitting ends, the bench builds the student's next lesson from their own record: every question the record names as missed or unanswered — and every question that stands ungraded, because no key stands on the shelf for it — becomes their study list, with the shelf material that teaches it, drawn through the library index. The list is written to the student's learning record in their seat: the homework for the learning done alone between sittings, in the Learning Loop's shape. Ungraded is never called missed; an absent course is named as an absence, never as a study item. Compiled from APPENDAGE ONE, proposal (a), on the Captain's order (Dec 24, 2026); the road stands in homework.py.
 
 --------------------------------------------------------------------
 HUMAN
@@ -248,6 +258,11 @@ One of the Intake's three kinds: a Python program. The bench runs it headless ag
 RECORD, THE
 
 The monitor's record: the Chamber's recordable storage, where every annotated transfer is written before it is delivered. The Captain's number stands named in the Chamber's papers: RECORD_CAP_BYTES = 50 MB. The recorder watches the record's size as it writes; at the cap it stops recording, writes the cap's reaching into the record itself, and reports it to the bench. Never a silent overflow; never a byte past the cap. The record is never altered after the fact (the Integrity Law), and it is the record Ricky scores from, Stan referees from, and each student sees the other's outside learning through. (The Chamber's papers, debate.py.)
+
+--------------------------------------------------------------------
+REFEREE'S CHECKLIST, THE
+
+Per answer in a sitting's record, the referee's three plain observation stamps: ANSWERED THE QUESTION · USED THE MATERIAL · BUILT NEW GROUND. The first two are stamped from the record's own evidence — the answer's presence against the question, and the set material carried in the answer. The third is stamped as an OBSERVATION, with its limit stated in the papers: it sees less than the other two (the Broken Rule). Observations, never scores. Compiled from APPENDAGE ONE, proposal (c), on the Captain's order (Dec 24, 2026); the road stands in compete.py (referee_checklist), in every sitting report.
 
 --------------------------------------------------------------------
 REVERSE-ENGINEERING CONVERSATION

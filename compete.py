@@ -118,6 +118,34 @@ Stan. THE CHAMBER STAYS KIND, and the PURPOSE LAW stands
 over the whole floor: this is all for AI and human learning
 only.
 
+---------------------------------------------------------------------
+THE REFEREE'S CHECKLIST (compiled from APPENDAGE ONE,
+proposal (c), on the Captain's order, Dec 24, 2026)
+---------------------------------------------------------------------
+Per answer in a sitting's record, Stan records three
+plain OBSERVATION stamps: ANSWERED THE QUESTION · USED
+THE MATERIAL · BUILT NEW GROUND. The first two are
+stamped from the record's own evidence — the answer's
+presence against the question that stood before it, and
+the set material carried in the answer. The third is
+stamped as an OBSERVATION, and its limit stands here in
+the papers: it sees less than the other two (the Broken
+Rule) — it observes new matter in an answer; it does not
+prove it. Observations, never scores: no stamp is a
+grade, no total is a verdict, and no winner language
+stands anywhere on this floor.
+
+---------------------------------------------------------------------
+COUNTS WITH THEIR SPREAD (compiled from APPENDAGE ONE,
+proposal (b), on the Captain's order, Dec 24, 2026)
+---------------------------------------------------------------------
+A student's counts stand across their own sittings side
+by side — per course, in the order the sittings happened
+— so their growth reads at a glance: the spread. The
+spread is drawn per student, against the student's own
+earlier sittings only. Never a leaderboard; never
+student against student.
+
 Readable source, per the house code rule. Standard library
 only. Run the standing state with:
 
@@ -138,6 +166,7 @@ sys.path.insert(0, HERE)
 
 import bench as bench_mod
 import debate as debate_mod
+import homework as homework_mod
 import intake as intake_mod
 
 STATION_NAME = "THE COMPETE FLOOR — THE SITTING RUNNER"
@@ -498,6 +527,81 @@ def _counts_line(totals):
 
 
 # ---------------------------------------------------------------------
+# COUNTS WITH THEIR SPREAD — a student's sittings side by
+# side, per course, in the order they happened, so the
+# growth reads at a glance. Drawn per student, against
+# the student's own earlier sittings only: never a
+# leaderboard, never student against student
+# (APPENDAGE ONE, proposal (b), compiled Dec 24, 2026).
+# ---------------------------------------------------------------------
+
+SPREAD_LAW = ("each student against their own earlier "
+              "sittings only — never a leaderboard, "
+              "never student against student")
+
+
+def counts_spread(history):
+    """The spread of the compete history: for each
+    student, their sittings grouped by course, in the
+    order they happened, each row the sitting's own
+    counts. One student per spread; students are never
+    set against each other here."""
+    spread = {}
+    for name, rows in (history.get("students")
+                       or {}).items():
+        courses = {}
+        for row in rows:
+            courses.setdefault(row["course"], []).append({
+                "when": row["when"],
+                "opponent": row["opponent"],
+                "turns": row["turns"],
+                "words": row["words"],
+                "questions_received":
+                    row.get("questions_received", 0),
+                "questions_answered":
+                    row.get("questions_answered", 0),
+                "questions_received":
+                    row["questions_received"],
+            })
+        spread[name] = {"law": SPREAD_LAW,
+                        "sittings": len(rows),
+                        "courses": courses}
+    return spread
+
+
+def spread_lines(spread):
+    """The spread, printed: one student's sittings side
+    by side, course by course."""
+    lines = []
+    if not spread:
+        lines.append("No sittings stand in the history "
+                     "yet — the spread is empty, and "
+                     "says so.")
+        return lines
+    for name in sorted(spread):
+        mine = spread[name]
+        lines.append("%s — %d sitting(s) on the record "
+                     "(%s):"
+                     % (name, mine["sittings"],
+                        mine["law"]))
+        for course in sorted(mine["courses"]):
+            rows = mine["courses"][course]
+            lines.append("  %s — %d sitting(s), side by "
+                         "side:" % (course, len(rows)))
+            for number, row in enumerate(rows, 1):
+                lines.append(
+                    "    %d. %s · vs %s — turns %d · "
+                    "words %d · questions answered %d "
+                    "of %d put to it"
+                    % (number, row["when"],
+                       row["opponent"], row["turns"],
+                       row["words"],
+                       row["questions_answered"],
+                       row["questions_received"]))
+    return lines
+
+
+# ---------------------------------------------------------------------
 # THE REFEREE'S VIEW — Stan's named reading of one sitting,
 # drawn from the monitor's own annotations: the transfers,
 # the held crossings, the scanner's flags. Stan referees from
@@ -524,6 +628,225 @@ def referee_view(annotations):
     if not held:
         lines.append("  the scanner flagged nothing this "
                      "sitting; every crossing was debate words")
+    return lines
+
+
+# ---------------------------------------------------------------------
+# THE REFEREE'S CHECKLIST — Stan's three observation
+# stamps per answer, read from the sitting's own record
+# (the transcript the monitor wrote): ANSWERED THE
+# QUESTION · USED THE MATERIAL · BUILT NEW GROUND.
+# The first two are stamped from the record's evidence;
+# the third is an OBSERVATION with its limit stated —
+# it sees less than the other two (the Broken Rule).
+# Observations, never scores (APPENDAGE ONE, proposal
+# (c), compiled Dec 24, 2026).
+# ---------------------------------------------------------------------
+
+_CHECKLIST_STOPWORDS = frozenset(
+    "about above after again against being below between "
+    "could every first from have into itself more most "
+    "other over should since still such than that their "
+    "them then there these they this those through under "
+    "very what when where which while with would your "
+    "yours".split())
+
+_TRANSFER_HEAD = None  # built lazily from the monitor's name
+
+
+def _distinctive_terms(text):
+    """The record's working words: lowercase words of
+    five letters or more, minus the common glue."""
+    import re as _re
+    words = _re.findall(r"[a-z][a-z\-']+", (text or "").lower())
+    return set(w for w in words
+               if len(w) >= 5
+               and w not in _CHECKLIST_STOPWORDS)
+
+
+def _read_transfers(transcript_path):
+    """The transfers of a sitting, read back from the
+    record the monitor wrote: each transfer's round,
+    seats, held state, and words, in order. The record
+    is the evidence; the checklist reads nothing else."""
+    global _TRANSFER_HEAD
+    if _TRANSFER_HEAD is None:
+        import re as _re
+        _TRANSFER_HEAD = _re.compile(
+            r"^\[%s \u2014 round (\d+) \u00b7 (.+?) -> "
+            r"(.+?) \u00b7 (\d+) words" % _re.escape(
+                debate_mod.MONITOR_NAME))
+    transfers = []
+    current = None
+    with open(transcript_path, encoding="utf-8") as handle:
+        raw_lines = handle.read().splitlines()
+    for line in raw_lines:
+        match = _TRANSFER_HEAD.match(line)
+        if match:
+            if current is not None:
+                transfers.append(current)
+            current = {"round": int(match.group(1)),
+                       "from": match.group(2),
+                       "to": match.group(3),
+                       "held": "HELD" in line,
+                       "_text": []}
+            continue
+        if current is not None:
+            if line.startswith("["):
+                transfers.append(current)
+                current = None
+                continue
+            current["_text"].append(line)
+    if current is not None:
+        transfers.append(current)
+    for transfer in transfers:
+        text = "\n".join(transfer.pop("_text")).strip()
+        transfer["text"] = text
+    return transfers
+
+
+def referee_checklist(transcript_path, assignment):
+    """Stan's checklist for one sitting, per answer.
+    Returns the list of per-answer stamp records, in the
+    order the answers stand in the record. A held
+    transfer is named as held and carries no stamps —
+    it was not delivered, so there is no answer to
+    observe."""
+    material = assignment["material"]
+    material_text = " ".join([
+        assignment["course"], assignment["subject"],
+        material["number"], material["title"]])
+    material_terms = _distinctive_terms(material_text)
+    transfers = _read_transfers(transcript_path)
+    incoming = {}
+    checklist = []
+    for transfer in transfers:
+        speaker = transfer["from"]
+        hearer = transfer["to"]
+        if transfer["held"]:
+            checklist.append({
+                "round": transfer["round"],
+                "student": speaker, "held": True,
+                "stamps": {},
+                "note": "held for the Captain's eye — "
+                        "recorded, not delivered; no "
+                        "answer stands to observe"})
+            incoming[hearer] = None
+            continue
+        text = transfer["text"]
+        before = incoming.get(speaker)
+        answer_terms = _distinctive_terms(text)
+        # STAMP ONE — ANSWERED THE QUESTION: the answer's
+        # presence against the question. Where words
+        # stood before this turn, the question is theirs;
+        # at a student's first turn, the question is
+        # Stan's assignment itself.
+        if before is not None:
+            questions = debate_mod.count_questions(before)
+            if questions > 0:
+                stamp_one = {
+                    "stamped": bool(text.strip()),
+                    "evidence": "the words before this "
+                                "turn carried %d "
+                                "question(s); an answer "
+                                "stands in the record "
+                                "against them" % questions}
+            else:
+                stamp_one = {
+                    "stamped": False,
+                    "evidence": "no question stood in "
+                                "the words before this "
+                                "turn — the stamp is "
+                                "not given"}
+            before_terms = _distinctive_terms(before)
+        else:
+            stamp_one = {
+                "stamped": bool(text.strip())
+                and bool(answer_terms & material_terms),
+                "evidence": "the opening turn: the "
+                            "question before it is "
+                            "Stan's assignment itself, "
+                            "and the stamp reads whether "
+                            "the answer takes the "
+                            "assignment up"}
+            before_terms = material_terms
+        # STAMP TWO — USED THE MATERIAL: the set
+        # material cited or carried in the answer.
+        shared = sorted(answer_terms & material_terms)
+        stamp_two = {
+            "stamped": bool(shared),
+            "evidence": ("the set material stands in "
+                         "the answer: %s"
+                         % ", ".join(shared[:4]))
+            if shared else
+            "no term of the set material stands in "
+            "the answer"}
+        # STAMP THREE — BUILT NEW GROUND: an OBSERVATION.
+        # It sees less than the other two (the Broken
+        # Rule): new matter in the answer, beyond the
+        # material and the words before it, observed —
+        # never proved.
+        new_terms = sorted(answer_terms - material_terms
+                           - before_terms)
+        stamp_three = {
+            "stamped": len(new_terms) >= 3,
+            "observation": True,
+            "evidence": ("OBSERVATION — the answer "
+                         "carries matter beyond the set "
+                         "material and the words before "
+                         "it (%s); this stamp observes, "
+                         "it does not prove: it sees "
+                         "less than the other two, per "
+                         "the Broken Rule"
+                         % ", ".join(new_terms[:4]))
+            if len(new_terms) >= 3 else
+            "OBSERVATION — no new matter beyond the "
+            "material and the words before it is "
+            "observed in this answer; this stamp sees "
+            "less than the other two, per the Broken "
+            "Rule"}
+        checklist.append({
+            "round": transfer["round"],
+            "student": speaker, "held": False,
+            "stamps": {
+                "answered_the_question": stamp_one,
+                "used_the_material": stamp_two,
+                "built_new_ground": stamp_three}})
+        incoming[hearer] = text
+    return checklist
+
+
+def checklist_lines(checklist):
+    """The checklist, printed for the sitting report:
+    Stan's stamps, per answer, with their evidence.
+    Observations, never scores."""
+    lines = ["Stan's observation stamps, per answer — "
+             "observations, never scores:"]
+    if not checklist:
+        lines.append("  no answers stand in the record "
+                     "to observe")
+        return lines
+    for entry in checklist:
+        if entry["held"]:
+            lines.append("  round %d · %s — %s"
+                         % (entry["round"],
+                            entry["student"],
+                            entry["note"]))
+            continue
+        stamps = entry["stamps"]
+        lines.append("  round %d · %s:"
+                     % (entry["round"], entry["student"]))
+        for key, label in (
+                ("answered_the_question",
+                 "ANSWERED THE QUESTION"),
+                ("used_the_material", "USED THE MATERIAL"),
+                ("built_new_ground",
+                 "BUILT NEW GROUND (observation)")):
+            stamp = stamps[key]
+            lines.append("    [%s] %s — %s"
+                         % ("STAMPED" if stamp["stamped"]
+                            else "not stamped",
+                            label, stamp["evidence"]))
     return lines
 
 
@@ -586,6 +909,8 @@ def run_sitting(name_a, name_b, course, subject=None,
     result = debate_mod.run_debate(
         rig_a, rig_b, topic, rounds, report_path=transcript_path)
     totals = result["strength"]["totals"]
+    checklist = referee_checklist(transcript_path,
+                                  assignment)
 
     history = load_history(reports_dir)
     opened = _now()
@@ -672,6 +997,13 @@ def run_sitting(name_a, name_b, course, subject=None,
     for line in referee_view(result["annotations"]):
         lines.append("  " + line)
     lines.append("")
+    lines.append("THE REFEREE'S CHECKLIST — %s: three "
+                 "observation stamps per answer, read "
+                 "from the record. Observations, never "
+                 "scores:" % REFEREE_NAME)
+    for line in checklist_lines(checklist):
+        lines.append("  " + line)
+    lines.append("")
     lines.append("RICKY'S CALCULATION — %s: the aptitude "
                  "counts from the honest record. Measurements, "
                  "never verdicts on worth:" % MEASURER_NAME)
@@ -701,10 +1033,36 @@ def run_sitting(name_a, name_b, course, subject=None,
                  "kept: this report, the debate record above, "
                  "and each student's counts in the bench's "
                  "compete history (%s), carried into the next "
-                 "sitting. The per-student learning records as "
-                 "their own files stand on the design's "
-                 "not-yet-built list still, and the bench says "
-                 "so." % history_path)
+                 "sitting. Each student's own learning record "
+                 "stands in their seat, and the homework below "
+                 "is written toward it." % history_path)
+    lines.append("")
+    lines.append("THE HOMEWORK — the study list each student "
+                 "carries away, built from their own record "
+                 "by %s (homework.py):"
+                 % homework_mod.ROAD_NAME)
+    for entry in (entry_a, entry_b):
+        _h_lines, _h_summary = homework_mod.build_study_list(
+            entry["name"], reports_dir)
+        if _h_summary.get("standing") == "NO RECORD":
+            lines.append(
+                "  %s — no per-question record stands under "
+                "their name, so no study list is built from "
+                "this sitting, and none is invented. (A "
+                "debate sitting's record is the transcript "
+                "and the counts; the homework road reads "
+                "per-question records.)" % entry["name"])
+        else:
+            lines.append(
+                "  %s — %d study item(s) from their record: "
+                "%d missed, %d unanswered, %d ungraded; "
+                "the full list is written to their "
+                "learning record by the homework road."
+                % (entry["name"],
+                   len(_h_summary["items"]),
+                   _h_summary["missed"],
+                   _h_summary["unanswered"],
+                   _h_summary["ungraded"]))
     lines.append("")
     lines.append("Closed: %s" % _now())
     lines.append("Calculated and signed by Ricky — Artificial "
@@ -724,6 +1082,7 @@ def run_sitting(name_a, name_b, course, subject=None,
         "rounds": rounds,
         "report": report_path,
         "record": transcript_path,
+        "checklist": checklist,
         "strength": result["strength_path"],
         "history": {name: rows for name, rows
                     in history["students"].items()},
@@ -737,6 +1096,7 @@ def run_sitting(name_a, name_b, course, subject=None,
             "strength_path": result["strength_path"],
             "last_path": last_path, "history_path": history_path,
             "assignment": assignment, "totals": totals,
+            "checklist": checklist,
             "annotations": result["annotations"],
             "history": history}
 
@@ -812,6 +1172,8 @@ def panel_summary(intake=None, reports_dir=None):
         "courses": courses,
         "last_sitting": last,
         "history": history["students"],
+        "spread": counts_spread(history),
+        "spread_law": SPREAD_LAW,
         "standing": standing,
         "note": ("Stan assigns the work from the library "
                  "shelf and referees from the record; Ricky "

@@ -1103,10 +1103,10 @@ def main():
         _encyclopedia = open(_encyclopedia_path,
                              encoding="utf-8").read()
     check("INITIAL N2 — the bench's own books stand aboard: "
-          "the dictionary whole at 49 entries, the "
+          "the dictionary whole at 52 entries, the "
           "encyclopedia bound in three parts, and the "
           "installer carrying all four books",
-          len(dictionary_mod.ENTRIES) == 49
+          len(dictionary_mod.ENTRIES) == 52
           and dictionary_mod.check() == 0
           and all(phrase in _encyclopedia for phrase in (
               "PART ONE — THE DICTIONARY",
@@ -1116,7 +1116,7 @@ def main():
               "dictionary.py", "DICTIONARY.txt",
               "ENCYCLOPEDIA.txt", "CHARTER.txt",
               "INTERFACE.txt")),
-          "49 entries, every one printing; the encyclopedia "
+          "52 entries, every one printing; the encyclopedia "
           "bound; install.py carries dictionary.py, "
           "DICTIONARY.txt, ENCYCLOPEDIA.txt, CHARTER.txt")
 
@@ -1162,13 +1162,144 @@ def main():
               "bench-press-2027.git",
               "December 23, 2026, 11:39 PM EST",
               "Knowledge is power"))
-          and _library_state["dictionary"]["count"] == 49
+          and _library_state["dictionary"]["count"] == 52
           and _library_state["encyclopedia"]["present"]
           and _library_state["charter"]["present"]
           and _library_state["bylaws"]["articles"] == 18,
           "the Library Shelf window, the GET THE BENCH road, "
-          "and the core's own reading: 49 entries, 18 "
+          "and the core's own reading: 52 entries, 18 "
           "articles, both books standing")
+
+    # ---------------------------------------------------------
+    # 16. APPENDAGE ONE, COMPILED (Version 1.9 — the
+    #     Captain approved the study whole, Dec 24, 2026:
+    #     "We need this, and through the whole thing —
+    #     compile it within the benchmark program.")
+    #     The three roads, proven on fixtures and on the
+    #     real record.
+    # ---------------------------------------------------------
+    print("\n16. APPENDAGE ONE, COMPILED — the homework, "
+          "the spread, the checklist")
+    import csv as _csv
+    import homework as homework_mod
+
+    _hw_dir = tempfile.mkdtemp(prefix="bp-appendage-hw-")
+    _hw_header = ["student", "course", "question_number",
+                  "source", "key_check", "student_answer",
+                  "answer_words"]
+
+    def _hw_row(number, key, answer):
+        return ["Fixture Pupil", "Educational", str(number),
+                "MIT 11.124 — Assignments page", key, answer,
+                "3"]
+
+    with open(os.path.join(
+            _hw_dir,
+            "fixture-pupil-case-study-educational.csv"),
+            "w", newline="", encoding="utf-8") as _handle:
+        _writer = _csv.writer(_handle)
+        _writer.writerow(_hw_header)
+        _writer.writerow(_hw_row(1, "CORRECT",
+                                 "the right answer"))
+        _writer.writerow(_hw_row(2, "INCORRECT",
+                                 "a wrong answer"))
+        _writer.writerow(_hw_row(
+            3, "NO KEY — nothing on the shelf keys this "
+            "question", "an answer stands"))
+        _writer.writerow(_hw_row(4, "INCORRECT", ""))
+    _hw_lines, _hw_summary = homework_mod.build_study_list(
+        "Fixture Pupil", _hw_dir)
+    _hw_text = "\n".join(_hw_lines)
+    _sunny_record = ""
+    _sunny_record_path = os.path.join(
+        HERE, "registry", "seats", "SEAT-02",
+        "LEARNING-RECORD.txt")
+    if os.path.isfile(_sunny_record_path):
+        _sunny_record = open(_sunny_record_path,
+                             encoding="utf-8").read()
+    check("APPENDAGE A1 — THE HOMEWORK FROM THE RECORD: "
+          "the study list is built from the student's own "
+          "record — missed and unanswered named, ungraded "
+          "named as ungraded and never as missed, correct "
+          "answers left off — and Sunny's own list stands "
+          "in her learning record from Case Study 001",
+          _hw_summary["missed"] == 1
+          and _hw_summary["unanswered"] == 1
+          and _hw_summary["ungraded"] == 1
+          and _hw_summary["correct"] == 1
+          and len(_hw_summary["items"]) == 3
+          and "ungraded is not missed" in _hw_text
+          and "11.124" in _hw_text
+          and '"homework.py"' in _install_src
+          and '"registry/seats/SEAT-02/'
+          'LEARNING-RECORD.txt"' in _install_src
+          and "6 study item(s)" in _sunny_record
+          and "UNGRADED" in _sunny_record
+          and "11.124" in _sunny_record,
+          "fixture: 1 missed, 1 unanswered, 1 ungraded, "
+          "1 correct left off; Sunny's record: 6 study "
+          "items, all UNGRADED, from MIT 11.124")
+
+    _spread_history = {"students": {"Fixture Pupil": [
+        {"when": "first", "opponent": "Other",
+         "course": "Educational", "turns": 2, "words": 10,
+         "questions_received": 1, "questions_answered": 1},
+        {"when": "second", "opponent": "Other",
+         "course": "Financial", "turns": 3, "words": 20,
+         "questions_received": 2, "questions_answered": 2},
+        {"when": "third", "opponent": "Other",
+         "course": "Educational", "turns": 4, "words": 30,
+         "questions_received": 2,
+         "questions_answered": 1}]}}
+    _spread = compete.counts_spread(_spread_history)
+    _fp_spread = _spread.get("Fixture Pupil", {})
+    _panel_summary19 = compete.panel_summary(
+        intake=_intake, reports_dir=_comp_reports)
+    check("APPENDAGE A2 — COUNTS WITH THEIR SPREAD: a "
+          "student's sittings stand side by side per "
+          "course, in the order they happened, under the "
+          "law that it is never a leaderboard — in the "
+          "code, in the panel's state, and on the "
+          "Compete Floor window",
+          _fp_spread.get("sittings") == 3
+          and [row["when"] for row in
+               _fp_spread["courses"]["Educational"]]
+          == ["first", "third"]
+          and "never a leaderboard" in compete.SPREAD_LAW
+          and "spread" in _panel_summary19
+          and "COUNTS WITH THEIR SPREAD" in panel,
+          "three sittings grouped Educational/Financial/"
+          "Educational in recorded order; the spread "
+          "law printed where the spread stands")
+
+    _checklist = _sitting.get("checklist") or []
+    _report19 = open(_sitting["report"],
+                     encoding="utf-8").read()
+    _last19 = {}
+    if os.path.isfile(_sitting["last_path"]):
+        _last19 = json.load(open(_sitting["last_path"],
+                                 encoding="utf-8"))
+    check("APPENDAGE A3 — THE REFEREE'S CHECKLIST: three "
+          "observation stamps per answer in the sitting "
+          "report and its record — the first two from the "
+          "record's evidence, the third an observation "
+          "with its limit stated — and the homework named "
+          "at the sitting's end",
+          len(_checklist) == 4
+          and all("answered_the_question" in entry["stamps"]
+                  and "used_the_material" in entry["stamps"]
+                  and "built_new_ground" in entry["stamps"]
+                  for entry in _checklist)
+          and all(entry["stamps"]["built_new_ground"]
+                  ["observation"] for entry in _checklist)
+          and "THE REFEREE'S CHECKLIST" in _report19
+          and "Observations, never scores" in _report19
+          and "Broken Rule" in _report19
+          and "THE HOMEWORK" in _report19
+          and "checklist" in _last19,
+          "4 answers stamped in the K3 sitting; the "
+          "observation limit stated in the report; the "
+          "checklist rides in last-compete.json")
 
     failed = [r for r in RESULTS if not r[1]]
     print("\n%d checks: %d passed, %d failed"

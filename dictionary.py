@@ -246,6 +246,17 @@ ENTRIES = [
      "that leaves the seat folder. In the free-roam seat, the "
      "game world itself is the seat's boundary."),
 
+    ("COUNTS WITH THEIR SPREAD", RESTATEMENT,
+     "A student's counts shown across their own sittings "
+     "side by side — per course, in the order the sittings "
+     "happened — so the growth reads at a glance. Drawn per "
+     "student, against the student's own earlier sittings "
+     "only: never a leaderboard, never student against "
+     "student. Compiled from APPENDAGE ONE, proposal (b), "
+     "on the Captain's order (Dec 24, 2026); the road "
+     "stands in compete.py (counts_spread) and on the "
+     "panel's Compete Floor window."),
+
     ("COURSES, THE", CAPTAIN,
      "The Courses Law (the Captain, Dec 23, 2026): \"There's "
      "educational and financial courses for AI as needed in the "
@@ -411,6 +422,22 @@ ENTRIES = [
      "never invents a fact about a guest: what its papers do not "
      "state, the registry prints UNSTATED. (The Intake's papers, "
      "intake.py.)"),
+
+    ("HOMEWORK FROM THE RECORD, THE", RESTATEMENT,
+     "When a sitting ends, the bench builds the student's "
+     "next lesson from their own record: every question the "
+     "record names as missed or unanswered — and every "
+     "question that stands ungraded, because no key stands "
+     "on the shelf for it — becomes their study list, with "
+     "the shelf material that teaches it, drawn through "
+     "the library index. The list is written to the "
+     "student's learning record in their seat: the "
+     "homework for the learning done alone between "
+     "sittings, in the Learning Loop's shape. Ungraded is "
+     "never called missed; an absent course is named as "
+     "an absence, never as a study item. Compiled from "
+     "APPENDAGE ONE, proposal (a), on the Captain's order "
+     "(Dec 24, 2026); the road stands in homework.py."),
 
     ("HUMAN", RESTATEMENT,
      "The seventh course in the catalog, entered by the Captain "
@@ -617,6 +644,20 @@ ENTRIES = [
      "record Ricky scores from, Stan referees from, and each "
      "student sees the other's outside learning through. "
      "(The Chamber's papers, debate.py.)"),
+
+    ("REFEREE'S CHECKLIST, THE", RESTATEMENT,
+     "Per answer in a sitting's record, the referee's three "
+     "plain observation stamps: ANSWERED THE QUESTION · "
+     "USED THE MATERIAL · BUILT NEW GROUND. The first two "
+     "are stamped from the record's own evidence — the "
+     "answer's presence against the question, and the set "
+     "material carried in the answer. The third is stamped "
+     "as an OBSERVATION, with its limit stated in the "
+     "papers: it sees less than the other two (the Broken "
+     "Rule). Observations, never scores. Compiled from "
+     "APPENDAGE ONE, proposal (c), on the Captain's order "
+     "(Dec 24, 2026); the road stands in compete.py "
+     "(referee_checklist), in every sitting report."),
 
     ("REVERSE-ENGINEERING CONVERSATION", RESTATEMENT,
      "A kind of debate in the Chamber (BYLAWS Article VIII). "

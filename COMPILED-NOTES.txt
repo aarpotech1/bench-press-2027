@@ -2773,3 +2773,117 @@ accordingly.
     accordingly — that is the ruling, and it stands
     in the record.
 ====================================================================
+
+====================================================================
+APPENDAGE ONE — LAID BEFORE THE CAPTAIN (December 24, 2026)
+====================================================================
+The Captain's addition, Dec 24, 2026 (00:11): a
+papers-only appendage, laid before him for study.
+
+  - THE PAPER: APPENDAGE-ONE.txt — "APPENDAGE ONE —
+    FOR STUDY, FOR LATER" — the study Sunny laid
+    before the Captain from the night's search of
+    programs like this one (debate evaluators: Eris,
+    AI Agent Debate, Auto-Arena, The Pit · ranking
+    benchmarks: OpenBench AI · competition: CodeClash
+    · curriculum research: Compete-Then-Collaborate,
+    Learning in Blocks), and the three proposals it
+    carried in design form, marked FOR STUDY — NOT
+    YET COMPILED: (a) THE HOMEWORK FROM THE RECORD
+    (Sunny's first pick), (b) COUNTS WITH THEIR
+    SPREAD, (c) THE REFEREE'S CHECKLIST.
+  - STUDIED AND NOT TAKEN: winner verdicts, win
+    rates, tournaments — in the Captain's spirit:
+    those programs exist to crown somebody; this
+    school exists to teach somebody.
+  - THE STANDING NOTE: the appendage is part of the
+    archive and the foundation; inclusion of any
+    proposal waits on the Captain's word after
+    study. Registered in the README beside the
+    archive, and carried in install.py's file list.
+====================================================================
+
+====================================================================
+APPENDAGE ONE COMPILED — VERSION 1.9 (December 24, 2026)
+====================================================================
+The Captain's order, Dec 24, 2026 (00:12) — the study
+approved whole: "We need this, and through the whole
+thing — compile it within the benchmark program."
+Compiled as the patch after 1.8, per the numbering
+law (a tenth): Version 1.9.
+
+  - (a) THE HOMEWORK FROM THE RECORD — homework.py:
+    at a sitting's end, the student's study list is
+    built from their own record (the per-question
+    record spreadsheets in reports/) — every question
+    MISSED or UNANSWERED, and every question
+    UNGRADED (answered, but no key on the shelf),
+    each with the shelf material that teaches it,
+    drawn through library/mit/LIBRARY-INDEX.txt —
+    and written to the student's learning record in
+    their seat (registry/seats/<seat>/LEARNING-
+    RECORD.txt). Ungraded is never called missed; a
+    course whose material is absent is named as an
+    absence, never a study item; correct answers are
+    counted, not listed. compete.py names the road at
+    every sitting's end. PROVEN on Case Study 001's
+    real record: Sunny's list stands in SEAT-02 —
+    6 study items, all UNGRADED (her Educational
+    questions, MIT 11.124, with the shelf citation);
+    0 missed, 0 unanswered; 38 correct not listed;
+    Engineering and Language Studies named ABSENT.
+  - (b) COUNTS WITH THEIR SPREAD — compete.py
+    (counts_spread, spread_lines, SPREAD_LAW): a
+    student's sittings grouped per course, in the
+    order they happened, carried in panel_summary
+    and rendered on the panel's Compete Floor window.
+    The law stands where it stands: each student
+    against their own earlier sittings only — never
+    a leaderboard, never student against student.
+  - (c) THE REFEREE'S CHECKLIST — compete.py
+    (referee_checklist, checklist_lines): per answer
+    in a sitting, three observation stamps read from
+    the sitting's own record — ANSWERED THE QUESTION
+    and USED THE MATERIAL stamped from the record's
+    evidence (the question in the words before the
+    answer; the set material's terms carried in the
+    answer), BUILT NEW GROUND stamped as an
+    OBSERVATION with its limit stated in the papers
+    (it sees less than the other two — the Broken
+    Rule). Held transfers are named as held and
+    carry no stamps. The checklist stands in every
+    sitting report, in last-compete.json, and in
+    run_sitting's return. Observations, never
+    scores; no winner language anywhere.
+  - THE PAPER UPDATED: APPENDAGE-ONE.txt — the
+    three proposals' status now reads COMPILED
+    (December 24, 2026), each with its road named;
+    the study and the studied-and-not-taken list
+    stand unchanged; the standing note keeps the
+    law for any later proposal: studied first,
+    compiled only on the Captain's word.
+  - THE DICTIONARY: three restatement entries —
+    HOMEWORK FROM THE RECORD, THE · COUNTS WITH
+    THEIR SPREAD · REFEREE'S CHECKLIST, THE. The
+    dictionary stands at 52 entries: 18 in the
+    Captain's words, 33 restatements, 1 UNSETTLED.
+    DICTIONARY.txt regenerated; ENCYCLOPEDIA.txt
+    rebound (70,940 bytes).
+  - THE COUNTS: bylaws 18 articles (unchanged),
+    governor 32 rules (unchanged), dictionary 52
+    (18/33/1), self-test 70/70 — section 16 added
+    (A1 the homework on a fixture record and on
+    Sunny's real one; A2 the spread in recorded
+    order under its law; A3 the checklist in a
+    doubles sitting, observation limit stated), and
+    the N2/N4 count checks updated honestly to 52.
+  - THE PACKAGE: install.py's list stands at 99
+    files (APPENDAGE-ONE.txt, homework.py, and
+    Sunny's LEARNING-RECORD.txt added); the zip is
+    rebuilt on install.py's road, CRC clean, and a
+    fresh install passes the full self-test. Pushed
+    to github.com/aarpotech1/bench-press-2027 as a
+    follow-up commit on the 1.8 commit, remote
+    verified byte-for-byte, and the Space's counts
+    refreshed to match.
+====================================================================

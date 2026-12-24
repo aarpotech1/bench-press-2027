@@ -258,7 +258,7 @@ def bench_summary():
         "program": PROGRAM_NAME,
         "program_title": PROGRAM_TITLE,
         "release": ("BENCH PRESS 2027 — THE INITIAL "
-                    "(Version 1.8): a standalone program to "
+                    "(Version 1.9): a standalone program to "
                     "test artificial intelligence. Free for "
                     "the world; developers worldwide are "
                     "invited to pull her from GitHub, "

@@ -125,12 +125,12 @@ var BENCH = {
     tournament:"The Battle Bot Tournament \u2014 the bench is the ring. Round-robin: every bot meets every other bot at chess, checkers, and Scrabble.",
     dictionary_words:107729,
     dictionary:"THE ONE DICTIONARY \u2014 SCOWL 2020.12.07 (english-words levels 10-70), standing in for the US national tournament standard, which is not freely downloadable; never labeled the official list.",
-    release:"BENCH PRESS 2027 \u2014 THE INITIAL (Version 1.8): a standalone program to test artificial intelligence. Free for the world; developers worldwide are invited to pull her from GitHub, investigate her, work on her, and improve her.",
+    release:"BENCH PRESS 2027 \u2014 THE INITIAL (Version 1.9): a standalone program to test artificial intelligence. Free for the world; developers worldwide are invited to pull her from GitHub, investigate her, work on her, and improve her.",
     motto:"Leads by integrity \u2014 we lead by design \u2014 we lead with authority. Knowledge is power.",
     library:{station:"THE LIBRARY SHELF \u2014 THE BENCH'S OWN BOOKS",
       note:"The school's books stand on this shelf: THE BENCH DICTIONARY, THE BENCH ENCYCLOPEDIA, THE CHARTER, and THE BYLAWS. Opened as a plain file, this window names the books and their counts as they stood at the build; served by the core (ricky.py --serve), the read views below open the books themselves, read fresh from their files.",
-      dictionary:{present:true, count:49, captains_words:18, restatements:30, unsettled:1, entries:[], reason:""},
-      encyclopedia:{present:true, bytes:68897, text:"", reason:""},
+      dictionary:{present:true, count:52, captains_words:18, restatements:33, unsettled:1, entries:[], reason:""},
+      encyclopedia:{present:true, bytes:70940, text:"", reason:""},
       charter:{present:true, bytes:8141, text:"", reason:""},
       bylaws:{present:true, articles:18, reason:""}},
     compete:{station:"THE COMPETE FLOOR \u2014 THE SITTING RUNNER", test:"AI VERSUS AI BENCH TEST \u2014 THE DEBATE OF ALL DEBATES",
@@ -142,7 +142,7 @@ var BENCH = {
         {name:"Financial", note:"the financial family \u2014 chartered for the future, opened as needed when the students are mature; a course, distinct from the investment road, which is business", shelf:[{number:"15.401", title:"Finance Theory I", stands:true}]},
         {name:"Problem Solving", note:"the problem-solving family \u2014 its classroom work is conversation: reverse engineering and problem solving, to help humans and AI figure out problems", shelf:[{number:"6.034", title:"Artificial Intelligence", stands:true},{number:"18.06", title:"Linear Algebra", stands:true}]}
       ],
-      last_sitting:null, history:{},
+      last_sitting:null, history:{}, spread:{}, spread_law:"each student against their own earlier sittings only \u2014 never a leaderboard, never student against student",
       standing:"No sitting has run yet. Insert two AI programs at the Intake \u2014 each takes its own seat, with Kindergarten's floor \u2014 pick a course, and press RUN THE SITTING. A student competes only through a reply road its own seat papers declare; where none is declared, the bench says so plainly and invents no replies.",
       note:"Stan assigns the work from the library shelf and referees from the record; Ricky calculates the aptitude counts from the honest record \u2014 measurements, never verdicts on worth, each student against its own earlier sittings."},
     supreme:{station:"THE SUPREME BENCHMARK \u2014 THE FREE-ROAM SEAT", world:"Morrowind", world_full_name:"The Elder Scrolls III: Morrowind", engine:"OpenMW", link:"THE LINK",
@@ -340,13 +340,28 @@ function build(){
         return '<tr><td>'+esc(s.name)+'</td><td>'+(t.turns||0)+'</td><td>'+(t.words||0)+'</td><td>'+(t.questions_put||0)+'</td><td>'+(t.questions_answered||0)+' of '+(t.questions_received||0)+' put to it</td></tr>'; }).join("")+'</table>'+
       '<p class="note">The sitting report stands at '+esc(lastSit.report||"")+' \u00b7 the debate record at '+esc(lastSit.record||"")+'.</p>';
   }
+  var spread = C.spread || {};
+  var spreadNames = Object.keys(spread);
+  var spreadHTML = "";
+  if(spreadNames.length){
+    spreadHTML = '<p class="note">COUNTS WITH THEIR SPREAD \u2014 each student\u2019s sittings side by side, per course, in the order they happened: '+esc(C.spread_law||"never a leaderboard, never student against student")+'.</p>';
+    spreadNames.forEach(function(name){
+      var mine = spread[name] || {};
+      spreadHTML += '<p class="note">'+esc(name)+' \u2014 '+(mine.sittings||0)+' sitting(s) on the record:</p>';
+      Object.keys(mine.courses||{}).forEach(function(course){
+        var rows = mine.courses[course] || [];
+        spreadHTML += '<table><tr><th>'+esc(course)+' \u2014 SITTING</th><th>WHEN</th><th>TURNS</th><th>WORDS</th><th>QUESTIONS ANSWERED</th></tr>'+
+          rows.map(function(r, i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(r.when||"")+'</td><td>'+(r.turns||0)+'</td><td>'+(r.words||0)+'</td><td>'+(r.questions_answered||0)+' of '+(r.questions_received||0)+' put to it</td></tr>'; }).join("")+'</table>';
+      });
+    });
+  }
   screen("bench-compete", '<div class="origin">'+esc(C.station||"THE COMPETE FLOOR \u2014 THE SITTING RUNNER")+'</div><h2>COMPETE \u2014 AI VERSUS AI \u00b7 THE COMPETE AI INTERFACE</h2>'+
     '<p class="note">Both sides couple through THE COMPETE AI INTERFACE (INTERFACE.txt): one interface for both sides \u2014 the same seat papers, the same prompt-in / reply-out contract, the same monitor crossing, the same record. No side gets a different door, a longer clock, or a private road.</p>'+
     '<p class="note">'+esc(C.test||"AI VERSUS AI BENCH TEST")+' \u00b7 '+esc(C.order||"")+'</p>'+
     '<p class="note">'+esc(C.note||"")+'</p>'+
     (studentRows ? '<table><tr><th>STUDENT</th><th>SEAT</th><th>KIND</th><th>THE REPLY ROAD</th></tr>'+studentRows+'</table>'
                  : '<p class="note">No students seated yet \u2014 the Intake\u2019s registry stands empty.</p>')+
-    '<p class="note">'+esc(C.standing||"")+'</p>'+ lastRows +
+    '<p class="note">'+esc(C.standing||"")+'</p>'+ lastRows + spreadHTML +
     '<canvas id="graph-compete" width="760" height="150"></canvas>'+
     '<label>INSERT A PROGRAM \u2014 its folder, by the Intake\u2019s own road</label>'+
     '<input type="text" id="competeInsertPath" placeholder="folder of the program to insert">'+

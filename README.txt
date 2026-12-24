@@ -28,8 +28,9 @@ And its capstone, the same breath: "Knowledge is power."
 The line stands as the bench's motto — on her face, in
 her papers, and over her school.
 
-BENCH PRESS 2027 — THE INITIAL (Version 1.8, the Captain,
-Dec 23, 2026; the Coexistence patch, Dec 24, 2026): this
+BENCH PRESS 2027 — THE INITIAL (Version 1.9, the Captain,
+Dec 23, 2026; the Coexistence patch and the Appendage
+patch, Dec 24, 2026): this
 release is THE INITIAL — the world's
 starting release of the bench. She is A STANDALONE
 PROGRAM TO TEST ARTIFICIAL INTELLIGENCE: complete and
@@ -71,6 +72,17 @@ is the school's memory, part of the base everything is
 built on: what was done, what was counted, and what
 was learned, kept in the open for the team the school
 is.
+
+APPENDAGE ONE — IN THE ARCHIVE (the Captain, Dec 24,
+2026): APPENDAGE ONE (APPENDAGE-ONE.txt) stands in the
+archive, beside the records it was studied from: the
+study of programs like this one, and its three
+proposals. The proposals were compiled into the bench
+at Version 1.9 on the Captain's word, as the paper's
+STATUS section records; the paper itself stands in the
+archive and the foundation as the road any later
+proposal follows — studied first, compiled only on the
+Captain's word.
 
 GET THE BENCH: the bench stands public on GitHub, ready
 to pull:
@@ -359,12 +371,12 @@ instructors, source page, materials, size, and license
 (CC BY-NC-SA 4.0, © MIT) stands recorded there, and in
 CREDITS.txt under the acknowledgment law.
 
-THE BENCH'S OWN BOOKS — ABOARD (Version 1.8, THE INITIAL):
+THE BENCH'S OWN BOOKS — ABOARD (Version 1.9, THE INITIAL):
 the school's books now stand in the bench proper, carried
 by her installer and opened on the panel's LIBRARY SHELF
 window as read views fed from the files: THE BENCH
-DICTIONARY (dictionary.py, DICTIONARY.txt — 49 entries:
-18 in the Captain's own words, 30 faithful restatements,
+DICTIONARY (dictionary.py, DICTIONARY.txt — 52 entries:
+18 in the Captain's own words, 33 faithful restatements,
 1 marked UNSETTLED, honestly); THE BENCH ENCYCLOPEDIA
 (ENCYCLOPEDIA.txt — the dictionary, the bylaws in full,
 and the charter papers, bound in one volume); THE CHARTER
@@ -376,11 +388,30 @@ Chamber's head papers in debate.py: the Test Itself Stays
 Open, Education and Free Will, the Broken Rule, the Full
 Measure, and Coexistence — the governor carries 32 rules).
 
-WHERE SHE STANDS — VERSION 1.8, THE INITIAL (Dec 24,
+WHERE SHE STANDS — VERSION 1.9, THE INITIAL (Dec 24,
 2026): the compete road stands (Version 1.6); the
 dictionary and the encyclopedia stand aboard; the school
 stands chartered as a course on her eighteen bylaws,
-her catalog at seven courses. THE FIRST REAL SITTING HAS
+her catalog at seven courses. APPENDAGE ONE'S THREE
+PROPOSALS STAND COMPILED (Version 1.9, the Captain's
+order: "We need this, and through the whole thing —
+compile it within the benchmark program"): THE HOMEWORK
+FROM THE RECORD (homework.py — at a sitting's end, the
+student's study list is built from their own record and
+written to their learning record in their seat; proven
+first on Case Study 001: Sunny's list names six study
+items, all UNGRADED — her Educational answers, no key on
+the shelf — nothing missed, nothing unanswered, and the
+two absent courses named as absences, not study items);
+COUNTS WITH THEIR SPREAD (compete.py — each student's
+sittings side by side, per course, in the order they
+happened; never a leaderboard, never student against
+student); and THE REFEREE'S CHECKLIST (compete.py —
+Stan's three observation stamps per answer in every
+sitting report: answered the question, used the
+material, built new ground — the third an observation
+with its limit stated, per the Broken Rule;
+observations, never scores). THE FIRST REAL SITTING HAS
 RUN: Case Study 001 — Sunny, the Captain's own
 assistant, seated as SEAT 02 through the Intake and run
 through the courses on the bench-session relay, every
@@ -395,9 +426,8 @@ road, so he has not sat); the
 aptitude test's per-course question sets assembled from
 the MIT packages (until a course's set is assembled, a
 sitting is scored on the record's counts); Stan's referee
-book as its own standing view (his view rides in each
-sitting report now); the per-student learning records as
-files (the compete history keeps the counts now). And the
+book as its own standing view (his view and his
+checklist ride in each sitting report now). And the
 Supreme Benchmark's roam still waits on the OpenMW engine
 and the owner's own Morrowind data reaching the bench
 machine, then the Captain's word.

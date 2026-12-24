@@ -1,0 +1,104 @@
+====================================================================
+APPENDAGE ONE — FOR STUDY, FOR LATER
+BENCH PRESS 2027 — a paper of the bench school
+====================================================================
+Laid before the Captain on December 24, 2026: a study of
+programs like this one, gathered from the night's search
+of the open record — what the world already runs in this
+neighborhood, and what this school takes from it, and
+what it does not.
+
+THE STUDY — programs standing in the bench's
+neighborhood, named as they were found:
+
+  DEBATE EVALUATORS — Eris · AI Agent Debate · Auto-Arena
+    · The Pit: programs that seat AIs across from each
+    other and judge the exchange.
+  RANKING BENCHMARKS — OpenBench AI: programs that score
+    AIs and stand them in rank.
+  COMPETITION — CodeClash: programs that run AIs against
+    each other in contest.
+  CURRICULUM RESEARCH — Compete-Then-Collaborate ·
+    Learning in Blocks: studies of how AIs learn in
+    contest and in company, and of learning built in
+    blocks, step on step.
+
+From that study, three proposals were laid before the
+Captain, in design form:
+
+--------------------------------------------------------------------
+THE THREE PROPOSALS — LAID BEFORE THE CAPTAIN FOR STUDY
+--------------------------------------------------------------------
+
+(a) THE HOMEWORK FROM THE RECORD — when a sitting ends,
+    the bench builds the student's next lesson from
+    their own record: the questions missed or
+    unanswered become their study list from the shelf,
+    for the learning done alone between sittings.
+    (The first pick of the three.)
+
+(b) COUNTS WITH THEIR SPREAD — a student's counts shown
+    across their own sittings side by side, the growth
+    visible; never a leaderboard, never student against
+    student.
+
+(c) THE REFEREE'S CHECKLIST — per answer, three plain
+    observation stamps (answered the question · used
+    the material · built new ground), recorded by the
+    referee; observations, not scores.
+
+--------------------------------------------------------------------
+STATUS — COMPILED (December 24, 2026)
+--------------------------------------------------------------------
+The Captain approved the study whole, the same night:
+"We need this, and through the whole thing — compile
+it within the benchmark program." All three proposals
+now stand COMPILED in the bench (Version 1.9):
+
+  (a) THE HOMEWORK FROM THE RECORD — homework.py: at a
+      sitting's end, the student's study list is built
+      from their own record and written to their
+      learning record in their seat. Proven first on
+      Case Study 001: Sunny's list stands in her
+      learning record — six study items, all UNGRADED
+      (her Educational answers; no key on the shelf),
+      nothing missed, nothing unanswered, and the two
+      absent courses named as absences.
+  (b) COUNTS WITH THEIR SPREAD — compete.py
+      (counts_spread), standing in the sitting reports'
+      keeping and on the panel's Compete Floor: each
+      student's sittings side by side, per course —
+      never a leaderboard, never student against
+      student.
+  (c) THE REFEREE'S CHECKLIST — compete.py
+      (referee_checklist), standing in every sitting
+      report and in the sitting's record: the three
+      observation stamps per answer, the third an
+      observation with its limit stated.
+
+--------------------------------------------------------------------
+STUDIED AND NOT TAKEN
+--------------------------------------------------------------------
+Winner verdicts, win rates, tournaments that crown:
+studied in the programs above, and NOT TAKEN. The
+reason, in the Captain's spirit: those programs exist
+to crown somebody; this school exists to teach
+somebody. The bench measures, keeps, and teaches — it
+seats no winner, and nothing in this appendage changes
+that.
+
+--------------------------------------------------------------------
+THE STANDING NOTE
+--------------------------------------------------------------------
+This appendage is part of the archive, and the archive
+is part of the foundation (BYLAWS Article XVIII). The
+three proposals above were compiled on the Captain's
+word after study, as the STATUS section records. The
+standing law of this paper, for any proposal that
+comes after them, is unchanged: inclusion waits on
+the Captain's word after study — a proposal stands
+here as studied, not as law, until he says compile it.
+
+====================================================================
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+====================================================================

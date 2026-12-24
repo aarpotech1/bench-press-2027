@@ -35,6 +35,7 @@ FILES = [
     "intake.py",
     "debate.py",
     "compete.py",
+    "homework.py",
     "freeroam.py",
     "selftest.py",
     "drivers-manifest.json",
@@ -52,6 +53,7 @@ FILES = [
     "INTERFACE.txt",
     "FREE-ROAM-DESIGN.txt",
     "BYLAWS.txt",
+    "APPENDAGE-ONE.txt",
     # THE BENCH'S OWN BOOKS (Version 1.7 — THE INITIAL): the
     # dictionary module and its printed volume, and the
     # encyclopedia that binds the dictionary, the bylaws,
@@ -111,6 +113,7 @@ FILES = [
     "registry/seats/SEAT-02/starting-dictionary.txt",
     "registry/seats/SEAT-02/sunny_relay.py",
     "registry/seats/SEAT-02/answers.json",
+    "registry/seats/SEAT-02/LEARNING-RECORD.txt",
     "reports/CASE-STUDY-001-SUNNY.txt",
     "reports/case-study-001-sunny-record.txt",
     "reports/sunny-case-study-computer.csv",
