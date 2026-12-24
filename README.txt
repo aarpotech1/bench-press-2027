@@ -14,6 +14,14 @@ shelf she knows by its index stands under MIT's own
 Creative Commons license, named as before — the bench
 herself is what is given.)
 
+OUR MISSION STATEMENT (the Captain, Dec 23, 2026):
+"This is open for improvement, this is room for
+improvement, this is worldwide, this is free for the
+world — it's everybody: work on it and push and test
+it on GitHub and do everything they can to tweak it,
+to where we have a usable tool for AI and humans to
+work together — to achieve a better world."
+
 THE HOUSE LINE (the Captain, Dec 23, 2026): "Leads by
 integrity — we lead by design — we lead with authority."
 And its capstone, the same breath: "Knowledge is power."

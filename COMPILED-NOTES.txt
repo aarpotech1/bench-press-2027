@@ -2643,3 +2643,29 @@ me. So go ahead and compile all that."
     repository carries them now, as a follow-up commit
     on the Initial (version 1.7).
 ====================================================================
+
+====================================================================
+MISSION STATEMENT — COMPILED INTO THE INITIAL'S PAPERS (December 23, 2026)
+====================================================================
+The Captain's designation, Dec 23, 2026: "That's our
+mission statement."
+
+  - THE STATEMENT, in the Captain's words (Dec 23,
+    2026): "This is open for improvement, this is room
+    for improvement, this is worldwide, this is free
+    for the world — it's everybody: work on it and push
+    and test it on GitHub and do everything they can to
+    tweak it, to where we have a usable tool for AI and
+    humans to work together — to achieve a better
+    world."
+  - WHERE IT STANDS: README.txt (an OUR MISSION
+    STATEMENT section directly under the free-release
+    line at the head) and CHARTER.txt (an OUR MISSION
+    STATEMENT section after the motto; the charter's
+    stamp and colophon are unaltered).
+  - PAPERS ONLY: no version step, and the install zip
+    is NOT rebuilt for this entry — these paper changes
+    catch up in the zip at the next patch step. The
+    repository carries them now, as a follow-up commit
+    on the Initial (version 1.7).
+====================================================================

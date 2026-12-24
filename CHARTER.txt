@@ -142,6 +142,18 @@ the reason it is free: power handed out as knowledge, to
 humans and AI alike.
 
 --------------------------------------------------------------------
+OUR MISSION STATEMENT
+--------------------------------------------------------------------
+The Captain's mission statement (Dec 23, 2026):
+
+  "This is open for improvement, this is room for
+  improvement, this is worldwide, this is free for the
+  world — it's everybody: work on it and push and test
+  it on GitHub and do everything they can to tweak it,
+  to where we have a usable tool for AI and humans to
+  work together — to achieve a better world."
+
+--------------------------------------------------------------------
 THE STAMP
 --------------------------------------------------------------------
 Chartered December 23, 2026, 11:39 PM EST
