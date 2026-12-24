@@ -84,6 +84,25 @@ the reverse-engineering conversations and the
 problem-solving discussions named with the Learning Loop
 below.
 
+THE CATALOG AT SEVEN (the Captain's amendment, later the
+same night, Dec 23, 2026 — BYLAWS Article IV as amended):
+the catalog grew by his word, course by course.
+ENGINEERING entered the list — "Engineering needs to be
+put on there — electrical and building" — a fourth course,
+with two branches named by him: ELECTRICAL and BUILDING.
+LANGUAGE STUDIES followed in the same breath — "And
+language studies" — the fifth course. And COMPUTER and
+HUMAN closed the night — "computer and human" — the sixth
+and seventh courses: the machine studied as a subject, and
+the human studied as a subject — the AI learning the human
+while the human learns the AI. THE CHARTER'S COURSE LIST
+NOW STANDS AT SEVEN: EDUCATIONAL · FINANCIAL · PROBLEM
+SOLVING · ENGINEERING (Electrical · Building) · LANGUAGE
+STUDIES · COMPUTER · HUMAN. Every curriculum in the
+charter stands open for the bench test. In the Captain's
+words the same night, the school these courses make "is a
+real college course for artificial intelligence."
+
 THE SETTLED ROLES (the Captain, Dec 23, 2026): "Ricky is
 the benchmark. Stan is the college teacher. Stan teaches
 and he's the referee. Ricky runs the tournaments. Ricky

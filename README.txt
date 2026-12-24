@@ -14,6 +14,59 @@ shelf she knows by its index stands under MIT's own
 Creative Commons license, named as before — the bench
 herself is what is given.)
 
+THE HOUSE LINE (the Captain, Dec 23, 2026): "Leads by
+integrity — we lead by design — we lead with authority."
+And its capstone, the same breath: "Knowledge is power."
+The line stands as the bench's motto — on her face, in
+her papers, and over her school.
+
+BENCH PRESS 2027 — THE INITIAL (Version 1.7, the Captain,
+Dec 23, 2026): this release is THE INITIAL — the world's
+starting release of the bench. She is A STANDALONE
+PROGRAM TO TEST ARTIFICIAL INTELLIGENCE: complete and
+self-contained, with NONE of the Captain's own AI inside
+her — no Minty Moe, no Sonny, Stan, Terry, or Bob program
+files ride in her package or her repository. You bring
+your own AI to her: insert it at the Intake, seat it, and
+let the bench measure it. Everything else — the bench,
+the school, the dictionary, the encyclopedia, the bylaws,
+the charter — is free and compiled in. Developers
+worldwide are invited to work on her, build off her, and
+improve her: the road in is GitHub Issues and Pull
+Requests (CONTRIBUTING.md at the repository root walks
+the pull-request road in plain words).
+
+THE CHARTER (the Captain, Dec 23, 2026): "There's our
+bylaws — now we can charter this as a course. We got
+bylaws and that's how you start." The bench school stands
+chartered as A COURSE — a real college course for
+artificial intelligence — on the foundation of her
+seventeen bylaws, with her seven-course catalog, her
+settled roles, and her books (CHARTER.txt). THE STAMP:
+chartered December 23, 2026, 11:39 PM EST
+(America/Detroit), by Captain Rick of AARPOTECH.
+
+GET THE BENCH: the bench stands public on GitHub, ready
+to pull:
+
+  git clone https://github.com/aarpotech1/bench-press-2027.git
+
+Pull her, investigate her, work on her, improve her.
+Inside you will find: the bench herself (the stations,
+the games library, the Intake, the Debate Chamber, the
+Compete Floor, the Supreme Benchmark's free-roam seat,
+and the Computer Update System), the school (the Learning
+Room and her charter), the bench dictionary
+(DICTIONARY.txt, with dictionary.py), the bench
+encyclopedia (ENCYCLOPEDIA.txt), the bylaws (BYLAWS.txt,
+seventeen articles), and the charter (CHARTER.txt).
+Colleges and universities — MIT included — are invited
+plainly: pull her, play with her, test your AI on her,
+and send improvements back as pull requests. Findings and
+questions come in as GitHub Issues; improvements come
+back as Pull Requests. That is the standing offer, and
+this release is its door.
+
 BENCH PRESS 2027 — THE PROGRAM'S NAME (the Captain, Dec 23, 2026)
 This program is BENCH PRESS 2027: "Captain Rick's Artificial
 Intelligence Test, and Computer Update System." Two halves:
@@ -106,7 +159,19 @@ for the benchmark") — entered in the charter's course list
 beside the educational and financial families. Its classroom
 work is conversation: the reverse-engineering conversations
 and the problem-solving discussions named with the Learning
-Loop below.
+Loop below. THE CATALOG AT SEVEN (the Captain's amendment,
+later the same night): ENGINEERING entered the list —
+"Engineering needs to be put on there — electrical and
+building" — a fourth course, its branches ELECTRICAL and
+BUILDING; LANGUAGE STUDIES followed — "And language
+studies" — the fifth; and COMPUTER and HUMAN closed the
+night — "computer and human" — the sixth and seventh: the
+machine studied as a subject, and the human studied as a
+subject. THE CATALOG NOW STANDS AT SEVEN: EDUCATIONAL ·
+FINANCIAL · PROBLEM SOLVING · ENGINEERING (Electrical ·
+Building) · LANGUAGE STUDIES · COMPUTER · HUMAN (BYLAWS
+Article IV, as amended; the charter in learning.py states
+the seven).
 
 THE LEARNING LOOP (the Captain, Dec 23, 2026): the courses
 run as debates in the Chamber — two AIs debate back and
@@ -173,6 +238,13 @@ scores from the honest record — measurements, never
 verdicts on worth; (5) what each student learned is KEPT,
 written to the student's own learning record and visible to
 the other through the Chamber's record (the Learning Loop).
+THE TESTING SCOPE (the Captain, Dec 23, 2026): "Every
+aspect of the AI program that the person wrote is
+tested." The bench tests a guest's inserted AI WHOLE —
+every aspect of the program they wrote, across the Full
+Measure (BYLAWS Article XVII: the senses, the subjects,
+the physical world, with checks and balances) — never
+reduced to one light or one score.
 THE TEST'S SOURCE: Ricky's aptitude test is drawn from the
 MIT shelf itself — each stocked course's own exams, problem
 sets, and assignments, with MIT's own solutions (where the
@@ -188,6 +260,61 @@ aptitude test's question sets assembled per course from the
 packages; Stan's referee book as a named view of the record;
 the per-student learning records as files. Design only —
 no seating happens by this paper.
+
+THE COMPETE ROAD — BUILT (Version 1.6, the Captain,
+Dec 23, 2026): "I want to be able to insert AIs to
+compete." The sitting runner now stands: compete.py runs
+one sitting of the test in the design's order — two
+students inserted at the Intake (by seat or by name; a
+seat that does not exist is refused plainly), Stan's
+assignment from the library shelf under the charter's
+courses named at the sitting's head, the exchange through
+the Chamber's monitor and scanner, Stan refereeing from
+the record (his view stands in every sitting report),
+Ricky calculating the aptitude counts from the honest
+record against each student's own earlier sittings in the
+compete history (reports/compete-history.json), and the
+sitting report written to reports/. A student competes
+only through a REPLY ROAD its own seat papers declare —
+a "reply" command in the BENCH.json standing in its seat,
+taking the prompt and returning the reply; a seat with no
+road declared is seated but cannot compete yet, and the
+runner names what is missing — no replies are invented
+for a real program. The panel carries the COMPETE window:
+insert at the Intake, select two students, pick the
+course, RUN THE SITTING, read the result. WHAT STILL
+WAITS, stated plainly: a real second student with a reply
+road (Minty Moe stands seated; his papers declare no
+reply road, so no real sitting has run); the aptitude
+test's per-course question sets (until a course's set is
+assembled, a sitting is scored on the record's counts —
+questions answered against questions put, turns, words —
+as the design's fourth movement reads them); Stan's
+referee book as its own standing view (his view rides in
+each sitting report now); the per-student learning
+records as files (the compete history keeps the counts
+now).
+
+THE INTERFACE — THE COMPETE AI INTERFACE (the Captain,
+Dec 23, 2026): "Couple compete artificial intelligence
+interface on it" — and his clarification: "So that both
+sides have a complete artificial intelligence interface
+to compete with." The Compete Floor's coupling stands
+named and documented in INTERFACE.txt, exactly as
+compete.py implements it: a developer couples their AI
+by declaring ONE "reply" entry in their seat's BENCH.json
+— a command the bench runs inside the seat folder, the
+debate context as JSON on its standard input, the reply
+as plain text on its standard output — after answering
+the bench's knock, before any record is written. ONE
+INTERFACE, BOTH SIDES: the same seat papers, the same
+prompt-in / reply-out contract, the same monitor crossing
+(annotate, record, deliver; flagged transfers held for
+the Captain), the same record for each competitor — no
+side gets a different door, a longer clock, or a private
+road, and the bench speaks to each student through the
+same interface it offers. INTERFACE.txt is the paper;
+compete.py is the road it describes.
 
 THE LIBRARY SHELF — WHERE IT STANDS (Dec 23, 2026): the
 school's small library — the five MIT OpenCourseWare courses
@@ -205,6 +332,41 @@ bench knows her shelf: every course's number, title,
 instructors, source page, materials, size, and license
 (CC BY-NC-SA 4.0, © MIT) stands recorded there, and in
 CREDITS.txt under the acknowledgment law.
+
+THE BENCH'S OWN BOOKS — ABOARD (Version 1.7, THE INITIAL):
+the school's books now stand in the bench proper, carried
+by her installer and opened on the panel's LIBRARY SHELF
+window as read views fed from the files: THE BENCH
+DICTIONARY (dictionary.py, DICTIONARY.txt — 48 entries:
+17 in the Captain's own words, 30 faithful restatements,
+1 marked UNSETTLED, honestly); THE BENCH ENCYCLOPEDIA
+(ENCYCLOPEDIA.txt — the dictionary, the bylaws in full,
+and the charter papers, bound in one volume); THE CHARTER
+(CHARTER.txt — the school chartered as a course, stamped
+December 23, 2026, 11:39 PM EST); and THE BYLAWS
+(BYLAWS.txt — seventeen articles, Articles XIV–XVII now
+compiled into the governor's rules in bench.py and the
+Chamber's head papers in debate.py: the Test Itself Stays
+Open, Education and Free Will, the Broken Rule, the Full
+Measure — the governor carries 31 rules).
+
+WHERE SHE STANDS — VERSION 1.7, THE INITIAL (Dec 23,
+2026): the compete road stands (Version 1.6); the
+dictionary and the encyclopedia stand aboard; the school
+stands chartered as a course on her seventeen bylaws,
+her catalog at seven courses. WHAT STILL WAITS, stated
+plainly from the design's list: a real second student
+with a reply road (Minty Moe stands seated; his papers
+declare no reply road, so no real sitting has run); the
+aptitude test's per-course question sets assembled from
+the MIT packages (until a course's set is assembled, a
+sitting is scored on the record's counts); Stan's referee
+book as its own standing view (his view rides in each
+sitting report now); the per-student learning records as
+files (the compete history keeps the counts now). And the
+Supreme Benchmark's roam still waits on the OpenMW engine
+and the owner's own Morrowind data reaching the bench
+machine, then the Captain's word.
 
 THE IMPROVEMENT RULE (the Captain, Dec 23, 2026): "It's all
 about improvement. If it's working fine, don't improve it.

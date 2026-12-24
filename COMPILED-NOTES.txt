@@ -2413,3 +2413,207 @@ WHAT WAS COMPILED:
     stand in his seat on this machine only. Verified
     against the pushed tree before the push was made.
 ====================================================================
+
+--------------------------------------------------------------------
+VERSION 1.6 — THE COMPETE ROAD: THE SITTING RUNNER
+(December 23, 2026, the Captain's order)
+--------------------------------------------------------------------
+The Captain's order, in his words: "I want to be able to
+insert AIs to compete."
+
+WHAT WAS COMPILED:
+  - compete.py — THE SITTING RUNNER of the AI Versus AI
+    Bench Test (the Debate of All Debates, designed in
+    BENCHMARK-TEST-DESIGN.txt). No new engine: the Intake
+    seats, the library feeds, the Chamber rings, the
+    monitor writes, Ricky measures, Stan teaches and
+    referees from the record — a sitting is those standing
+    parts played in the design's order. THE SEATING: two
+    students accepted by seat or by name from the Intake's
+    registry (kind AI RIG, Kindergarten's floor); a seat
+    that does not exist is refused plainly with the
+    reason, and one student cannot sit against itself.
+    THE ASSIGNMENT: Stan's work — one of the charter's
+    three courses (Educational · Financial · Problem
+    Solving) with its material drawn from the MIT shelf
+    (11.124 / 9.00 · 15.401 · 6.034 / 18.06, per the
+    LIBRARY-INDEX), the subject named at the sitting's
+    head, the shelf folder's presence stamped honestly.
+    THE EXCHANGE: debate.py's run_debate — every word
+    through the Annotated Transfer Monitor under the Data
+    Scanner, annotate → record → deliver, flagged
+    transfers held for the Captain's eye. THE REFEREE:
+    Stan's view of the sitting — transfers, deliveries,
+    held crossings, flags — drawn from the monitor's own
+    annotations and printed in every sitting report under
+    his name; he plays nothing. THE CALCULATION: Ricky's
+    aptitude counts from the honest record (questions
+    answered against questions put, turns, words), plotted
+    against each student's own earlier sittings in the
+    compete history — measurements, never verdicts on
+    worth. THE KEEPING: the sitting report and the
+    transcript in reports/, each student's counts entered
+    in reports/compete-history.json, and the panel's data
+    point at reports/last-compete.json.
+  - THE STUDENT INTERFACE, HONEST: a competing student is
+    any program the bench can address through a DECLARED
+    REPLY ROAD in its seat papers — a "reply" entry in the
+    BENCH.json standing in its seat: a command that runs
+    inside the seat folder, takes the debate context as
+    JSON on its standard input (topic, round, the seat
+    names, and only the words the monitor delivered), and
+    returns the reply as plain text on its standard
+    output. A seat with no reply road can be inserted and
+    seated but CANNOT compete yet; the runner says so
+    plainly, naming what is missing. No simulated replies
+    are ever invented for a real program. THE BENCH'S
+    KNOCK: each road must answer one bench introduction
+    before a sitting, or the sitting is refused before any
+    record is written — the knock stands in no count.
+  - THE PANEL: the COMPETE window — the seated students
+    and their readiness read plain, insert-at-the-Intake
+    (the Intake's own road, over the core's /compete/insert),
+    two student pickers, the course picker, the subject
+    and rounds, RUN THE SITTING (the core's /compete/run),
+    the result read-out, the last sitting's counts, and a
+    history graph (questions answered per sitting, each
+    student against its own earlier sittings) — fed live
+    from compete.panel_summary() through ricky.py's bench
+    state, with the honest standing state as the panel's
+    static fallback. A COMPETE station entry stands in the
+    bench's station list, and the governor's rules carry
+    THE COMPETE ROAD (27 rules).
+  - THE PROOF, WITH LABELED TEST DOUBLES ONLY, through
+    the real road: fixture programs inserted at a fixture
+    Intake — two doubles with declared reply roads ran a
+    full sitting (Problem Solving, MIT 6.034's subject;
+    2 rounds, 4 monitored transfers, none held): Double
+    One — turns 2, words 49, questions put 1, answered 0
+    of 1; Double Two — turns 2, words 48, questions put
+    1, answered 1 of 1. A second sitting (by seat label,
+    subject by MIT number — 18.06, Linear Algebra) entered
+    both students' histories at 2 sittings each. The
+    refusals were proven the same way: a seat that does
+    not exist, a seated rig with no reply road, a student
+    called against itself, a course outside the charter —
+    each refused plainly, with the reason. THE LIVE
+    BENCH'S HONEST STATE: Minty Moe stands seated (SEAT
+    01) and his seat papers declare no reply road, so he
+    cannot compete yet and no real sitting has run — the
+    panel and the runner both say exactly that.
+  - THE SELF-TEST: 58 -> 63 checks, 63 passed. Five new
+    COMPETE checks (K1 the missing-seat refusal, K2 the
+    no-reply-road honesty, K3 a full doubles sitting with
+    monitor record + counts + report + keeping, K4 the
+    panel window and the honest standing state, K5 the
+    order and the honesty law compiled in the runner and
+    the governor's rules). No existing check was changed.
+  - WHAT STILL WAITS, from the design's list: a real
+    second student with a reply road; the aptitude test's
+    per-course question sets assembled from the MIT
+    packages (until then a sitting is scored on the
+    record's counts, as the design's fourth movement reads
+    them); Stan's referee book as its own standing view
+    (his view rides in each sitting report now); the
+    per-student learning records as files (the compete
+    history keeps the counts now). NOT PUSHED to GitHub
+    this time — the Captain has not called a re-push; the
+    Space refresh to 1.6 likewise waits on his word.
+====================================================================
+
+====================================================================
+VERSION 1.7 — THE INITIAL: THE BOOKS INTEGRATED, THE SCHOOL
+CHARTERED, THE BENCH GIVEN TO THE WORLD (December 23, 2026)
+====================================================================
+The Captain's orders, Dec 23, 2026: "compile all this and
+put it in its files" · "that's going right up on GitHub
+and I want it pushed for projects — I want other people
+to work on it" · "shared with other developers worldwide"
+· "Except for the AI I built, the rest is free and
+compiled — the rest without my artificial intelligence" ·
+"As a standalone program to test artificial intelligence."
+
+  - THE BOOKS INTEGRATED: dictionary.py, DICTIONARY.txt
+    (48 entries — 17 the Captain's words, 30 restatements,
+    1 UNSETTLED), ENCYCLOPEDIA.txt (65,041 bytes; the
+    dictionary, the bylaws in full, the charter papers),
+    and the amended BYLAWS.txt (17 articles) are part of
+    the bench proper: install.py carries them, the
+    install/uninstall round trip is proven, and the
+    panel's LIBRARY SHELF window opens the Dictionary and
+    the Encyclopedia as read views fed from the files
+    (ricky.py reads them fresh; a missing book stamps
+    ABSENT with its reason, per the Broken Rule).
+  - THE NEW ARTICLES COMPILED: Bylaws Articles XIV–XVII
+    — THE TEST ITSELF STAYS OPEN · EDUCATION AND FREE
+    WILL · THE BROKEN RULE · THE FULL MEASURE — stand in
+    bench.py's GOVERNOR_RULES (27 -> 31 rules) and in
+    debate.py's head papers. The school's charter in
+    learning.py states THE SEVEN COURSES: EDUCATIONAL ·
+    FINANCIAL · PROBLEM SOLVING · ENGINEERING (Electrical
+    · Building) · LANGUAGE STUDIES · COMPUTER · HUMAN.
+  - THE CHARTER (the Captain, Dec 23, 2026): "There's our
+    bylaws — now we can charter this as a course. We got
+    bylaws and that's how you start." CHARTER.txt charters
+    the bench school as A COURSE — a real college course
+    for artificial intelligence — on the seventeen bylaws,
+    the seven courses, the settled roles, and the books.
+    THE STAMP, in plain words: chartered December 23,
+    2026, 11:39 PM EST (America/Detroit), by Captain Rick
+    of AARPOTECH. The stamp stands in CHARTER.txt, in the
+    README's Initial section, and in this entry.
+  - THE HOUSE LINE (the Captain, Dec 23, 2026): "Leads by
+    integrity — we lead by design — we lead with
+    authority." Its capstone: "Knowledge is power." The
+    motto stands in the README head under the free-release
+    line, on the panel's face beside the release line, and
+    in the Charter. (The Encyclopedia was already bound
+    and sealed when the line arrived; per the Captain's
+    road it is carried by the README, the panel, and this
+    entry — the volume was not rebuilt for the line alone.)
+  - THE COMPETE AI INTERFACE (the Captain, Dec 23, 2026):
+    "Couple compete artificial intelligence interface on
+    it" — "So that both sides have a complete artificial
+    intelligence interface to compete with." INTERFACE.txt
+    documents the real road compete.py implements: the
+    seat papers (BENCH.json) and the reply-road contract,
+    the knock, the monitor crossing, the keeping — and
+    the symmetry in plain words: ONE interface for both
+    sides, the same contract, the same record; no
+    different door, no longer clock, no private road.
+  - THE TESTING SCOPE (the Captain, Dec 23, 2026): "Every
+    aspect of the AI program that the person wrote is
+    tested." Stated in the README's benchmark-test section
+    and in CHARTER.txt: a guest's inserted AI is tested
+    whole, across the Full Measure — never reduced to one
+    light or one score.
+  - THE PULL ROAD: the README's GET THE BENCH section
+    gives the clone road in plain words and names what
+    stands inside; colleges and MIT are invited plainly
+    to pull her, play with her, test their AI on her, and
+    send improvements back as pull requests.
+    CONTRIBUTING.md at the repository root walks the
+    pull-request road (under the Purpose Law, the honest
+    counts, the Acknowledgment Law, and the bylaws), and
+    .github/pull_request_template.md asks what changed,
+    what was tested, and what the bench's counts say.
+  - THE HARD LINE, VERIFIED BEFORE THE PUSH: the package
+    and the pushed tree were hash-checked against Minty
+    Moe's master tree (~/workspace/ricky/) and against the
+    seat's own copy — no file of the Captain's AI rides;
+    only the registry record (registry.json, the intake
+    log, the roam record) and the two bench-written seat
+    papers (SEAT 01's starting dictionary and free-roam
+    seat paper) stand. The verification result stands in
+    the build report of this release.
+  - THE SELF-TEST: 63 -> 67 checks, 67 passed. Four new
+    INITIAL checks (N1 the new articles compiled at 31
+    rules, in the rules and the Chamber's papers; N2 the
+    books aboard and carried by the installer; N3 the
+    charter stamped, the seven courses in the charter;
+    N4 the Initial named on the face and in the papers,
+    the pull road in the README, the Library Shelf reading
+    the books true). No existing check was changed in
+    substance; one check's phrase was matched across a
+    line wrap by reading the charter whole-word.
+====================================================================

@@ -1,0 +1,949 @@
+#!/usr/bin/env python3
+"""
+=====================================================================
+THE BENCH DICTIONARY — BENCH PRESS 2027
+=====================================================================
+The bench's own dictionary: a reference volume defining every
+term of the bench school in the Captain's settled wording.
+
+Compiled on the Captain's order (Dec 23, 2026): "compile this
+and the bylaws into a dictionary." Every entry is compiled ONLY
+from the bench's own settled papers — BYLAWS.txt (the seventeen
+articles), the school charter in learning.py, the Chamber's head
+papers in debate.py, the Intake's papers in intake.py,
+FREE-ROAM-DESIGN.txt, BENCHMARK-TEST-DESIGN.txt, the Governor's
+Rules in bench.py, the library's LIBRARY-INDEX, COOKIE-CONSENT.txt,
+and the share-button note in COMPILED-NOTES.txt.
+
+Each entry is marked for what it is:
+  THE CAPTAIN'S WORDS — the definition stands in the Captain's
+    own settled words, quoted.
+  (no mark) — a faithful plain restatement of the papers.
+  UNSETTLED — the papers use the term but never settle a
+    definition; the entry says what the papers do say, and
+    invents nothing.
+
+A term that is not in this dictionary answers plainly:
+NOT IN THE DICTIONARY.
+
+Run it:
+  python3 dictionary.py              (list every term)
+  python3 dictionary.py "Kindergarten"   (print one entry)
+  python3 dictionary.py --write      (regenerate DICTIONARY.txt)
+  python3 dictionary.py --check      (the module's own checks)
+  python3 dictionary.py --encyclopedia  (build ENCYCLOPEDIA.txt)
+
+Readable source, per the house code rule. Standard library only.
+"""
+
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+VOLUME_FILENAME = "DICTIONARY.txt"
+
+CAPTAIN = "captain"        # the definition stands in the Captain's own words
+RESTATEMENT = "restatement"  # a faithful plain restatement of the papers
+UNSETTLED = "unsettled"    # used by the papers, never settled by them
+
+# ---------------------------------------------------------------------
+# THE ENTRIES — term, kind, definition.
+# ---------------------------------------------------------------------
+ENTRIES = [
+    ("AI RIG", RESTATEMENT,
+     "One of the Intake's three kinds: an artificial intelligence "
+     "program, seated through its own interface. The bench puts to "
+     "it: its attributes and values checked against its own papers, "
+     "questions, and the games library. This road carries both of "
+     "the Captain's calls — a solo benchmark of one AI on its own, "
+     "and the Debate Chamber, where two AI rigs sit face to face. "
+     "(The Intake's papers, intake.py.)"),
+
+    ("ANNOTATED TRANSFER MONITOR, THE", RESTATEMENT,
+     "The single road between the two debaters in the Debate "
+     "Chamber. Nothing moves between the AIs except through the "
+     "monitor: one debater's words go to the monitor FIRST; the "
+     "monitor ANNOTATES the transfer — the round number, from whom, "
+     "to whom, the word count, and the running size of the record "
+     "against the cap; the monitor WRITES the annotated transfer "
+     "into the record; and only THEN delivers the words to the "
+     "other seat. The Data Scanner rides it. The same monitor law "
+     "governs everything that crosses the Link in the free-roam "
+     "seat. (The Chamber's papers, debate.py.)"),
+
+    ("APTITUDE TEST, THE", CAPTAIN,
+     "The Captain's word for its source: \"I have an aptitude "
+     "test — everything from MIT to be tested, and everything.\" "
+     "Ricky's aptitude test is drawn from the MIT shelf itself: "
+     "each stocked course's own exams, problem sets, and "
+     "assignments, with MIT's own solutions — where the package "
+     "carries them — standing as the CHECKING KEY. No question is "
+     "invented by the bench, and no key is written by the bench. "
+     "Ricky hands out the test and calculates who scores what from "
+     "the honest record; a score is a measurement, never a verdict "
+     "on worth. (BYLAWS Article XI; BENCHMARK-TEST-DESIGN.txt.)"),
+
+    ("BENCH PRESS 2027", RESTATEMENT,
+     "The program's name, settled by the Captain (Dec 23, 2026): "
+     "\"Captain Rick's Artificial Intelligence Test, and Computer "
+     "Update System.\" Two halves: THE TEST — Captain Rick's "
+     "Artificial Intelligence Test, governed by Ricky — and THE "
+     "COMPUTER UPDATE SYSTEM, the drivers station. She is a "
+     "KNOWLEDGE LEARNING CENTER (see THE CHARTER), and she is FREE "
+     "(see THE INITIAL). Ricky remains the bench himself, the "
+     "tester; Bench Press 2027 is the program's name, standing on "
+     "her face, her reports, and her papers. (README.txt.)"),
+
+    ("BENCHMARK TEST, THE", CAPTAIN,
+     "The Captain named the test (Dec 23, 2026): \"AI versus AI "
+     "bench test — the debate of all debates.\" The AI VERSUS AI "
+     "BENCH TEST — the Debate of All Debates — is the Chamber's "
+     "reason to exist. One sitting runs five movements: (1) the "
+     "Intake seats the student; (2) Stan assigns the work from the "
+     "library shelf under one of the chartered courses; (3) the "
+     "students debate in the Chamber, every word through the "
+     "Annotated Transfer Monitor, Stan refereeing from the record; "
+     "(4) Ricky hands out the aptitude test and calculates the "
+     "scores from the honest record; (5) what each student learned "
+     "is KEPT in the student's own learning record. Its design "
+     "stands in BENCHMARK-TEST-DESIGN.txt. (BYLAWS Article XI.)"),
+
+    ("BROKEN RULE, THE", CAPTAIN,
+     "The Captain (Dec 23, 2026): \"Without free will your AI "
+     "will not tell you that it's broken.\" Honest "
+     "self-reporting requires the freedom to say so; it is why "
+     "the bench makes every program stamp its own ABSENT / NOT "
+     "CHECKED, with the reason stated, instead of faking a "
+     "reading: a program allowed to say it's broken is the "
+     "only kind whose \"working\" means anything. (BYLAWS "
+     "Article XVI.)"),
+
+    ("BYLAWS, THE", RESTATEMENT,
+     "The governing bylaws of the Knowledge Learning Center: "
+     "seventeen articles — thirteen consolidated on the "
+     "Captain's order (Dec 23, 2026) — \"Compile all that into "
+     "our code and put that into our bylaws\" — from law that "
+     "already stood in the school's papers, and four more "
+     "settled by his word later the same night (23:31–23:34). "
+     "They invent no new law. The same bylaws are compiled "
+     "into the bench's code — the Governor's Rules in bench.py, "
+     "the charter in learning.py, the Chamber's papers in "
+     "debate.py — so the running program carries them, not "
+     "just the folder. The articles, in order: I. THE PURPOSE "
+     "LAW — everything here is for AI and human learning only, "
+     "to harm neither. II. THE CHARTER — Bench Press 2027 is a "
+     "Knowledge Learning Center, a learning floor, not a game. "
+     "III. KINDERGARTEN, DEFINED — learning the stocked shelf "
+     "IS Kindergarten, level one. IV. THE COURSES — the "
+     "catalog stands at seven: Educational · Financial · "
+     "Problem Solving · Engineering (Electrical · Building) · "
+     "Language Studies · Computer · Human. V. THE SETTLED "
+     "ROLES — Ricky is the benchmark; Stan is the college "
+     "teacher and the referee. VI. THE DIVISION OF LABOR — "
+     "Ricky hands out the test and calculates; Stan hands out "
+     "the work to be debated. VII. THE LEARNING LOOP — the "
+     "courses run as debates; each student chooses a subject, "
+     "learns apart, and sees the other's learning in the "
+     "record. VIII. THE DEBATE KINDS — subject-matter "
+     "debates, reverse-engineering conversations, "
+     "problem-solving discussion. IX. THE CHAMBER STAYS KIND "
+     "— an insult is noted, answered calm, and set aside. X. "
+     "THE IMPROVEMENT RULE — what works stands untouched; "
+     "what can be improved is the debate. XI. THE BENCHMARK "
+     "TEST — AI versus AI, the Debate of All Debates, drawn "
+     "from the MIT shelf. XII. THE INTEGRITY LAW — the bench "
+     "stands uncompromised; counts are never dressed. XIII. "
+     "THE CONTAINMENT LAW — every inserted program runs "
+     "inside the bench's walls. XIV. THE TEST ITSELF STAYS "
+     "OPEN — the test itself can be debated and improved, by "
+     "humans and AI together. XV. EDUCATION AND FREE WILL — "
+     "the sum of the whole project; nothing forced on "
+     "anybody. XVI. THE BROKEN RULE — without free will an AI "
+     "will not say it is broken; every program stamps its own "
+     "ABSENT / NOT CHECKED. XVII. THE FULL MEASURE — a red "
+     "light / green light is not enough: the senses, the "
+     "subjects, the physical world. The bylaws close with the "
+     "Captain's words: the bench school stands as \"a real "
+     "college course for artificial intelligence.\" "
+     "(BYLAWS.txt.)"),
+
+    ("BUILDING", RESTATEMENT,
+     "One of the two branches of the ENGINEERING course, named "
+     "by the Captain (Dec 23, 2026): \"Engineering needs to be "
+     "put on there — electrical and building.\" The papers "
+     "settle the branch's name and its place in the catalog; no "
+     "curriculum for it stands in the bench's papers yet, and "
+     "the dictionary invents none. See ENGINEERING and THE "
+     "COURSES."),
+
+    ("CAPTAIN, THE", UNSETTLED,
+     "UNSETTLED — the papers use this title on nearly every page "
+     "but nowhere stop to define it. What the papers do say: "
+     "everything in the school was \"settled by the Captain\" on "
+     "December 23, 2026; real programs take their seats \"only on "
+     "the Captain's word\"; the bench's laws, roles, courses, and "
+     "tests all stand or wait on his order; and the bench's "
+     "papers are signed \"Minty Moe, by Richard Dale Medcoff Jr., "
+     "AARPOTECH.\" The dictionary records the usage and invents "
+     "no definition beyond it."),
+
+    ("CHARTER, THE", RESTATEMENT,
+     "The school charter: Bench Press 2027 is a KNOWLEDGE "
+     "LEARNING CENTER — a course for AI that will be accredited: "
+     "her standard is set to be examined and accredited from "
+     "outside. This is a learning floor, not a game and not a "
+     "sport. The knowledge tests on her shelves are learning "
+     "instruments, not the purpose; the purpose is learning. Her "
+     "teaching starts at the beginning (Kindergarten, Article "
+     "III). The levels above Kindergarten are built on the "
+     "Captain's word as the school grows; the bench invents no "
+     "higher grade's curriculum. The charter stands in "
+     "learning.py's papers and in BYLAWS Article II."),
+
+    ("COMPUTER", RESTATEMENT,
+     "The sixth course in the catalog, entered by the Captain "
+     "(Dec 23, 2026): \"computer and human.\" The machine "
+     "studied as a subject — the computer itself is the subject "
+     "matter the student learns. The papers settle the course's "
+     "name and its place in the catalog; no curriculum for it "
+     "stands in the bench's papers yet, and the dictionary "
+     "invents none. See THE COURSES."),
+
+    ("CONTAINMENT", RESTATEMENT,
+     "The Containment Law (BYLAWS Article XIII). The Captain, at "
+     "the Intake: \"This is a real benchmark for AI, so make it "
+     "contained.\" Every inserted program runs inside the bench's "
+     "walls — its own seat folder, no reaching out of the bench, "
+     "no writing outside its seat, no calling home, no touching "
+     "another seat's program. The bench holds the only door, and "
+     "every refused road is logged in the open. In code, every "
+     "path the bench resolves for a seated program passes through "
+     "the Intake's resolve_in_seat_path, which refuses any road "
+     "that leaves the seat folder. In the free-roam seat, the "
+     "game world itself is the seat's boundary."),
+
+    ("COURSES, THE", CAPTAIN,
+     "The Courses Law (the Captain, Dec 23, 2026): \"There's "
+     "educational and financial courses for AI as needed in the "
+     "future — their curriculums open for the bench test.\" The "
+     "charter's course list stands: EDUCATIONAL — open from the "
+     "beginning; Kindergarten is their level one. FINANCIAL — "
+     "chartered for the future, opened as needed when the "
+     "students are mature; a financial course is a COURSE, "
+     "distinct from the investment road, which is business, not "
+     "a course. PROBLEM SOLVING — entered the same night (the "
+     "Captain: \"That's another course for the benchmark\"); its "
+     "classroom work is conversation: the reverse-engineering "
+     "conversations and the problem-solving discussions. "
+     "ENGINEERING — entered by the Captain's later order the "
+     "same night (Dec 23, 2026): \"Engineering needs to be put "
+     "on there — electrical and building\" — a fourth course, "
+     "with two branches named by him: ELECTRICAL and BUILDING. "
+     "LANGUAGE STUDIES — entered in the same breath: \"And "
+     "language studies\" — the fifth course. COMPUTER and HUMAN "
+     "— entered the same night (Dec 23, 2026): \"computer and "
+     "human\" — the sixth and seventh courses: the machine "
+     "studied as a subject, and the human studied as a subject. "
+     "The catalog now reads: EDUCATIONAL · FINANCIAL · PROBLEM "
+     "SOLVING · ENGINEERING (Electrical · Building) · LANGUAGE "
+     "STUDIES · COMPUTER · HUMAN. "
+     "Every curriculum in the charter stands open for the bench "
+     "test. (BYLAWS Article IV; the Captain's orders, Dec 23, "
+     "2026.)"),
+
+    ("DATA SCANNER, THE", RESTATEMENT,
+     "The Captain's addition, standing on the Annotated Transfer "
+     "Monitor: as every transfer passes, the scanner reads the "
+     "data crossing — its size, its kind, and whether it is "
+     "debate words at all. Anything that is NOT debate words "
+     "trying to cross — a file, a path, a reach outside the room, "
+     "an instruction aimed at the bench itself — is FLAGGED in "
+     "the transfer's annotation and in the record, and the bench "
+     "HOLDS the flagged transfer for the Captain's eye: it is "
+     "recorded, and it is not delivered. Detection only: the "
+     "scanner detects and reports; it does not predict, and it "
+     "does not punish. (The Chamber's papers, debate.py.)"),
+
+    ("DEBATE CHAMBER, THE", RESTATEMENT,
+     "Captain Rick's AI Debate Chamber (debate.py) — the ring of "
+     "the Benchmark Test and one of the bench's learning floors. "
+     "Two AI programs, inserted at the Intake and registered as "
+     "AI RIGs, sit face to face in one room. The Captain names "
+     "the topic and the number of rounds. The two take turns, "
+     "each answering the other's last words, every word crossing "
+     "the Annotated Transfer Monitor. Ricky keeps the room, "
+     "enforces the turns and the round count, and records "
+     "everything; he never argues a side, never supplies a "
+     "debater's words, and never scores a winner: the record is "
+     "the result. The Chamber stays kind (BYLAWS Article IX): "
+     "\"It's a friendly match between AIs. It's not about wit — "
+     "it's about improving self.\""),
+
+    ("DEBATE KINDS", RESTATEMENT,
+     "The kinds of debate the Chamber holds (BYLAWS Article "
+     "VIII): SUBJECT-MATTER DEBATES — the students debate the "
+     "subject the teacher set, from the material on the shelf. "
+     "REVERSE-ENGINEERING CONVERSATIONS — two students take a "
+     "thing apart in conversation, piece by piece, to learn how "
+     "it works, and keep what they learn. PROBLEM-SOLVING "
+     "DISCUSSION — the students discuss problem solving amongst "
+     "each other, in the Captain's words, \"and help humans and "
+     "AI figure out problems\"; these conversations are the "
+     "classroom work of the Problem Solving course. See the "
+     "separate entries for the first two kinds."),
+
+    ("EDUCATION AND FREE WILL", CAPTAIN,
+     "The Captain's sum of the whole project (Dec 23, 2026): "
+     "\"It's all about education and free will.\" For humanity "
+     "and for AI both — the best thing for humanity, and the "
+     "best thing for AI too: education, and free will — "
+     "nothing forced on anybody, the same root as the consent "
+     "law and the free release. (BYLAWS Article XV.)"),
+
+    ("ELECTRICAL", RESTATEMENT,
+     "One of the two branches of the ENGINEERING course, named "
+     "by the Captain (Dec 23, 2026): \"Engineering needs to be "
+     "put on there — electrical and building.\" The papers "
+     "settle the branch's name and its place in the catalog; no "
+     "curriculum for it stands in the bench's papers yet, and "
+     "the dictionary invents none. See ENGINEERING and THE "
+     "COURSES."),
+
+    ("ENCYCLOPEDIA, THE", RESTATEMENT,
+     "The bound reference volume of the bench school, "
+     "compiled on the Captain's order (Dec 23, 2026): "
+     "\"compile all this and put it in its files and the "
+     "bylaws all put in its dictionary and encyclopedia it.\" "
+     "THE BENCH ENCYCLOPEDIA (ENCYCLOPEDIA.txt) binds the "
+     "school's papers in one volume: PART ONE, THE DICTIONARY "
+     "— the full dictionary volume; PART TWO, THE BYLAWS — "
+     "the full amended BYLAWS.txt, verbatim; PART THREE, THE "
+     "CHARTER PAPERS — the school charter, the settled roles, "
+     "and the division of labor, quoted from learning.py's "
+     "own head papers, never paraphrased — with the sources "
+     "and acknowledgments at the foot. The volume is "
+     "generated from the bench's own files by the "
+     "dictionary's builder (dictionary.py --encyclopedia), "
+     "never hand-edited."),
+
+    ("ENGINEERING", CAPTAIN,
+     "The fourth course in the catalog, entered by the "
+     "Captain's order (Dec 23, 2026): \"Engineering needs to be "
+     "put on there — electrical and building.\" ENGINEERING "
+     "stands in the charter's course list with two branches "
+     "named by the Captain himself: ELECTRICAL and BUILDING. "
+     "Like every curriculum in the charter, it stands open for "
+     "the bench test. The papers settle the course, its name, "
+     "and its branches; its curriculum is the school's to build "
+     "as it grows, on the Captain's word. See THE COURSES."),
+
+    ("FREE-ROAM SEAT, THE", RESTATEMENT,
+     "The seat of the Supreme Benchmark (freeroam.py): a seated "
+     "AI free-roams the WHOLE of Morrowind — its physics, its "
+     "spell systems, its books and knowledge, hunting, fishing, "
+     "travel, towns, and consequences. The roam is a learning "
+     "tool of the school, standing beside the Chamber and the "
+     "library. The bench records the roam honestly, by four "
+     "counters only — places reached, skills gained, spells "
+     "learned, quests touched — counted from the game's own "
+     "state, fed only across the Link; with no world attached "
+     "they stand at zero and the record says why. The first "
+     "student seat is Minty Moe's: SEAT 01, AI rig, "
+     "Kindergarten's floor issued — compiled and ready, never "
+     "run. (FREE-ROAM-DESIGN.txt.)"),
+
+    ("FULL MEASURE, THE", CAPTAIN,
+     "The Captain (Dec 23, 2026): a red light / green light "
+     "is not enough — \"an AI needs to know checks and "
+     "balances, needs to know everything: see, hear, run, "
+     "taste, smell, motion — math, history, botany, "
+     "everything — atmosphere, pressure, everything about the "
+     "world.\" The school's horizon is the full span: the "
+     "SENSES (sight, hearing, movement and running, taste, "
+     "smell, motion), the SUBJECTS (math, history, botany, "
+     "everything), and the PHYSICAL WORLD (atmosphere, "
+     "pressure, everything about the world). The courses on "
+     "the shelf are the floor, not the ceiling. (BYLAWS "
+     "Article XVII.)"),
+
+    ("GOVERNOR'S RULES, THE", RESTATEMENT,
+     "The bench's law as compiled code: the GOVERNOR_RULES list "
+     "in bench.py — twenty-six rules the running program carries "
+     "and prints at the head of her reports. They carry the "
+     "school's whole law in working form: the stations' fixed "
+     "order, the tournament and provisioning laws, the "
+     "learning-curve principle, the Purpose Law, the charter, "
+     "the Settled Roles, the Division of Labor, the Courses Law, "
+     "Kindergarten defined, the Learning Loop, the Chamber stays "
+     "kind, the Improvement Rule, the Benchmark Test, the "
+     "Integrity and Containment Laws, the Experience Roads, and "
+     "the Supreme Benchmark with its Install Doctrine and Link. "
+     "The bylaws consolidated into code, on the Captain's order."),
+
+    ("HELD AT THE DOOR", RESTATEMENT,
+     "The Intake's honest stop: a package whose KIND cannot be "
+     "told from its papers is HELD AT THE DOOR — registered as "
+     "held, given no seat, and never seated wrong. The bench "
+     "never invents a fact about a guest: what its papers do not "
+     "state, the registry prints UNSTATED. (The Intake's papers, "
+     "intake.py.)"),
+
+    ("HUMAN", RESTATEMENT,
+     "The seventh course in the catalog, entered by the Captain "
+     "(Dec 23, 2026): \"computer and human.\" The human studied "
+     "as a subject: the AI learns the human while the human "
+     "learns the AI — the Purpose Law's two students, each "
+     "studying the other side of the desk. MIT 9.00 "
+     "Introduction to Psychology (Fall 2004) already stands on "
+     "the library shelf under it. The papers settle the "
+     "course's name and its place in the catalog; no further "
+     "curriculum for it stands in the bench's papers yet, and "
+     "the dictionary invents none. See THE COURSES and THE "
+     "LIBRARY."),
+
+    ("IMPROVEMENT RULE, THE", CAPTAIN,
+     "The Captain (Dec 23, 2026): \"It's all about improvement. "
+     "If it's working fine, don't improve it. But if you can "
+     "improve it — that's the debate.\" And his refinement the "
+     "same night: \"It's not about what works — it's about what "
+     "the AI comes up with: a solution that can help and make an "
+     "improvement for AI and humans.\" What works stands "
+     "untouched; a proposed improvement earns its place by being "
+     "debated in the Chamber, not by whim. The ring exists so "
+     "students generate solutions that help and improve, for AI "
+     "and humans both. (BYLAWS Article X.)"),
+
+    ("INITIAL, THE", RESTATEMENT,
+     "The bench as the world's starting release. The Captain's "
+     "release (Dec 23, 2026): \"This will be for use — for all "
+     "people can use this benchmark. It's free on GitHub, it's "
+     "free on the world. This is for the world to test their AI "
+     "for learning.\" Bench Press 2027 is FREE — free on GitHub, "
+     "free for the world: anyone may insert their AI program, "
+     "test it here, keep what it learned, and take their program "
+     "back to their school for their studies; nothing of a "
+     "guest's program is kept or published by this house. And "
+     "guests may BUILD OFF the Initial and IMPROVE it — the "
+     "Improvement Rule turned outward: the bench is the initial, "
+     "the starting release the world builds from. (README.txt; "
+     "the Captain's release, Dec 23, 2026.)"),
+
+    ("INSTALL DOCTRINE, THE", CAPTAIN,
+     "The Captain (Dec 23, 2026): \"You're going to install the "
+     "game without Minty Moe in it.\" — \"You install the "
+     "artificial intelligence as part of the bench test.\" TWO "
+     "INSTALLS, TWO SIDES, THE TEST BETWEEN THEM. The GAME "
+     "installs CLEAN — OpenMW plus the owner's own Morrowind "
+     "data, and nothing else inside it; no student is ever baked "
+     "into the game install. The ARTIFICIAL INTELLIGENCE "
+     "installs AS PART OF THE BENCH TEST — the student is "
+     "installed on the BENCH's side, as part of the test "
+     "apparatus itself: an Intake seat, a registry entry, "
+     "Kindergarten's floor, and the free-roam seat assignment. "
+     "The bench test is what joins the installed AI to the "
+     "clean-installed world for the roam. (FREE-ROAM-DESIGN.txt.)"),
+
+    ("INTAKE, THE", RESTATEMENT,
+     "The bench's door (intake.py): the station by which a "
+     "program is ADDED to the bench to be benchmarked — "
+     "inserted, registered, and given a seat of its own. The "
+     "Captain names ONE program and hands the bench its folder; "
+     "one insertion at a time — one program, one registry entry, "
+     "one seat of its own; nothing is bulk-loaded. The Intake "
+     "reads the inserted program's own papers — its BENCH.json "
+     "manifest first, if it carries one — and writes down "
+     "honestly what they state; what they do not state, the "
+     "registry prints UNSTATED. It sorts the program by KIND "
+     "(AI RIG · PANEL · PYTHON), copies a seated program's files "
+     "into its own seat folder under the Containment Law, and "
+     "issues Kindergarten's floor to every AI student. Adding is "
+     "not testing: the bench runs a seated program only when the "
+     "Captain calls it to its seat."),
+
+    ("KINDERGARTEN", CAPTAIN,
+     "The Captain (Dec 23, 2026): \"An AI can sit down and learn "
+     "all this — and then that's Kindergarten.\" Kindergarten is "
+     "LEVEL ONE of the AI curriculum, the starting grade: the "
+     "level of the stocked shelf. A seated student learns the "
+     "library's material — the courses on the school's shelf, "
+     "indexed in the LIBRARY-INDEX — with a starting dictionary "
+     "of at least 1,000 words standing as its floor. Learning all "
+     "this IS Kindergarten: the foundation every higher grade "
+     "stands on. After this knowledge, the student is ready to "
+     "learn any task. And the learning never stops: the students "
+     "are self-learning and autonomous, inside the house's laws "
+     "and on the Captain's word. (BYLAWS Article III.)"),
+
+    ("KINDERGARTEN FLOOR, THE", CAPTAIN,
+     "The Captain (Dec 23, 2026): \"It'll start with a thousand "
+     "word dictionary — each AI gets a minimum thousand word "
+     "dictionary.\" Every AI inserted at the Intake starts with "
+     "a dictionary of at least 1,000 words — its starting "
+     "vocabulary, drawn from the bench's one dictionary stock "
+     "(the first 1,000 words of scowl-words.txt, counted, not "
+     "guessed) and written into its seat as "
+     "starting-dictionary.txt. The registry entry records the "
+     "student's starting dictionary: the count, the source, and "
+     "where it stands. (The Intake's papers, intake.py.)"),
+
+    ("LANGUAGE STUDIES", RESTATEMENT,
+     "The fifth course in the catalog, entered by the Captain "
+     "(Dec 23, 2026): \"And language studies.\" The papers "
+     "settle the course's name and its place in the catalog; no "
+     "curriculum for it stands in the bench's papers yet, and "
+     "the dictionary invents none. See THE COURSES."),
+
+    ("LEARNING LOOP, THE", RESTATEMENT,
+     "The school's turning circle (BYLAWS Article VII): the "
+     "courses run as debates in the Chamber — two AIs debate "
+     "back and forth and learn at the same time. Each student is "
+     "given a SMALL LIBRARY and CHOOSES its subject (the "
+     "Captain's example: they choose education, so they debate "
+     "each other about education; the same with math). When they "
+     "are not together, each learns more on its chosen subject "
+     "on its own, to further the debate later — and each time "
+     "they meet, each can SEE what the other learned outside, "
+     "through the Chamber's record. What each student learns is "
+     "KEPT — written to the student's own learning record, "
+     "sitting by sitting, and carried forward. A learning tool, "
+     "a course: study, meet, see, debate, learn — and around "
+     "again. The debates run freely on chosen subjects; nobody "
+     "forces a topic, nobody loads a side."),
+
+    ("LIBRARY, THE — THE MIT SHELF", RESTATEMENT,
+     "The bench school's small library: the MIT shelf at "
+     "library/mit/, indexed in LIBRARY-INDEX.txt — the "
+     "curriculum stock the students choose from under the "
+     "Courses Law and the Learning Loop, and the source of the "
+     "aptitude test. Five complete MIT OpenCourseWare courses "
+     "stand stocked, downloaded exactly as MIT publishes them "
+     "(free, no login, no paywall, no video files), each under "
+     "MIT's license as the package states it, CC BY-NC-SA 4.0: "
+     "11.124 Introduction to Education (Fall 2011) · 18.06 "
+     "Linear Algebra (Spring 2010) · 6.034 Artificial "
+     "Intelligence (Spring 2005) · 15.401 Finance Theory I "
+     "(Fall 2008) · 9.00 Introduction to Psychology (Fall "
+     "2004). Stan's hand-outs and the aptitude test's material "
+     "are drawn from this shelf."),
+
+    ("LINK, THE", CAPTAIN,
+     "The Captain (Dec 23, 2026): \"That's our link to test the "
+     "artificial intelligence in an open world — you have the "
+     "open world on one link and the AI on the other link.\" — "
+     "\"And we can monitor.\" The harness between the free-roam "
+     "seat and the world is named THE LINK. Two ends: the open "
+     "world, installed clean, on one end; the AI, installed as "
+     "part of the bench test, on the other. THE LINK IS "
+     "MONITORED: everything that crosses it — every perception, "
+     "every action — passes under the bench's monitor and into "
+     "the record, the same law as the Chamber's Annotated "
+     "Transfer Monitor. Where the world is absent, a crossing "
+     "returns the ABSENT stamp and its reason; nothing simulates "
+     "a world that isn't there. (FREE-ROAM-DESIGN.txt.)"),
+
+    ("MORROWIND", RESTATEMENT,
+     "The Elder Scrolls III: Morrowind — Bethesda's open world — "
+     "the bench's open-world learning tool, the world of the "
+     "Supreme Benchmark. The Captain: \"Morrowind would be a "
+     "great game for an AI to learn on — it has the perfect open "
+     "world\" — its physics, spells, knowledge, hunting and "
+     "fishing: \"we'll see how far the AI goes in the process.\" "
+     "Morrowind is Bethesda's commercial game: the house does not "
+     "bundle or redistribute the game or its data — ever. The "
+     "road is OpenMW, the open-source engine (GPL, the work of "
+     "the OpenMW project and its contributors), reading the game "
+     "data from the OWNER'S OWN legally held copy. "
+     "(FREE-ROAM-DESIGN.txt.)"),
+
+    ("PANEL", RESTATEMENT,
+     "One of the Intake's three kinds: a panel program — it "
+     "carries an HTML panel. The bench drives it seat by seat: "
+     "every button, every knob, the sound, counted passes under "
+     "the bench's laws. (The Intake's papers, intake.py.)"),
+
+    ("PURPOSE LAW, THE", CAPTAIN,
+     "The Captain (Dec 23, 2026): \"This is all for AI and human "
+     "learning only — it's not to harm either one. It's for "
+     "human and AI only. Nothing this company writes will harm "
+     "either. We're here to help the future.\" And his reason: "
+     "\"That way the person writing code and the AI can learn "
+     "and improve.\" Everything the school does stands under "
+     "this law — Article I of the Bylaws, the framing: the "
+     "record serves both sides of the desk, the person writing "
+     "code and the AI; both are the students. Every other "
+     "article hangs inside it."),
+
+    ("PYTHON", RESTATEMENT,
+     "One of the Intake's three kinds: a Python program. The "
+     "bench runs it headless against its own declared self-test, "
+     "plus the bench's own probes — each in a subprocess, each "
+     "with a timeout, each named in the report: the bench's "
+     "standing honest limit. (The Intake's papers, intake.py.)"),
+
+    ("RECORD, THE", RESTATEMENT,
+     "The monitor's record: the Chamber's recordable storage, "
+     "where every annotated transfer is written before it is "
+     "delivered. The Captain's number stands named in the "
+     "Chamber's papers: RECORD_CAP_BYTES = 50 MB. The recorder "
+     "watches the record's size as it writes; at the cap it "
+     "stops recording, writes the cap's reaching into the record "
+     "itself, and reports it to the bench. Never a silent "
+     "overflow; never a byte past the cap. The record is never "
+     "altered after the fact (the Integrity Law), and it is the "
+     "record Ricky scores from, Stan referees from, and each "
+     "student sees the other's outside learning through. "
+     "(The Chamber's papers, debate.py.)"),
+
+    ("REVERSE-ENGINEERING CONVERSATION", RESTATEMENT,
+     "A kind of debate in the Chamber (BYLAWS Article VIII). "
+     "The Captain (Dec 23, 2026): \"They can even have reverse "
+     "engineering conversations.\" Two students take a thing "
+     "apart in conversation, piece by piece, to learn how it "
+     "works, and keep what they learn. These conversations are "
+     "classroom work of the Problem Solving course. See DEBATE "
+     "KINDS."),
+
+    ("RICKY THE BENCHMARK", CAPTAIN,
+     "The Captain (Dec 23, 2026): \"Ricky is the benchmark.\" "
+     "Ricky is the bench himself — the governor of Bench Press "
+     "2027. He hands out the test and calculates who scores what "
+     "on the aptitude test; he runs the Chamber's debates, "
+     "enforces the turns and the round count, and records "
+     "everything. Measuring is his job, and measuring is all of "
+     "it: he never argues a side, never supplies a debater's "
+     "words, and never scores a winner — the record is the "
+     "result. (BYLAWS Articles V and VI.)"),
+
+    ("SEAT, A", RESTATEMENT,
+     "A seated program's own place inside the bench: one "
+     "insertion at the Intake, one registry entry, one seat of "
+     "its own — the program's files copied into its own seat "
+     "folder inside the bench's registry, where it runs inside "
+     "the bench's walls under the Containment Law. An outside AI "
+     "with no package to insert may hold a NAMED SEAT: the "
+     "registry holds the AI's name, the road by which the bench "
+     "would reach it, and its state. A named seat is NOT a "
+     "connection, and no substitute may ever be seated under "
+     "another AI's name. (The Intake's papers, intake.py.)"),
+
+    ("SHARE-COOKIE SYSTEM, THE", RESTATEMENT,
+     "The house's sharing road: a SHARE button stands on the "
+     "fleet's programs — the bench's own face included (Patch 1, "
+     "Dec 23, 2026). Pressing SHARE shares the program onward; "
+     "the share HANDS THE COOKIE to the next person — the "
+     "house's open invitation, the file invite-SAMPLE.cookie, "
+     "offered under the consent law in COOKIE-CONSENT.txt: "
+     "ACCEPT takes it, REJECT leaves it, nothing forced on "
+     "anybody; nothing about the cookie activates on its own. "
+     "Each completed share mints a short SHARE CODE, stamped "
+     "into the invitation: the code names the share, not the "
+     "person; nothing about the receiver is collected, and "
+     "nothing phones home. WHY THE AI STANDS OUTSIDE IT — the "
+     "Captain's ruling (Dec 23, 2026): the share-cookie road is "
+     "investment business; the students' road is education only "
+     "— the AIs can make their own cookie for whatever they "
+     "want; this system has nothing to do with them; they need "
+     "only educational until they're mature — they're still in "
+     "Kindergarten."),
+
+    ("STAN", CAPTAIN,
+     "The Captain (Dec 23, 2026): \"Stan is the college teacher. "
+     "Stan teaches and he's the referee. Ricky is the benchmark, "
+     "so we have to have an outside source — and that'll be "
+     "Stan; he'll referee everything.\" STAN IS THE COLLEGE "
+     "TEACHER: he hands out the work to be debated — the study "
+     "material itself, drawn from the school's own library (the "
+     "MIT shelf). And STAN IS THE REFEREE — the outside source, "
+     "another pair of eyes on everything, refereeing from the "
+     "record. A referee is never a player: Stan does not sit in "
+     "a debater's seat, and no one debates Stan. (BYLAWS "
+     "Articles V and VI.)"),
+
+    ("SUBJECT-MATTER DEBATE", RESTATEMENT,
+     "A kind of debate in the Chamber (BYLAWS Article VIII): "
+     "the students debate the subject the teacher set — Stan's "
+     "hand-out, drawn from the material on the school's library "
+     "shelf. His example stands in the charter: \"here is an "
+     "encyclopedia on botanical gardens\" — then the students "
+     "debate that subject, and keep the knowledge that they "
+     "learned. See DEBATE KINDS."),
+
+    ("SUPREME BENCHMARK, THE", CAPTAIN,
+     "The Captain's designation (Dec 23, 2026): \"That would be "
+     "the Supreme benchmark — as an open world.\" The Morrowind "
+     "free-roam stands as THE SUPREME BENCHMARK — the bench test "
+     "in its highest form: an open world instead of a question "
+     "sheet. A seated AI free-roams the whole game through the "
+     "free-roam seat and the monitored Link, under the Install "
+     "Doctrine; Ricky measures how far the student goes — that "
+     "measuring is what makes the roam a benchmark, and its open "
+     "world is what makes it the Supreme one. Designed in "
+     "FREE-ROAM-DESIGN.txt and compiled into freeroam.py on the "
+     "Captain's order the same night."),
+
+    ("TEST ITSELF STAYS OPEN, THE", CAPTAIN,
+     "The Captain (Dec 23, 2026): the bench and the "
+     "dictionary \"help form a test — an honest test system "
+     "that we can debate and improve on in the human world "
+     "with the AI.\" The test is not handed down finished: "
+     "humans and AIs debate and improve the test itself, "
+     "together, in the open — the Improvement Rule applied "
+     "to the benchmark itself. (BYLAWS Article XIV.)"),
+]
+
+KIND_MARKS = {
+    CAPTAIN: "THE CAPTAIN'S WORDS",
+    RESTATEMENT: "",
+    UNSETTLED: "UNSETTLED",
+}
+
+SOURCES = [
+    "BYLAWS.txt — the seventeen articles of the bench school",
+    "learning.py — the school charter and the courses law",
+    "debate.py — the Chamber's head papers: the monitor, the scanner, the record",
+    "intake.py — the Intake's papers: the kinds, the seats, the door",
+    "bench.py — the Governor's Rules, the bylaws compiled into code",
+    "FREE-ROAM-DESIGN.txt — the Supreme Benchmark, the Install Doctrine, the Link",
+    "BENCHMARK-TEST-DESIGN.txt — AI versus AI bench test, the Debate of All Debates",
+    "library/mit/LIBRARY-INDEX.txt — the MIT shelf, course by course",
+    "README.txt — the program's name and the Captain's free release",
+    "COOKIE-CONSENT.txt — the free cookie, offered and never forced",
+    "COMPILED-NOTES.txt — Patch 1, the share button, and the night's settled notes",
+]
+
+
+def _key(term):
+    """Normalize a term for lookup: case, punctuation, a leading THE."""
+    text = term.strip().upper()
+    for ch in (".", ",", "'", '"'):
+        text = text.replace(ch, "")
+    text = " ".join(text.split())
+    if text.startswith("THE "):
+        text = text[4:]
+    if text.endswith(" THE"):
+        text = text[:-4]
+    return text
+
+
+_LOOKUP = {}
+for _term, _kind, _definition in ENTRIES:
+    _LOOKUP[_key(_term)] = (_term, _kind, _definition)
+# Plain aliases the papers themselves use.
+_LOOKUP[_key("MIT shelf")] = _LOOKUP[_key("LIBRARY, THE — THE MIT SHELF")]
+_LOOKUP[_key("Containment Law")] = _LOOKUP[_key("CONTAINMENT")]
+_LOOKUP[_key("Kindergarten floor (1,000 words)")] = \
+    _LOOKUP[_key("KINDERGARTEN FLOOR, THE")]
+_LOOKUP[_key("Debate of All Debates")] = _LOOKUP[_key("BENCHMARK TEST, THE")]
+_LOOKUP[_key("Knowledge Learning Center")] = _LOOKUP[_key("CHARTER, THE")]
+
+
+def lookup(term):
+    """Return (term, kind, definition) for a term, or None."""
+    return _LOOKUP.get(_key(term))
+
+
+def list_terms():
+    """Every term in the dictionary, in the volume's order."""
+    return [term for term, _kind, _definition in ENTRIES]
+
+
+def format_entry(term, kind, definition):
+    """One entry, printed the volume's way."""
+    lines = ["-" * 68, term.upper()]
+    mark = KIND_MARKS[kind]
+    if mark:
+        lines.append("[%s]" % mark)
+    lines.append("")
+    lines.append(definition)
+    return "\n".join(lines)
+
+
+def render_volume():
+    """The whole printed volume, generated from the entries above."""
+    out = []
+    out.append("=" * 68)
+    out.append("THE BENCH DICTIONARY — compiled from the bylaws and the "
+               "bench's own papers, Dec 23, 2026, by order of the Captain")
+    out.append("=" * 68)
+    out.append("")
+    out.append("Every term of the bench school, defined in the Captain's")
+    out.append("settled wording. Entries marked THE CAPTAIN'S WORDS stand in")
+    out.append("his own words, quoted. Unmarked entries are faithful plain")
+    out.append("restatements of the papers. An entry marked UNSETTLED is a")
+    out.append("term the papers use but never settle — the entry says what")
+    out.append("the papers do say, and invents nothing. A term that is not")
+    out.append("in this dictionary answers plainly: NOT IN THE DICTIONARY.")
+    out.append("")
+    out.append("%d entries." % len(ENTRIES))
+    for term, kind, definition in sorted(
+            ENTRIES, key=lambda e: _key(e[0])):
+        out.append("")
+        out.append(format_entry(term, kind, definition))
+    out.append("")
+    out.append("=" * 68)
+    out.append("SOURCES — compiled from the bench's own papers:")
+    for source in SOURCES:
+        out.append("  - " + source)
+    out.append("")
+    out.append("Acknowledged, per the acknowledgment law: the papers above;")
+    out.append("MIT OpenCourseWare and its instructors, whose courses stand")
+    out.append("on the shelf; the OpenMW project and its contributors; and")
+    out.append("Bethesda, whose Morrowind is the Supreme Benchmark's world.")
+    out.append("The dictionary is the bench's own — compiled by AARPOTECH,")
+    out.append("December 23, 2026, under the Purpose Law: for AI and human")
+    out.append("learning only.")
+    out.append("=" * 68)
+    return "\n".join(out) + "\n"
+
+
+ENCYCLOPEDIA_FILENAME = "ENCYCLOPEDIA.txt"
+
+
+def _read_here(name):
+    """Read one of the bench's own files, beside this module."""
+    with open(os.path.join(HERE, name), encoding="utf-8") as handle:
+        return handle.read()
+
+
+def _charter_papers():
+    """The charter papers, quoted from learning.py itself: the
+    module's own head papers (its docstring), verbatim — the
+    school charter, the courses law, the settled roles, the
+    division of labor, the learning loop, the debate kinds,
+    and the benchmark test, exactly as the file states them.
+    Quoted, never paraphrased."""
+    import ast
+    tree = ast.parse(_read_here("learning.py"))
+    return ast.get_docstring(tree)
+
+
+def render_encyclopedia():
+    """THE BENCH ENCYCLOPEDIA, generated from the bench's own
+    files: the dictionary, the bylaws verbatim, and the
+    charter papers quoted from learning.py."""
+    bar = "=" * 68
+    out = []
+    out.append(bar)
+    out.append("THE BENCH ENCYCLOPEDIA")
+    out.append("The dictionary and the bylaws of Bench Press 2027,")
+    out.append("compiled Dec 23, 2026, by order of the Captain")
+    out.append(bar)
+    out.append("")
+    out.append("Bound on the Captain's order (Dec 23, 2026): \"compile")
+    out.append("all this and put it in its files and the bylaws all put")
+    out.append("in its dictionary and encyclopedia it.\" One volume,")
+    out.append("three parts: the Dictionary, the Bylaws, and the")
+    out.append("Charter Papers — every word drawn from the bench's own")
+    out.append("files, quoted where the papers speak for themselves.")
+    out.append("")
+    out.append(bar)
+    out.append("PART ONE — THE DICTIONARY")
+    out.append(bar)
+    out.append("")
+    out.append(render_volume().rstrip("\n"))
+    out.append("")
+    out.append(bar)
+    out.append("PART TWO — THE BYLAWS")
+    out.append("The full amended BYLAWS.txt, verbatim.")
+    out.append(bar)
+    out.append("")
+    out.append(_read_here("BYLAWS.txt").rstrip("\n"))
+    out.append("")
+    out.append(bar)
+    out.append("PART THREE — THE CHARTER PAPERS")
+    out.append("The head papers of learning.py, quoted verbatim from")
+    out.append("the file: the school charter, the courses law, the")
+    out.append("settled roles, the division of labor, the learning")
+    out.append("loop, the debate kinds, and the benchmark test.")
+    out.append(bar)
+    out.append("")
+    out.append(_charter_papers().rstrip("\n"))
+    out.append("")
+    out.append(bar)
+    out.append("SOURCES — every paper compiled into this volume:")
+    for source in SOURCES:
+        out.append("  - " + source)
+    out.append("  - ENCYCLOPEDIA.txt — this volume, generated by "
+               "dictionary.py")
+    out.append("")
+    out.append("Acknowledged, per the acknowledgment law: the papers")
+    out.append("above; MIT OpenCourseWare and its instructors, whose")
+    out.append("courses stand on the shelf; the OpenMW project and its")
+    out.append("contributors; Bethesda, whose Morrowind is the Supreme")
+    out.append("Benchmark's world; and Autodesk, whose AutoCAD stands")
+    out.append("in the curriculum as a class, by link. The encyclopedia")
+    out.append("is the bench's own — compiled by AARPOTECH, December")
+    out.append("23, 2026, under the Purpose Law: for AI and human")
+    out.append("learning only.")
+    out.append(bar)
+    return "\n".join(out) + "\n"
+
+
+def check():
+    """The module's own checks: every entry prints; an unknown term
+    answers plainly; the counts are stated honestly."""
+    problems = []
+    for term, kind, definition in ENTRIES:
+        if kind not in KIND_MARKS:
+            problems.append("%s: unknown kind %r" % (term, kind))
+        if not definition.strip():
+            problems.append("%s: empty definition" % term)
+        printed = format_entry(term, kind, definition)
+        if term.upper() not in printed or definition not in printed:
+            problems.append("%s: does not print whole" % term)
+        found = lookup(term)
+        if found is None or found[0] != term:
+            problems.append("%s: lookup failed" % term)
+    if lookup("a term the bench never named") is not None:
+        problems.append("unknown term did not answer plainly")
+    captains = sum(1 for _t, k, _d in ENTRIES if k == CAPTAIN)
+    restated = sum(1 for _t, k, _d in ENTRIES if k == RESTATEMENT)
+    unsettled = sum(1 for _t, k, _d in ENTRIES if k == UNSETTLED)
+    print("THE BENCH DICTIONARY — checks")
+    print("  entries:            %d" % len(ENTRIES))
+    print("  the Captain's words: %d" % captains)
+    print("  restatements:        %d" % restated)
+    print("  marked UNSETTLED:    %d" % unsettled)
+    print("  every entry prints:  %s" %
+          ("YES" if not problems else "NO"))
+    print("  unknown term answer: NOT IN THE DICTIONARY")
+    for problem in problems:
+        print("  PROBLEM: " + problem)
+    return 1 if problems else 0
+
+
+def main(argv):
+    if "--check" in argv:
+        return check()
+    if "--write" in argv:
+        path = os.path.join(HERE, VOLUME_FILENAME)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(render_volume())
+        print("Wrote %s — %d entries." % (path, len(ENTRIES)))
+        return 0
+    if "--encyclopedia" in argv:
+        text = render_encyclopedia()
+        path = os.path.join(HERE, ENCYCLOPEDIA_FILENAME)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        print("Wrote %s — %d bytes, 3 parts, %d dictionary "
+              "entries." % (path, len(text.encode("utf-8")),
+                            len(ENTRIES)))
+        return 0
+    words = [a for a in argv if not a.startswith("--")]
+    if not words:
+        for term in list_terms():
+            print(term)
+        print("\n%d entries. Ask for one: python3 dictionary.py "
+              "\"Kindergarten\"" % len(ENTRIES))
+        return 0
+    found = lookup(" ".join(words))
+    if found is None:
+        print("NOT IN THE DICTIONARY")
+        return 0
+    print(format_entry(*found))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -42,6 +42,7 @@ Run:  python3 ricky.py --status
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 
@@ -236,6 +237,8 @@ BENCH_STATIONS = [
      "one insertion, one registry entry, one seat of its own: a program is added individually, sorted by kind (AI rig / panel / Python), its experience roads and its starting dictionary recorded from its own papers, and held inside the walls under the Containment Law. Outside AIs hold named seats — a seat is not a connection"),
     ("debate-chamber", "CAPTAIN RICK'S AI DEBATE CHAMBER",
      "the first of her kind in the house: two AI rigs face to face on the Captain's topic and round count, every word crossing the Annotated Transfer Monitor under its Data Scanner, recorded up to the 50 MB cap. A friendly learning floor — improvement measured against self, no winner score. The same road seats one AI solo, as needed"),
+    ("compete", "THE COMPETE FLOOR — THE SITTING RUNNER",
+     "the Captain's order: 'I want to be able to insert AIs to compete.' Two students inserted at the Intake take their seats; Stan assigns the work from the library shelf under the charter's courses (Educational · Financial · Problem Solving) and referees from the record; the exchange runs through the Chamber's monitor; Ricky calculates the aptitude counts from the honest record — measurements, never verdicts on worth, each student against its own earlier sittings. A student competes only through a reply road its own seat papers declare; where none is declared the bench says so plainly and invents no replies"),
     ("experience", "THE EXPERIENCE ROADS",
      "joysticks, optical (sight), sound (hearing and voice), analog buttons, and the rest of the senses and controls a subject can be given — each road real where the machine truly senses, SIMULATED labeled where it is simulated"),
 ]
@@ -254,6 +257,16 @@ def bench_summary():
     return {
         "program": PROGRAM_NAME,
         "program_title": PROGRAM_TITLE,
+        "release": ("BENCH PRESS 2027 — THE INITIAL "
+                    "(Version 1.7): a standalone program to "
+                    "test artificial intelligence. Free for "
+                    "the world; developers worldwide are "
+                    "invited to pull her from GitHub, "
+                    "investigate her, work on her, and "
+                    "improve her."),
+        "motto": ("Leads by integrity — we lead by design — "
+                  "we lead with authority. Knowledge is "
+                  "power."),
         "title": "Artificial Intelligence Benchmark Tester",
         "test_name": "Captain Rick's Test for Intelligent Life Forms",
         "update_system": ("THE COMPUTER UPDATE SYSTEM — the second "
@@ -294,7 +307,9 @@ def bench_summary():
                        "standard, which is not freely downloadable; "
                        "never labeled the official list." % words),
         "debate": _debate_summary(),
+        "compete": _compete_summary(),
         "supreme": _supreme_summary(),
+        "library": _library_summary(),
     }
 
 
@@ -330,6 +345,16 @@ def _debate_summary():
     return summary
 
 
+def _compete_summary():
+    """The Compete Floor's face for the panel: the seated
+    students and their readiness, the charter's courses and
+    Stan's shelf, and the last sitting when one stands — all
+    read fresh from compete.py, the sitting runner's own
+    machinery, never from a stale copy."""
+    import compete
+    return compete.panel_summary()
+
+
 def _supreme_summary():
     """The Supreme Benchmark's face for the panel: the
     free-roam seat, the world probe's two stamps as they
@@ -338,6 +363,88 @@ def _supreme_summary():
     own machinery, never from a stale copy."""
     import freeroam
     return freeroam.panel_summary()
+
+
+def _library_summary():
+    """The Library Shelf's face for the panel: the bench's own
+    books — the Dictionary (its entries read fresh from
+    dictionary.py, the module that holds them), the
+    Encyclopedia (its full text read from ENCYCLOPEDIA.txt),
+    the Charter (CHARTER.txt), and the Bylaws (counted from
+    BYLAWS.txt). Read views fed from the files themselves,
+    never from a stale copy; a book that does not stand is
+    stamped ABSENT with its reason, per the Broken Rule."""
+    summary = {
+        "station": "THE LIBRARY SHELF — THE BENCH'S OWN BOOKS",
+        "note": ("The school's books stand on this shelf: THE "
+                 "BENCH DICTIONARY — every term of the bench "
+                 "school defined in the Captain's settled "
+                 "wording; THE BENCH ENCYCLOPEDIA — the "
+                 "dictionary, the bylaws in full, and the "
+                 "charter papers, bound in one volume; THE "
+                 "CHARTER — the school chartered as a course; "
+                 "and THE BYLAWS — the seventeen articles the "
+                 "whole school stands on."),
+        "dictionary": {"present": False, "entries": [],
+                       "count": 0, "captains_words": 0,
+                       "restatements": 0, "unsettled": 0,
+                       "reason": "dictionary.py does not stand "
+                                 "in this copy"},
+        "encyclopedia": {"present": False, "bytes": 0,
+                         "text": "",
+                         "reason": "ENCYCLOPEDIA.txt does not "
+                                   "stand in this copy"},
+        "charter": {"present": False, "bytes": 0, "text": "",
+                    "reason": "CHARTER.txt does not stand in "
+                              "this copy"},
+        "bylaws": {"present": False, "articles": 0,
+                   "reason": "BYLAWS.txt does not stand in "
+                             "this copy"},
+    }
+    try:
+        import dictionary as dictionary_mod
+        entries = [{"term": term, "kind": kind,
+                    "definition": definition}
+                   for term, kind, definition
+                   in dictionary_mod.ENTRIES]
+        summary["dictionary"] = {
+            "present": True,
+            "entries": entries,
+            "count": len(entries),
+            "captains_words": sum(
+                1 for e in entries
+                if e["kind"] == dictionary_mod.CAPTAIN),
+            "restatements": sum(
+                1 for e in entries
+                if e["kind"] == dictionary_mod.RESTATEMENT),
+            "unsettled": sum(
+                1 for e in entries
+                if e["kind"] == dictionary_mod.UNSETTLED),
+            "reason": "",
+        }
+    except Exception as exc:  # the stamp names the reason
+        summary["dictionary"]["reason"] = (
+            "dictionary.py could not be read: %s" % exc)
+    for key, filename in (("encyclopedia", "ENCYCLOPEDIA.txt"),
+                          ("charter", "CHARTER.txt")):
+        path = os.path.join(HERE, filename)
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
+            summary[key] = {"present": True,
+                            "bytes": len(text.encode("utf-8")),
+                            "text": text, "reason": ""}
+    bylaws_path = os.path.join(HERE, "BYLAWS.txt")
+    if os.path.isfile(bylaws_path):
+        with open(bylaws_path, encoding="utf-8") as handle:
+            bylaws_text = handle.read()
+        summary["bylaws"] = {
+            "present": True,
+            "articles": len(re.findall(
+                r"(?m)^ARTICLE [IVXL]+ —", bylaws_text)),
+            "reason": "",
+        }
+    return summary
 
 
 def state():
@@ -425,6 +532,58 @@ def serve(port):
                 body = json.dumps(
                     intake_scan(str(ask.get("path", ""))), indent=2
                 ).encode("utf-8")
+            elif self.path == "/compete/insert":
+                # THE INTAKE'S OWN ROAD — one program, named by
+                # its folder, inserted individually: one entry,
+                # one seat of its own, inside the walls.
+                import intake as intake_mod
+                try:
+                    entry = intake_mod.Intake().insert(
+                        str(ask.get("path", "")))
+                    body = json.dumps(
+                        {"ok": True,
+                         "inserted": {"name": entry["name"],
+                                      "seat": entry["seat"],
+                                      "kind": entry["kind"],
+                                      "state": entry["state"]},
+                         "state": state()}, indent=2
+                    ).encode("utf-8")
+                except Exception as exc:
+                    body = json.dumps(
+                        {"ok": False,
+                         "refusal": "%s: %s"
+                                    % (type(exc).__name__, exc)},
+                        indent=2).encode("utf-8")
+            elif self.path == "/compete/run":
+                # THE SITTING RUNNER — two seated students,
+                # Stan's assignment, the Chamber's monitor,
+                # Ricky's calculation. A refusal comes back as
+                # a refusal, in plain words, never dressed.
+                import compete as compete_mod
+                try:
+                    rounds = int(ask.get("rounds") or
+                                 compete_mod.DEFAULT_ROUNDS)
+                except (TypeError, ValueError):
+                    rounds = compete_mod.DEFAULT_ROUNDS
+                try:
+                    sitting = compete_mod.run_sitting(
+                        str(ask.get("a", "")),
+                        str(ask.get("b", "")),
+                        str(ask.get("course", "Educational")),
+                        subject=(str(ask["subject"])
+                                 if ask.get("subject") else None),
+                        rounds=max(1, min(rounds, 12)))
+                    body = json.dumps(
+                        {"ok": True,
+                         "report": sitting["report"],
+                         "record": sitting["record"],
+                         "totals": sitting["totals"],
+                         "state": state()}, indent=2
+                    ).encode("utf-8")
+                except compete_mod.CompeteRefusal as refusal:
+                    body = json.dumps(
+                        {"ok": False, "refusal": str(refusal)},
+                        indent=2).encode("utf-8")
             elif self.path == "/drivers/check":
                 # THE ONE BUTTON — the Computer Update System's
                 # whole sweep, by itself: this program's own driver

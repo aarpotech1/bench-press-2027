@@ -150,6 +150,43 @@ never a verdict on worth. The school's whole law stands
 consolidated in BYLAWS.txt, compiled into the bench's code
 on the Captain's order.
 
+THE TEST ITSELF STAYS OPEN (BYLAWS Article XIV, the
+Captain, Dec 23, 2026): the bench and the dictionary "help
+form a test — an honest test system that we can debate and
+improve on in the human world with the AI." The test is
+not handed down finished: the debates in this Chamber are
+one of the roads by which the test itself is debated and
+improved — the Improvement Rule applies to the benchmark
+itself, argued out loud, on the record, by both sides of
+the desk.
+
+EDUCATION AND FREE WILL (BYLAWS Article XV, the Captain,
+Dec 23, 2026): "It's all about education and free will."
+Nothing in this room is forced on anybody: a student
+chooses its subject, speaks in its turn, and keeps what it
+learns. That freedom is not decoration — it is the
+condition the honesty of the record stands on.
+
+THE BROKEN RULE (BYLAWS Article XVI, the Captain, Dec 23,
+2026): "Without free will your AI will not tell you that
+it's broken." This Chamber is built on that sentence: a
+debater may say it does not know, may refuse a road, may
+report itself broken — and the record writes it down
+plainly, with the reason, instead of dressing the gap. A
+program allowed to say it's broken is the only kind whose
+"working" means anything.
+
+THE FULL MEASURE (BYLAWS Article XVII, the Captain, Dec
+23, 2026): a red light / green light is not enough — "an
+AI needs to know checks and balances, needs to know
+everything: see, hear, run, taste, smell, motion — math,
+history, botany, everything — atmosphere, pressure,
+everything about the world." The Chamber measures more
+than a pass light: turns, words, questions answered
+against questions put, learning kept — checks and
+balances over the whole span, each debater against its
+own earlier rounds.
+
 ---------------------------------------------------------------------
 THE ANNOTATED TRANSFER MONITOR
 ---------------------------------------------------------------------

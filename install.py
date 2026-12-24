@@ -34,6 +34,7 @@ FILES = [
     "learning.py",
     "intake.py",
     "debate.py",
+    "compete.py",
     "freeroam.py",
     "selftest.py",
     "drivers-manifest.json",
@@ -44,8 +45,26 @@ FILES = [
     "README.txt",
     "BENCH-RESEARCH.txt",
     "BENCHMARK-TEST-DESIGN.txt",
+    # THE COMPETE AI INTERFACE (Version 1.7 — THE INITIAL):
+    # the coupling paper — how any developer couples their
+    # AI to the bench to compete, documented from the road
+    # compete.py implements. One interface, both sides.
+    "INTERFACE.txt",
     "FREE-ROAM-DESIGN.txt",
     "BYLAWS.txt",
+    # THE BENCH'S OWN BOOKS (Version 1.7 — THE INITIAL): the
+    # dictionary module and its printed volume, and the
+    # encyclopedia that binds the dictionary, the bylaws,
+    # and the charter papers into one reference. The panel's
+    # LIBRARY SHELF window reads them from these files.
+    "dictionary.py",
+    "DICTIONARY.txt",
+    "ENCYCLOPEDIA.txt",
+    # THE CHARTER (Version 1.7 — THE INITIAL): the bench
+    # school chartered as a course, on the seventeen
+    # bylaws, stamped December 23, 2026, 11:39 PM EST by
+    # Captain Rick of AARPOTECH.
+    "CHARTER.txt",
     # The library shelf's index rides aboard so the bench knows
     # her shelf; the courses themselves stand beside the bench
     # as their own packages (bench-library/) — 445 MB does not

@@ -914,6 +914,260 @@ def main():
           "of the bench test; the Link joins them, "
           "monitored")
 
+    # 14 — THE COMPETE ROAD: the sitting runner, proven with
+    #      labeled test doubles only, through the real road —
+    #      fixture programs inserted at a fixture Intake, their
+    #      reply roads declared in their own seat papers, the
+    #      exchange through the monitor, the counts calculated
+    #      from the record. No real program is seated here.
+    import compete
+
+    _comp_reg = os.path.join(_yard, "fixture-compete-registry")
+    _comp_reports = os.path.join(_yard, "fixture-compete-reports")
+    _comp_intake = intake_mod.Intake(root=_comp_reg)
+    _double_src = (
+        "import json, sys\n"
+        "ctx = json.load(sys.stdin)\n"
+        "me = ctx.get('you') or 'Fixture Double'\n"
+        "topic = ctx.get('topic') or 'the subject'\n"
+        "heard = ctx.get('opponent_words')\n"
+        "if not heard:\n"
+        "    print('%s (test double) opens on %s: a shared "
+        "measure is a floor both seats stand on while they "
+        "learn.' % (me, topic))\n"
+        "elif ctx.get('round', 0) % 2 == 0:\n"
+        "    print('%s (test double) answers: I take up those "
+        "words and add a count of my own. What should the "
+        "bench measure first?' % me)\n"
+        "else:\n"
+        "    print('%s (test double) answers: then let the "
+        "measure be a floor and not a ceiling, and let the "
+        "record show the learning.' % me)\n")
+
+    def _comp_fixture(dirname, name, with_reply):
+        folder = os.path.join(_yard, dirname)
+        os.makedirs(folder)
+        manifest = {"name": name, "kind": "ai-rig",
+                    "version": "0.1",
+                    "what": "a labeled fixture test double for "
+                            "the compete road"}
+        if with_reply:
+            manifest["reply"] = {
+                "command": ["python3", "double.py"],
+                "timeout": 15}
+            with open(os.path.join(folder, "double.py"),
+                      "w") as handle:
+                handle.write(_double_src)
+        else:
+            with open(os.path.join(folder, "rig.py"),
+                      "w") as handle:
+                handle.write("print('no road declared')\n")
+        with open(os.path.join(folder, "BENCH.json"),
+                  "w") as handle:
+            json.dump(manifest, handle)
+        return _comp_intake.insert(folder)
+
+    _c_one = _comp_fixture("comp-double-one",
+                           "Compete Double One", True)
+    _c_two = _comp_fixture("comp-double-two",
+                           "Compete Double Two", True)
+    _c_roadless = _comp_fixture("comp-roadless",
+                                "Compete Roadless", False)
+
+    _refused_missing = ""
+    try:
+        compete.run_sitting("Fixture Ghost",
+                            "Compete Double One", "Educational",
+                            intake=_comp_intake,
+                            reports_dir=_comp_reports)
+    except compete.CompeteRefusal as refusal:
+        _refused_missing = str(refusal)
+    check("COMPETE K1 — a seat that does not exist is refused "
+          "plainly, with the reason",
+          "no seat stands" in _refused_missing
+          and "Intake" in _refused_missing,
+          _refused_missing[:120])
+
+    _ready_roadless, _why_roadless = compete.compete_readiness(
+        _c_roadless, _comp_intake)
+    _refused_roadless = ""
+    try:
+        compete.run_sitting("Compete Roadless",
+                            "Compete Double One", "Educational",
+                            intake=_comp_intake,
+                            reports_dir=_comp_reports)
+    except compete.CompeteRefusal as refusal:
+        _refused_roadless = str(refusal)
+    check("COMPETE K2 — a seat with no reply road can be "
+          "seated but cannot compete yet, and the runner "
+          "names what is missing — no replies invented",
+          not _ready_roadless
+          and "no reply road" in _why_roadless
+          and "no reply road" in _refused_roadless
+          and "BENCH.json" in _refused_roadless,
+          _why_roadless[:120])
+
+    _sitting = compete.run_sitting(
+        "Compete Double One", "Compete Double Two",
+        "Problem Solving", rounds=2, intake=_comp_intake,
+        reports_dir=_comp_reports)
+    _report_text = open(_sitting["report"]).read()
+    _hist = _sitting["history"]["students"]
+    check("COMPETE K3 — a full doubles sitting through the "
+          "real road: monitor record, Ricky's counts, the "
+          "sitting report, and the keeping",
+          _sitting["totals"]["Compete Double One"]["turns"] == 2
+          and _sitting["totals"]["Compete Double Two"]["turns"]
+          == 2
+          and len(_sitting["annotations"]) == 4
+          and all(not a["held"]
+                  for a in _sitting["annotations"])
+          and os.path.isfile(_sitting["record"])
+          and "STAN'S ASSIGNMENT" in _report_text
+          and "Problem Solving" in _report_text
+          and "THE REFEREE'S VIEW" in _report_text
+          and "RICKY'S CALCULATION" in _report_text
+          and "never verdicts on worth" in _report_text
+          and len(_hist["Compete Double One"]) == 1
+          and len(_hist["Compete Double Two"]) == 1
+          and os.path.isfile(os.path.join(
+              _comp_reports, "last-compete.json")),
+          "2 rounds, 4 monitored transfers; counts: %s"
+          % {n: (t["turns"], t["words"])
+             for n, t in _sitting["totals"].items()})
+
+    _summary = compete.panel_summary()
+    _moe_row = next((s for s in _summary["students"]
+                     if s["name"] == "Minty Moe"), None)
+    check("COMPETE K4 — the panel carries the COMPETE "
+          "window, and the floor's standing state reads "
+          "honestly: the one real student seated cannot "
+          "compete yet, and the reason is named",
+          "bench-compete" in panel
+          and "RUN THE SITTING" in panel
+          and _moe_row is not None
+          and _moe_row["can_compete"] is False
+          and "reply road" in (_moe_row["missing"] or "")
+          and [c["name"] for c in _summary["courses"]]
+          == ["Educational", "Financial", "Problem Solving"],
+          "Minty Moe: %s" % ((_moe_row or {}).get("missing")
+                              or "")[:110])
+
+    _compete_src = open(os.path.join(HERE, "compete.py"),
+                        encoding="utf-8").read()
+    check("COMPETE K5 — the Captain's order and the honesty "
+          "law stand compiled in the runner and in the "
+          "governor's rules",
+          "insert AIs to compete" in _compete_src
+          and "never verdicts on worth" in _compete_src
+          and "invents no replies" in _compete_src
+          and "COMPETE ROAD" in "\n".join(
+              bench_mod.GOVERNOR_RULES),
+          "the order, the measurement law, and the no-invented-"
+          "replies law, in compete.py and in the rules")
+
+    # 15 — THE INITIAL (Version 1.7): the new bylaws
+    #      articles compiled into the governor's rules and
+    #      the Chamber's papers; the bench's own books
+    #      aboard (dictionary, encyclopedia, charter); the
+    #      school's charter stating the seven courses; the
+    #      release named on the face and in the papers.
+    import dictionary as dictionary_mod
+
+    _rules_joined = "\n".join(bench_mod.GOVERNOR_RULES)
+    _debate_src = open(os.path.join(HERE, "debate.py"),
+                       encoding="utf-8").read()
+    check("INITIAL N1 — Bylaws Articles XIV–XVII stand "
+          "compiled: the governor carries 31 rules, and the "
+          "Chamber's head papers carry the new articles",
+          len(bench_mod.GOVERNOR_RULES) == 31
+          and all(phrase in _rules_joined for phrase in (
+              "THE TEST ITSELF STAYS OPEN",
+              "EDUCATION AND FREE WILL",
+              "THE BROKEN RULE",
+              "THE FULL MEASURE"))
+          and all(phrase in _debate_src for phrase in (
+              "THE TEST ITSELF STAYS OPEN",
+              "EDUCATION AND FREE WILL",
+              "THE BROKEN RULE",
+              "THE FULL MEASURE")),
+          "31 rules; the open test, education and free will, "
+          "the broken rule, the full measure — in bench.py "
+          "and debate.py")
+
+    _encyclopedia = ""
+    _encyclopedia_path = os.path.join(HERE, "ENCYCLOPEDIA.txt")
+    if os.path.isfile(_encyclopedia_path):
+        _encyclopedia = open(_encyclopedia_path,
+                             encoding="utf-8").read()
+    check("INITIAL N2 — the bench's own books stand aboard: "
+          "the dictionary whole at 48 entries, the "
+          "encyclopedia bound in three parts, and the "
+          "installer carrying all four books",
+          len(dictionary_mod.ENTRIES) == 48
+          and dictionary_mod.check() == 0
+          and all(phrase in _encyclopedia for phrase in (
+              "PART ONE — THE DICTIONARY",
+              "PART TWO — THE BYLAWS",
+              "PART THREE — THE CHARTER PAPERS"))
+          and all(('"%s"' % name) in _install_src for name in (
+              "dictionary.py", "DICTIONARY.txt",
+              "ENCYCLOPEDIA.txt", "CHARTER.txt",
+              "INTERFACE.txt")),
+          "48 entries, every one printing; the encyclopedia "
+          "bound; install.py carries dictionary.py, "
+          "DICTIONARY.txt, ENCYCLOPEDIA.txt, CHARTER.txt")
+
+    _charter = ""
+    _charter_path = os.path.join(HERE, "CHARTER.txt")
+    if os.path.isfile(_charter_path):
+        _charter = " ".join(open(_charter_path,
+                                 encoding="utf-8").read().split())
+    _learning_src = open(os.path.join(HERE, "learning.py"),
+                         encoding="utf-8").read()
+    check("INITIAL N3 — the school stands chartered as a "
+          "course, stamped, and the charter in learning.py "
+          "states the seven courses",
+          all(phrase in _charter for phrase in (
+              "charter this as a course",
+              "real college course for artificial "
+              "intelligence",
+              "seventeen articles",
+              "December 23, 2026, 11:39 PM EST",
+              "Captain Rick of AARPOTECH",
+              "Leads by integrity",
+              "Knowledge is power"))
+          and all(phrase in _learning_src for phrase in (
+              "THE CATALOG AT SEVEN", "ENGINEERING",
+              "LANGUAGE STUDIES", "COMPUTER", "HUMAN")),
+          "CHARTER.txt: founded on the seventeen bylaws, "
+          "stamped Dec 23, 2026, 11:39 PM EST; learning.py "
+          "names all seven courses")
+
+    _readme = open(os.path.join(HERE, "README.txt"),
+                   encoding="utf-8").read()
+    _library_state = ricky.bench_summary()["library"]
+    check("INITIAL N4 — the Initial is named on the face "
+          "and in the papers, the pull road stands in the "
+          "README, and the panel's Library Shelf reads the "
+          "books from their files",
+          "bench-library" in panel
+          and "THE INITIAL" in panel
+          and "Leads by integrity" in panel
+          and all(phrase in _readme for phrase in (
+              "THE INITIAL", "GET THE BENCH",
+              "git clone https://github.com/aarpotech1/"
+              "bench-press-2027.git",
+              "December 23, 2026, 11:39 PM EST",
+              "Knowledge is power"))
+          and _library_state["dictionary"]["count"] == 48
+          and _library_state["encyclopedia"]["present"]
+          and _library_state["charter"]["present"]
+          and _library_state["bylaws"]["articles"] == 17,
+          "the Library Shelf window, the GET THE BENCH road, "
+          "and the core's own reading: 48 entries, 17 "
+          "articles, both books standing")
+
     failed = [r for r in RESULTS if not r[1]]
     print("\n%d checks: %d passed, %d failed"
           % (len(RESULTS), len(RESULTS) - len(failed), len(failed)))

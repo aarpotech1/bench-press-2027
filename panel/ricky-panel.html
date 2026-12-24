@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BENCH PRESS 2027 — AARPOTECH</title>
+<title>BENCH PRESS 2027 — THE INITIAL — AARPOTECH</title>
 <style>
   :root{
     --ink:#e8e4d8; --dim:#9a958a; --gold:#c9a227; --panel:#14161c;
@@ -48,6 +48,10 @@
   td,th{border-bottom:1px solid var(--edge);padding:6px 4px;text-align:left}
   input[type=text]{width:100%;padding:10px;background:#08090c;color:var(--ink);
        border:1px solid var(--edge);border-radius:6px;font-size:15px}
+  select{width:100%;padding:10px;background:#08090c;color:var(--ink);
+       border:1px solid var(--edge);border-radius:6px;font-size:15px;
+       font-family:inherit;margin:4px 0 10px}
+  label{font-size:13px;color:var(--dim);letter-spacing:1px}
   pre{background:#08090c;border:1px solid var(--edge);border-radius:8px;
       padding:10px;overflow:auto;font-size:12.5px;white-space:pre-wrap}
   .bench{color:var(--yellow);font-size:13px;font-style:italic}
@@ -121,6 +125,26 @@ var BENCH = {
     tournament:"The Battle Bot Tournament \u2014 the bench is the ring. Round-robin: every bot meets every other bot at chess, checkers, and Scrabble.",
     dictionary_words:107729,
     dictionary:"THE ONE DICTIONARY \u2014 SCOWL 2020.12.07 (english-words levels 10-70), standing in for the US national tournament standard, which is not freely downloadable; never labeled the official list.",
+    release:"BENCH PRESS 2027 \u2014 THE INITIAL (Version 1.7): a standalone program to test artificial intelligence. Free for the world; developers worldwide are invited to pull her from GitHub, investigate her, work on her, and improve her.",
+    motto:"Leads by integrity \u2014 we lead by design \u2014 we lead with authority. Knowledge is power.",
+    library:{station:"THE LIBRARY SHELF \u2014 THE BENCH'S OWN BOOKS",
+      note:"The school's books stand on this shelf: THE BENCH DICTIONARY, THE BENCH ENCYCLOPEDIA, THE CHARTER, and THE BYLAWS. Opened as a plain file, this window names the books and their counts as they stood at the build; served by the core (ricky.py --serve), the read views below open the books themselves, read fresh from their files.",
+      dictionary:{present:true, count:48, captains_words:17, restatements:30, unsettled:1, entries:[], reason:""},
+      encyclopedia:{present:true, bytes:65041, text:"", reason:""},
+      charter:{present:true, bytes:6209, text:"", reason:""},
+      bylaws:{present:true, articles:17, reason:""}},
+    compete:{station:"THE COMPETE FLOOR \u2014 THE SITTING RUNNER", test:"AI VERSUS AI BENCH TEST \u2014 THE DEBATE OF ALL DEBATES",
+      order:"the Captain, Dec 23, 2026: \u201CI want to be able to insert AIs to compete.\u201D",
+      students:[{name:"Minty Moe", seat:"SEAT 01", kind:"ai-rig", reply_road:null, can_compete:false,
+        missing:"Minty Moe is inserted and seated, but CANNOT compete yet: its seat papers declare no reply road. What is missing is a \u201Creply\u201D entry in the BENCH.json standing in its seat \u2014 a command the bench can address, which takes the debate prompt (JSON on its standard input) and returns the student's reply (plain text on its standard output). The bench invents no replies for a real program"}],
+      courses:[
+        {name:"Educational", note:"the educational family \u2014 open from the beginning; Kindergarten is its level one", shelf:[{number:"11.124", title:"Introduction to Education: Looking Forward and Looking Back on Education", stands:true},{number:"9.00", title:"Introduction to Psychology", stands:true}]},
+        {name:"Financial", note:"the financial family \u2014 chartered for the future, opened as needed when the students are mature; a course, distinct from the investment road, which is business", shelf:[{number:"15.401", title:"Finance Theory I", stands:true}]},
+        {name:"Problem Solving", note:"the problem-solving family \u2014 its classroom work is conversation: reverse engineering and problem solving, to help humans and AI figure out problems", shelf:[{number:"6.034", title:"Artificial Intelligence", stands:true},{number:"18.06", title:"Linear Algebra", stands:true}]}
+      ],
+      last_sitting:null, history:{},
+      standing:"No sitting has run yet. Insert two AI programs at the Intake \u2014 each takes its own seat, with Kindergarten's floor \u2014 pick a course, and press RUN THE SITTING. A student competes only through a reply road its own seat papers declare; where none is declared, the bench says so plainly and invents no replies.",
+      note:"Stan assigns the work from the library shelf and referees from the record; Ricky calculates the aptitude counts from the honest record \u2014 measurements, never verdicts on worth, each student against its own earlier sittings."},
     supreme:{station:"THE SUPREME BENCHMARK \u2014 THE FREE-ROAM SEAT", world:"Morrowind", world_full_name:"The Elder Scrolls III: Morrowind", engine:"OpenMW", link:"THE LINK",
       engine_stamp:"ABSENT", data_stamp:"ABSENT",
       seats:[{name:"Minty Moe", intake_seat:"SEAT 01", kind:"ai-rig", state:"SEATED FOR THE ROAM \u2014 the seat stands compiled and ready; the roam waits on the world", counters:{places_reached:0, skills_gained:0, spells_learned:0, quests_touched:0}}],
@@ -159,6 +183,8 @@ function build(){
   main.innerHTML = "";
   /* INDEX */
   var idx = '<h2>INDEX</h2><p class="note">'+esc(STATE.capability_line)+'</p>'+
+    ((STATE.bench||{}).release ? '<p class="values"><span>'+esc(STATE.bench.release)+'</span></p>' : '')+
+    ((STATE.bench||{}).motto ? '<p class="note"><em>'+esc(STATE.bench.motto)+'</em></p>' : '')+
     '<p class="values">'+STATE.core_values.map(function(v){return '<span>'+esc(v)+'</span>';}).join("")+'</p>'+
     meterHTML(STATE.core_load, STATE.core_band)+
     '<button class="btn" onclick="go(\'menu-core\')">THE CORE ROOMS \u2014 core &amp; packager</button>'+
@@ -192,9 +218,11 @@ function build(){
     '<p class="note">'+esc(B.governor||"")+'</p>'+ stationBtns +
     '<button class="btn" onclick="go(\'bench-games\')">THE GAMES LIBRARY</button>'+
     '<button class="btn" onclick="go(\'bench-debate-graph\')">THE DEBATE STRENGTH GRAPH</button>'+
+    '<button class="btn" onclick="go(\'bench-compete\')">COMPETE \u2014 AI VERSUS AI</button>'+
     '<button class="btn" onclick="go(\'bench-supreme\')">THE SUPREME BENCHMARK</button>'+
     '<button class="btn" onclick="go(\'bench-tournament\')">THE BATTLE BOT TOURNAMENT</button>'+
-    '<button class="btn" onclick="go(\'bench-dictionary\')">THE ONE DICTIONARY</button>'+navHTML());
+    '<button class="btn" onclick="go(\'bench-dictionary\')">THE ONE DICTIONARY</button>'+
+    '<button class="btn" onclick="go(\'bench-library\')">THE LIBRARY SHELF \u2014 DICTIONARY &amp; ENCYCLOPEDIA</button>'+navHTML());
   (B.stations||[]).forEach(function(s){
     var load = STATION_LOAD[s.id] || 0.2;
     var band = load < 0.5 ? "green" : load < 0.8 ? "yellow" : "red";
@@ -223,6 +251,42 @@ function build(){
     '<p class="note">'+esc(B.dictionary||"")+'</p>'+
     '<p class="values"><span>'+(B.dictionary_words||0).toLocaleString()+' WORDS</span></p>'+
     '<p class="note">One dictionary for every bot, supplied by the bench. No bot brings its own word list into tournament play. Scrabble validates against this dictionary and no other.</p>'+navHTML());
+  /* THE LIBRARY SHELF — the bench's own books. Fed by the
+     core's state (STATE.bench.library, read fresh from the
+     files by ricky.py): the Dictionary's entries stand as a
+     term picker with its read view; the Encyclopedia and
+     the Charter open as full-text read views; the Bylaws
+     stand counted. A book that does not stand is stamped
+     ABSENT with its reason, per the Broken Rule. */
+  var L = B.library || {};
+  var LD = L.dictionary || {}, LE = L.encyclopedia || {},
+      LC = L.charter || {}, LB = L.bylaws || {};
+  var libEntries = LD.entries || [];
+  var termOpts = libEntries.map(function(e){
+    return '<option value="'+esc(e.term)+'">'+esc(e.term)+'</option>';
+  }).join("");
+  screen("bench-library", '<div class="origin">'+esc(L.station||"THE LIBRARY SHELF \u2014 THE BENCH'S OWN BOOKS")+'</div><h2>THE LIBRARY SHELF</h2>'+
+    '<p class="note">'+esc(L.note||"")+'</p>'+
+    '<p class="values"><span>THE BENCH DICTIONARY \u2014 '+(LD.present ? (LD.count||0)+' ENTRIES' : 'ABSENT')+'</span> <span>THE BENCH ENCYCLOPEDIA \u2014 '+(LE.present ? (LE.bytes||0).toLocaleString()+' BYTES' : 'ABSENT')+'</span> <span>THE CHARTER \u2014 '+(LC.present ? 'CHARTERED' : 'ABSENT')+'</span> <span>THE BYLAWS \u2014 '+(LB.present ? (LB.articles||0)+' ARTICLES' : 'ABSENT')+'</span></p>'+
+    (LD.present
+      ? '<p class="note">Of the dictionary\u2019s '+(LD.count||0)+' entries: '+(LD.captains_words||0)+' stand in the Captain\u2019s own words, '+(LD.restatements||0)+' are faithful restatements of the papers, and '+(LD.unsettled||0)+' stands marked UNSETTLED \u2014 a term the papers use but never settle; the entry says what the papers do say, and invents nothing. A term that is not in the book answers plainly: NOT IN THE DICTIONARY.</p>'+
+        '<label>THE BENCH DICTIONARY \u2014 PICK A TERM</label><select id="libTerm" onchange="showLibTerm()">'+termOpts+'</select>'+
+        '<pre id="libTermOut">Pick a term and its entry stands here.</pre>'
+      : '<p class="note">THE BENCH DICTIONARY \u2014 ABSENT: '+esc(LD.reason||"")+'</p>')+
+    (LE.present
+      ? (LE.text
+          ? '<label>THE BENCH ENCYCLOPEDIA \u2014 THE DICTIONARY, THE BYLAWS IN FULL, AND THE CHARTER PAPERS, BOUND IN ONE VOLUME</label><pre>'+esc(LE.text)+'</pre>'
+          : '<p class="note">THE BENCH ENCYCLOPEDIA stands aboard at '+(LE.bytes||0).toLocaleString()+' bytes (ENCYCLOPEDIA.txt). Opened as a plain file, this window names her; served by the core, her full text stands here to read.</p>')
+      : '<p class="note">THE BENCH ENCYCLOPEDIA \u2014 ABSENT: '+esc(LE.reason||"")+'</p>')+
+    (LC.present
+      ? (LC.text
+          ? '<label>THE CHARTER \u2014 THE BENCH SCHOOL CHARTERED AS A COURSE</label><pre>'+esc(LC.text)+'</pre>'
+          : '<p class="note">THE CHARTER stands aboard (CHARTER.txt): the bench school chartered as a course, December 23, 2026, 11:39 PM EST, by Captain Rick of AARPOTECH. Served by the core, her full text stands here to read.</p>')
+      : '<p class="note">THE CHARTER \u2014 ABSENT: '+esc(LC.reason||"")+'</p>')+
+    (LB.present
+      ? '<p class="note">THE BYLAWS (BYLAWS.txt) stand at '+(LB.articles||0)+' articles \u2014 the foundation the whole school stands on, compiled into the bench\u2019s code. Their full text stands in the Encyclopedia above, Part Two.</p>'
+      : '<p class="note">THE BYLAWS \u2014 ABSENT: '+esc(LB.reason||"")+'</p>')+
+    navHTML());
   /* THE DEBATE STRENGTH GRAPH — the Chamber's companion screen.
      Drawn from the monitor's own record (STATE.bench.debate.strength,
      the last debate the bench recorded) — nothing leaves the room
@@ -244,6 +308,58 @@ function build(){
     (debateRows ? '<table><tr><th>SEAT</th><th>TURNS</th><th>WORDS</th><th>QUESTIONS PUT</th><th>QUESTIONS ANSWERED</th></tr>'+debateRows+'</table>'
                  : '<p class="note">No debate recorded yet — the graph draws from the monitor\u2019s record when the Captain seats two AIs in the Chamber.</p>')+
     '<p class="note">The lines draw each debater\u2019s cumulative words against its own turns — improvement measured against self. The record behind the graph stands open in the debate transcript, kept by '+esc(D.monitor||"THE ANNOTATED TRANSFER MONITOR")+' under '+esc(D.scanner||"THE DATA SCANNER")+', capped at 50 MB.</p>'+navHTML());
+  /* THE COMPETE FLOOR — the sitting runner's window. Fed by
+     the core's state (STATE.bench.compete, read fresh from
+     compete.py): the seated students and their readiness,
+     the charter's courses and Stan's shelf, the sitting
+     controls, and the last sitting's read-out. A student
+     competes only through a reply road its own seat papers
+     declare; the window names what is missing, plainly. */
+  var C = B.compete || {};
+  var cStudents = C.students || [];
+  var readyStudents = cStudents.filter(function(s){ return s.can_compete; });
+  var studentRows = cStudents.map(function(s){
+    return '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.seat||"no seat")+'</td><td>'+esc(s.kind||"")+'</td><td>'+
+      (s.can_compete ? 'READY \u2014 reply road: '+esc(s.reply_road||"")
+                     : 'CANNOT COMPETE YET \u2014 '+esc(s.missing||""))+'</td></tr>';
+  }).join("");
+  var courseOpts = (C.courses||[]).map(function(c){
+    return '<option value="'+esc(c.name)+'">'+esc(c.name)+' \u2014 '+c.shelf.map(function(i){ return "MIT "+i.number+" "+i.title; }).join("; ")+'</option>';
+  }).join("");
+  var seatOpts = function(sel){
+    return readyStudents.map(function(s){
+      return '<option value="'+esc(s.name)+'"'+(s.name===sel?' selected':'')+'>'+esc(s.name)+' \u2014 '+esc(s.seat||"")+'</option>';
+    }).join("");
+  };
+  var lastSit = C.last_sitting;
+  var lastRows = "";
+  if(lastSit && lastSit.students){
+    lastRows = '<p class="note">LAST SITTING \u2014 '+esc(lastSit.when||"")+' \u00b7 Stan\u2019s assignment: '+esc((lastSit.assignment||{}).course||"")+' \u2014 '+esc((lastSit.assignment||{}).subject||"")+'</p>'+
+      '<table><tr><th>STUDENT</th><th>TURNS</th><th>WORDS</th><th>QUESTIONS PUT</th><th>QUESTIONS ANSWERED</th></tr>'+
+      lastSit.students.map(function(s){ var t=s.totals||{};
+        return '<tr><td>'+esc(s.name)+'</td><td>'+(t.turns||0)+'</td><td>'+(t.words||0)+'</td><td>'+(t.questions_put||0)+'</td><td>'+(t.questions_answered||0)+' of '+(t.questions_received||0)+' put to it</td></tr>'; }).join("")+'</table>'+
+      '<p class="note">The sitting report stands at '+esc(lastSit.report||"")+' \u00b7 the debate record at '+esc(lastSit.record||"")+'.</p>';
+  }
+  screen("bench-compete", '<div class="origin">'+esc(C.station||"THE COMPETE FLOOR \u2014 THE SITTING RUNNER")+'</div><h2>COMPETE \u2014 AI VERSUS AI \u00b7 THE COMPETE AI INTERFACE</h2>'+
+    '<p class="note">Both sides couple through THE COMPETE AI INTERFACE (INTERFACE.txt): one interface for both sides \u2014 the same seat papers, the same prompt-in / reply-out contract, the same monitor crossing, the same record. No side gets a different door, a longer clock, or a private road.</p>'+
+    '<p class="note">'+esc(C.test||"AI VERSUS AI BENCH TEST")+' \u00b7 '+esc(C.order||"")+'</p>'+
+    '<p class="note">'+esc(C.note||"")+'</p>'+
+    (studentRows ? '<table><tr><th>STUDENT</th><th>SEAT</th><th>KIND</th><th>THE REPLY ROAD</th></tr>'+studentRows+'</table>'
+                 : '<p class="note">No students seated yet \u2014 the Intake\u2019s registry stands empty.</p>')+
+    '<p class="note">'+esc(C.standing||"")+'</p>'+ lastRows +
+    '<canvas id="graph-compete" width="760" height="150"></canvas>'+
+    '<label>INSERT A PROGRAM \u2014 its folder, by the Intake\u2019s own road</label>'+
+    '<input type="text" id="competeInsertPath" placeholder="folder of the program to insert">'+
+    '<div class="navrow"><button class="btn small" onclick="insertStudent()">INSERT AT THE INTAKE</button></div>'+
+    '<label>STUDENT ONE</label><select id="competeA">'+seatOpts(readyStudents[0]?readyStudents[0].name:"")+'</select>'+
+    '<label>STUDENT TWO</label><select id="competeB">'+seatOpts(readyStudents[1]?readyStudents[1].name:(readyStudents[0]?readyStudents[0].name:""))+'</select>'+
+    '<label>THE COURSE \u2014 Stan assigns the work from the shelf</label><select id="competeCourse">'+courseOpts+'</select>'+
+    '<label>SUBJECT (optional \u2014 a shelf course\u2019s MIT number, or the subject in words; blank takes the shelf course itself)</label>'+
+    '<input type="text" id="competeSubject" placeholder="subject (optional)">'+
+    '<label>ROUNDS</label><input type="text" id="competeRounds" value="3">'+
+    '<button class="btn" style="text-align:center;font-size:20px;padding:20px;letter-spacing:2px" onclick="runSitting()">RUN THE SITTING</button>'+
+    '<pre id="competeOut">No sitting run from this window yet.</pre>'+
+    '<p class="note">The sitting itself runs in the bench\u2019s Python core (compete.py) \u2014 through the Intake\u2019s seats, the Chamber\u2019s monitor, and the record. When this panel is served by the core, RUN THE SITTING runs the live sitting and prints Ricky\u2019s calculation here.</p>'+navHTML());
   /* THE SUPREME BENCHMARK — the free-roam seat's window.
      Read fresh from freeroam.py through the bench state
      (STATE.bench.supreme): the student seat, the world
@@ -301,6 +417,26 @@ function renderTasks(){
     }).join("")+'</table>';
 }
 
+/* THE LIBRARY SHELF — the dictionary's read view: the
+   picked term's entry, from the core's state (the entries
+   dictionary.py holds), printed whole. */
+function showLibTerm(){
+  var sel = document.getElementById("libTerm");
+  var out = document.getElementById("libTermOut");
+  if(!sel || !out) return;
+  var L = (STATE.bench||{}).library || {};
+  var entries = ((L.dictionary||{}).entries) || [];
+  var found = null;
+  for(var i=0;i<entries.length;i++){ if(entries[i].term===sel.value) found = entries[i]; }
+  if(!found){ out.textContent = "NOT IN THE DICTIONARY"; return; }
+  var mark = found.kind==="captain" ? "\n[THE CAPTAIN'S WORDS]"
+           : found.kind==="unsettled" ? "\n[UNSETTLED]"
+           : "";
+  out.textContent = found.term.toUpperCase() + mark +
+    "\n\n" + found.definition;
+  click();
+}
+
 /* NAVIGATION — only the open window is live */
 function go(id){ if(current) stack.push(current); show(id); }
 function back(){ var prev = stack.pop() || "index"; show(prev, true); }
@@ -323,6 +459,7 @@ function show(id, keep){
                   band: load < 0.5 ? "green" : load < 0.8 ? "yellow" : "red"});
   }
   if(id==="bench-debate-graph"){ drawDebateGraph(); }
+  if(id==="bench-compete"){ drawCompeteGraph(); }
   click();
 }
 
@@ -382,6 +519,42 @@ function drawDebateGraph(){
   });
 }
 
+/* THE COMPETE GRAPH — drawn once, from the bench's compete
+   history, while its window is open: one line per student,
+   questions answered per sitting, sitting by sitting — each
+   student against its own earlier sittings. Honest counts
+   only; no winner score is drawn. */
+function drawCompeteGraph(){
+  var c = document.getElementById("graph-compete"); if(!c) return;
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#08090c"; ctx.fillRect(0,0,c.width,c.height);
+  var C = (STATE.bench||{}).compete || {};
+  var hist = C.history || {};
+  ctx.strokeStyle = "#2a2e35"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(36,10); ctx.lineTo(36,c.height-24);
+  ctx.lineTo(c.width-8,c.height-24); ctx.stroke();
+  ctx.fillStyle = "#8a8f98"; ctx.font = "11px monospace";
+  ctx.fillText("QUESTIONS ANSWERED PER SITTING (against own earlier sittings)", 42, 16);
+  var names = Object.keys(hist).filter(function(n){ return hist[n] && hist[n].length; });
+  if(!names.length){ ctx.fillText("no sitting recorded yet", 42, 44); return; }
+  var maxAns = 1, maxSit = 1;
+  names.forEach(function(n){ hist[n].forEach(function(r){
+    if(r.questions_answered>maxAns) maxAns=r.questions_answered; });
+    if(hist[n].length>maxSit) maxSit=hist[n].length; });
+  var colors = ["#3fae5a", "#d8b93a", "#c9a227", "#7fb2d9"];
+  names.forEach(function(n, i){
+    ctx.strokeStyle = colors[i%colors.length]; ctx.lineWidth = 2; ctx.beginPath();
+    hist[n].forEach(function(r, j){
+      var x = 36 + ((j+1)/Math.max(maxSit,1))*(c.width-52);
+      var y = (c.height-24) - (r.questions_answered/maxAns)*(c.height-52);
+      if(j===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+    ctx.fillStyle = colors[i%colors.length];
+    ctx.fillText(n+" \u2014 "+hist[n].length+" sitting(s)", 42, 34+i*16);
+  });
+}
+
 /* SOUND — hooks on every button; the meter can be heard. Behind the switch. */
 var AC = null, SOUND = false;
 function tone(freq, ms){
@@ -433,6 +606,47 @@ function runScan(){
   if(!LIVE){ out.textContent = "Bench state \u2014 serve with ricky.py --serve and the scan runs on the core."; return; }
   post("/scan", {path:p}, function(j){
     out.textContent = j ? JSON.stringify(j, null, 2) : "No answer from the core.";
+  });
+}
+function insertStudent(){
+  click();
+  var p = document.getElementById("competeInsertPath").value;
+  var out = document.getElementById("competeOut");
+  if(!LIVE){ out.textContent = "Bench state \u2014 serve with ricky.py --serve and the insertion runs at the Intake on the core."; return; }
+  out.textContent = "Inserting at the Intake \u2014 one program, one seat of its own\u2026";
+  post("/compete/insert", {path:p}, function(j){
+    if(j && j.ok){ STATE = j.state; build(); show("bench-compete", true);
+      var o2 = document.getElementById("competeOut");
+      if(o2) o2.textContent = "Inserted: "+j.inserted.name+" \u2014 "+(j.inserted.seat||"held at the door")+" ("+j.inserted.kind+"). "+j.inserted.state;
+    } else {
+      out.textContent = "The Intake refused: "+(j && j.refusal ? j.refusal : "no answer from the core.");
+    }
+  });
+}
+function runSitting(){
+  click();
+  var out = document.getElementById("competeOut");
+  var a = document.getElementById("competeA").value;
+  var b = document.getElementById("competeB").value;
+  var course = document.getElementById("competeCourse").value;
+  var subject = document.getElementById("competeSubject").value;
+  var rounds = parseInt(document.getElementById("competeRounds").value, 10) || 3;
+  if(!LIVE){ out.textContent = "Bench state \u2014 serve with ricky.py --serve and the sitting runs on the core."; return; }
+  if(!a || !b){ out.textContent = "Two students with declared reply roads are needed \u2014 the bench seats none ready yet, and it invents no replies."; return; }
+  out.textContent = "The sitting is running \u2014 Stan\u2019s assignment, the monitor\u2019s record, Ricky\u2019s calculation\u2026";
+  post("/compete/run", {a:a, b:b, course:course, subject:subject, rounds:rounds}, function(j){
+    if(j && j.ok){
+      var lines = ["THE SITTING RAN.", "report: "+j.report, "record: "+j.record, ""];
+      Object.keys(j.totals||{}).forEach(function(n){ var t=j.totals[n];
+        lines.push(n+" \u2014 turns "+t.turns+" \u00b7 words "+t.words+" \u00b7 questions put "+t.questions_put+" \u00b7 questions answered "+t.questions_answered+" of "+t.questions_received+" put to it");
+      });
+      lines.push("", "Measurements, never verdicts on worth \u2014 each student against its own earlier sittings.");
+      STATE = j.state; build(); show("bench-compete", true);
+      var o2 = document.getElementById("competeOut");
+      if(o2) o2.textContent = lines.join("\n");
+    } else {
+      out.textContent = "THE SITTING IS REFUSED \u2014 "+(j && j.refusal ? j.refusal : "no answer from the core.");
+    }
   });
 }
 function runDriverCheck(){
