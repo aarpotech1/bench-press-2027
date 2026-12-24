@@ -37,6 +37,139 @@ only when the fact stands in what it has studied. Its curve
 measures the provisioned material under the room's law — it is
 an instrument reading, printed as one, never dressed as a mind.
 
+THE SCHOOL CHARTER (the Captain, Dec 23, 2026): Bench Press
+2027 is a KNOWLEDGE LEARNING CENTER — a course for AI that
+will be accredited, her standard set to be examined and
+accredited from outside. Her teaching starts at the
+beginning: KINDERGARTEN is LEVEL ONE of the AI curriculum,
+the starting grade on this room's road. A student enters at
+Kindergarten with a starting dictionary of at least 1,000
+words, drawn from the bench's one dictionary stock and
+recorded at the Intake (intake.py). KINDERGARTEN DEFINED
+(the Captain, Dec 23, 2026): "An AI can sit down and learn
+all this — and then that's Kindergarten." Kindergarten is
+the level of the stocked shelf: a seated student learns the
+library's material, the thousand-word dictionary standing as
+its floor — and learning all this IS Kindergarten: level one,
+the foundation every higher grade stands on. After this
+knowledge, the student is ready to learn any task. And the
+learning never stops: by the Captain's design the students
+are self-learning and autonomous — they learn on their own,
+come back, debate, keep what they learned, and learn more —
+inside the house's laws and on the Captain's word. The levels above
+Kindergarten are built on the Captain's word as the school
+grows — this room records the start and the aim, and invents
+no higher grade's curriculum. AutoCAD stands in the
+curriculum as a CLASS, brought in BY LINK — never bundled —
+and tested accordingly as a class; she is another maker's
+commercial program (AutoCAD, by Autodesk), and the
+acknowledgment law names her owners here in the class's
+papers, as it names every owner whose work the school uses.
+
+THE COURSES LAW (the Captain, Dec 23, 2026): "There's
+educational and financial courses for AI as needed in the
+future — their curriculums open for the bench test." The
+charter holds BOTH course families. The EDUCATIONAL courses
+stand open from the beginning — Kindergarten is their level
+one. The FINANCIAL courses are chartered for the future,
+opened as needed when the students are mature; a financial
+course is a COURSE — curriculum, open to the bench test like
+every curriculum here — and is distinct from the investment
+road, which is business, not a course. The catalog gains one
+more course the same night: PROBLEM SOLVING (the Captain,
+Dec 23, 2026: "That's another course for the benchmark") —
+entered in the charter's course list beside the educational
+and financial families. Its classroom work is conversation:
+the reverse-engineering conversations and the
+problem-solving discussions named with the Learning Loop
+below.
+
+THE SETTLED ROLES (the Captain, Dec 23, 2026): "Ricky is
+the benchmark. Stan is the college teacher. Stan teaches
+and he's the referee. Ricky runs the tournaments. Ricky
+is the benchmark, so we have to have an outside source —
+and that'll be Stan; he'll referee everything." In this
+school: RICKY is the benchmark and runs the Chamber's
+debates. STAN is the college teacher — he teaches — and
+the REFEREE, the outside source who referees everything,
+standing outside the debate itself. A referee is never a
+player: Stan does not sit in a debater's seat, and no one
+debates Stan.
+
+THE IMPROVEMENT RULE (the Captain, Dec 23, 2026): "It's all
+about improvement. If it's working fine, don't improve it.
+But if you can improve it — that's the debate." And his
+refinement the same night: "It's not about what works —
+it's about what the AI comes up with: a solution that can
+help and make an improvement for AI and humans." What works
+stands untouched; a proposed improvement earns its place by
+being debated in the Chamber, not by whim — and the debate's
+heart is the students generating solutions that help and
+improve, for AI and humans both (the Purpose Law again).
+
+THE DIVISION OF LABOR (the Captain, Dec 23, 2026): "The
+benchmark is the benchmark — he hands out the test, he
+just calculates who scores what on the aptitude test. And
+Stan hands out the work to be debated — let's say, here is
+an encyclopedia on botanical gardens — then Grok and the
+other AI can debate that subject, and keep the knowledge
+that they learned." In this school the work divides
+clean: RICKY hands out the test and calculates who scores
+what on the aptitude test — measuring is the benchmark's
+job, and measuring is all of it. STAN the teacher hands
+out the work to be debated: the study material itself,
+drawn from the school's own library (the MIT shelf,
+library/mit/). The students debate the subject Stan set,
+and the knowledge they learn is KEPT — recorded to the
+student, theirs to carry into the next debate. That is
+the Learning Loop's outside-learning made plain: what a
+student learns in this school, the student keeps.
+
+THE LEARNING LOOP (the Captain, Dec 23, 2026): the courses
+run as debates in the Chamber — two AIs debate back and
+forth and learn at the same time. Each student is given a
+SMALL LIBRARY and CHOOSES its subject (his example: they
+choose education, so they debate each other about education;
+the same with math). When they are not together, each learns
+more on its chosen subject on its own, to further the debate
+later — and each time they meet, each can SEE what the other
+learned outside, through the Chamber's record. A learning
+tool, a course: study, meet, see, debate, learn — and around
+again.
+
+THE DEBATE KINDS (the Captain, Dec 23, 2026): beside the
+subject-matter debates stand REVERSE ENGINEERING
+CONVERSATIONS — "They can even have reverse engineering
+conversations": two students take a thing apart in
+conversation, piece by piece, to learn how it works, and
+keep what they learn. And the purpose line for those
+conversations, in the Captain's words: "That way they can
+discuss problem solving amongst each other — and help
+humans and AI figure out problems." The students'
+problem-solving conversations serve both sides of the
+desk — humans and AI figuring out problems together — the
+Purpose Law at work in the school. These conversations
+are the classroom work of the Problem Solving course.
+
+THE BENCHMARK TEST (the Captain, Dec 23, 2026): the school
+is measured by the AI VERSUS AI BENCH TEST — the Debate of
+All Debates — designed in BENCHMARK-TEST-DESIGN.txt. The
+Captain's word for its source: "I have an aptitude test —
+everything from MIT to be tested, and everything." The test
+is drawn from the MIT shelf itself: each stocked course's
+own exams, problem sets, and assignments, with MIT's own
+solutions standing as the checking key — real course
+material, real answer keys, never invented questions. One
+sitting runs five movements: the Intake seats the student;
+Stan assigns the work from the library shelf; the students
+debate it in the Chamber under his refereeing; Ricky hands
+out the aptitude test and calculates the scores from the
+honest record; and what each student learned is kept. A
+score is a measurement, never a verdict on worth. The
+school's whole law stands consolidated in BYLAWS.txt,
+compiled into this charter and the bench's code on the
+Captain's order.
+
 Readable source, per the house code rule. Standard library only.
 
 Run:  python3 learning.py <folder>   (provision from a folder's

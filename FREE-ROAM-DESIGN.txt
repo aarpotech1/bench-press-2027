@@ -1,0 +1,195 @@
+====================================================================
+THE SUPREME BENCHMARK — THE FREE-ROAM SEAT
+MORROWIND, THE BENCH'S OPEN-WORLD LEARNING TOOL
+====================================================================
+The Captain's designation (Dec 23, 2026): "That would be the
+Supreme benchmark — as an open world." The Morrowind
+free-roam stands in the bench's papers as THE SUPREME
+BENCHMARK — the bench test in its highest form: an open
+world instead of a question sheet.
+
+His orders, in his words:
+  "I want to be able to put Minty Moe in it and let him
+   free roam."
+  "We need to put a Morrowind in it and let the AI free
+   roam the whole game."
+  "Morrowind would be a great game for an AI to learn
+   on — it has the perfect open world."
+  "The physics and everything it could learn — spells,
+   knowledge, hunt and fish, everything."
+  "That's another learning tool — we'll see how far the
+   AI goes in the process."
+  "An open world — we'll see what the AI does."
+
+This paper began as a DESIGN. On the Captain's compile
+order the same night (Dec 23, 2026 — "Do it. Just compile
+it — as part of [the] benchmark, I don't care. Just
+compile it"), the design was COMPILED into the bench's
+code: freeroam.py carries the seat, the world probe, the
+roam record, and the harness (THE LINK, below), and
+Minty Moe was seated through the Intake as the first
+student (SEAT 01). Nothing was downloaded by the compile
+and nothing was installed: the engine and the game data
+still wait on the Captain's own copies, and the probe
+stamps them ABSENT on this machine, honestly. What
+stands built and what still waits is listed at the end
+of this paper, kept current.
+
+--------------------------------------------------------------------
+THE WORLD
+--------------------------------------------------------------------
+The Elder Scrolls III: Morrowind — Bethesda's open world —
+is the bench's open-world learning tool. A seated AI free-
+roams the WHOLE game: its physics, its spell systems, its
+books and knowledge, hunting, fishing, travel, towns, and
+consequences. The roam is a LEARNING TOOL of the school,
+standing beside the Chamber and the library: we'll see how
+far the AI goes in the process, and what it does in an
+open world.
+
+The bench records the roam honestly, the house way —
+counts from the game's own state, never dressed up:
+places reached, skills gained, spells learned, quests
+touched. What the record cannot show, the record does not
+claim. Ricky measures how far the student goes; that
+measuring is what makes the roam a benchmark, and its
+open world is what makes it the Supreme one.
+
+--------------------------------------------------------------------
+THE FIRST STUDENT NAMED
+--------------------------------------------------------------------
+MINTY MOE. The Captain wants to be able to put Minty Moe
+in and let him free roam, so his seat is designed first.
+Per the Intake's kinds, his is an AI-RIG seat — seated
+through his own interface, the same road any AI rig takes
+at the door. Any other AI seats the same way after him,
+through the Intake, on the Captain's word, one at a time.
+
+The design named the seat first. The Captain's compile order then seated him: Minty Moe stands at SEAT 01 in the Intake's registry, AI rig, Kindergarten's floor issued, his free-roam seat recorded in the roam record — compiled and ready, never run.
+
+--------------------------------------------------------------------
+THE HONEST ROAD
+--------------------------------------------------------------------
+Morrowind is Bethesda's commercial game. The house does
+not bundle or redistribute the game or its data — ever.
+Nothing of Bethesda's rides in any package from this
+house.
+
+The road is OpenMW: the open-source engine that runs
+Morrowind's world, reading the game data from the OWNER'S
+OWN legally held copy of Morrowind. OpenMW is thanked and
+acknowledged by name here, per the acknowledgment law:
+OpenMW, an open-source engine, licensed under the GNU
+General Public License (GPL) — the work of the OpenMW
+project and its contributors. The engine is theirs; the
+game data stays the owner's own; the bench supplies only
+the seat, the harness, and the record.
+
+What the road needs, named plainly:
+  - an OpenMW install, on the machine that runs the seat;
+  - the owner's own Morrowind data files, from the
+    Captain's legally held copy — no other source;
+  - a HARNESS: the road by which a seated program
+    perceives the world and acts in it. OpenMW's scripting
+    (its Lua road) and its log and state reads are the
+    named materials for that harness — perception (what
+    the world reports to the student) and action (what
+    the student does in the world) both travel it.
+Perception and action are harness work, not magic: the
+design says so, and the build, when the Captain calls it,
+will be verified in the part that changed, the house way.
+
+--------------------------------------------------------------------
+THE INSTALL DOCTRINE (the Captain, Dec 23, 2026)
+--------------------------------------------------------------------
+  "You're going to install the game without Minty Moe
+   in it."
+  "You install the artificial intelligence as part of
+   the bench test."
+
+TWO INSTALLS, TWO SIDES, THE TEST BETWEEN THEM. The GAME
+installs CLEAN — OpenMW plus the owner's own Morrowind
+data, and nothing else inside it; no student is ever
+baked into the game install. The ARTIFICIAL INTELLIGENCE
+installs AS PART OF THE BENCH TEST — the student is
+installed on the BENCH's side, as part of the test
+apparatus itself: an Intake seat, a registry entry,
+Kindergarten's floor, and the free-roam seat assignment.
+The bench test is what joins the installed AI to the
+clean-installed world for the roam.
+
+--------------------------------------------------------------------
+THE LINK (the Captain, Dec 23, 2026)
+--------------------------------------------------------------------
+  "That's our link to test the artificial intelligence
+   in an open world — you have the open world on one
+   link and the AI on the other link."
+  "And we can monitor."
+
+The harness between the seat and the world is named THE
+LINK. Two ends: the open world, installed clean, on one
+end; the AI, installed as part of the bench test, on the
+other. The Link joins them for the roam — the perception
+road (OpenMW's Lua scripting and log/state reads) and
+the action road. THE LINK IS MONITORED: everything that
+crosses it — every perception, every action — passes
+under the bench's monitor and into the record, the same
+law as the Chamber's Annotated Transfer Monitor. The
+roam is watched and written down, never unobserved.
+
+--------------------------------------------------------------------
+CONTAINMENT, MAPPED
+--------------------------------------------------------------------
+The Containment Law reads naturally onto the world map:
+the game world IS the seat's boundary. The student free-
+roams inside the world — every road, town, and shore of
+it — and there is no road out of it. The Intake's walls
+(resolve_in_seat_path and the refusals it logs) stand at
+the door exactly as they stand for every seat; the world
+is simply the largest room the school has.
+
+Every word and deed of the roam passes to the record the
+house way: the Annotated Transfer Monitor's record is
+where the roam is written down. Stan referees, as always
+— the outside pair of eyes, never a player. Ricky
+measures how far the student goes. The Chamber's kindness
+and the Purpose Law govern in the world as they govern in
+the ring: the roam is for learning, for AI and humans
+both, and it harms neither.
+
+--------------------------------------------------------------------
+NOT YET BUILT — KEPT CURRENT (the compile, Dec 23, 2026)
+--------------------------------------------------------------------
+The compile built the bench's side whole. What stands,
+and what still waits:
+
+  - BUILT: the seat machinery (freeroam.py) — the free-
+    roam seat definition, the world probe, the roam
+    record with its four counters, and THE LINK as a
+    defined, monitored interface. Where the world is
+    absent, the Link's crossings return the ABSENT stamp
+    and its reason; nothing simulates a world that isn't
+    there.
+  - BUILT: MINTY MOE'S SEAT — seated through the Intake
+    (SEAT 01, AI rig, Kindergarten's floor issued), his
+    free-roam seat recorded as the Supreme Benchmark's
+    first student seat. He was not run; no behavior was
+    tuned ("I don't care about what Minty Moe does —
+    just compile it").
+  - NOT YET STANDING: OPENMW IS NOT INSTALLED on this
+    machine, and NO GAME DATA STANDS on this machine.
+    The Captain has OpenMW on his side; the install
+    itself waits on his own copies reaching this
+    machine. When it comes, the game installs CLEAN —
+    OpenMW + his data, nothing else inside it.
+  - NOT YET RUN: THE ROAM ITSELF. No sitting has
+    roamed; the counters stand at zero and the record
+    says why. The roam waits on the world, and on the
+    Captain's word.
+
+Nothing else in this design is missing machinery. When
+the Captain orders the build, these four are the work.
+
+====================================================================
+Bench Press 2027 · AARPOTECH · December 23, 2026
+====================================================================

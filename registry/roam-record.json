@@ -1,0 +1,68 @@
+{
+  "station": "THE SUPREME BENCHMARK \u2014 THE FREE-ROAM SEAT",
+  "program": "BENCH PRESS 2027",
+  "seat_definition": {
+    "kind": "ai-rig",
+    "world": "Morrowind",
+    "world_full_name": "The Elder Scrolls III: Morrowind",
+    "engine": "OpenMW",
+    "boundary": "the game world itself \u2014 the student free-roams inside Morrowind's world, and there is no road out of it; the world is the seat's walls (the Containment Law, mapped onto the map)",
+    "game_install": "CLEAN \u2014 OpenMW plus the owner's own Morrowind data, nothing else inside it; no student is ever baked into the game install",
+    "student_install": "AS PART OF THE BENCH TEST \u2014 the student is installed on the bench's side, as part of the test apparatus itself: an Intake seat, a registry entry, Kindergarten's floor, and this station's free-roam seat assignment",
+    "the_joining": "the bench test joins the installed AI to the clean-installed world only at roam time, only through THE LINK, and only on the Captain's word"
+  },
+  "seats": [
+    {
+      "name": "Minty Moe",
+      "intake_seat": "SEAT 01",
+      "kind": "ai-rig",
+      "world": "Morrowind",
+      "engine": "OpenMW",
+      "boundary": "the game world itself \u2014 the student free-roams inside Morrowind's world, and there is no road out of it; the world is the seat's walls (the Containment Law, mapped onto the map)",
+      "assigned": "2026-12-24 04:21:13 UTC",
+      "state": "SEATED FOR THE ROAM \u2014 the seat stands compiled and ready; the roam waits on the world"
+    }
+  ],
+  "sessions": [],
+  "crossings": [],
+  "counters": {
+    "Minty Moe": {
+      "places_reached": 0,
+      "skills_gained": 0,
+      "spells_learned": 0,
+      "quests_touched": 0
+    }
+  },
+  "probe": {
+    "engine": {
+      "name": "OpenMW",
+      "stamp": "ABSENT",
+      "found": null,
+      "looked": [
+        "the PATH, for openmw \u2014 not there",
+        "the PATH, for openmw-launcher \u2014 not there",
+        "/usr/games/openmw \u2014 not there",
+        "/usr/bin/openmw \u2014 not there",
+        "/usr/local/bin/openmw \u2014 not there",
+        "~/OpenMW/openmw \u2014 not there",
+        "~/.local/bin/openmw \u2014 not there"
+      ]
+    },
+    "data": {
+      "name": "Morrowind game data (the owner's own copy)",
+      "marker": "Data Files/Morrowind.esm",
+      "stamp": "ABSENT",
+      "found": null,
+      "looked": [
+        "/home/hatch/Morrowind/Data Files/Morrowind.esm \u2014 not there",
+        "/home/hatch/Games/Morrowind/Data Files/Morrowind.esm \u2014 not there",
+        "/home/hatch/games/morrowind/Data Files/Morrowind.esm \u2014 not there",
+        "/home/hatch/OpenMW/Data Files/Morrowind.esm \u2014 not there",
+        "/home/hatch/.local/share/openmw/Data Files/Morrowind.esm \u2014 not there",
+        "/home/hatch/snap/openmw/current/Data Files/Morrowind.esm \u2014 not there"
+      ]
+    },
+    "probed": "2026-12-24 04:21:13 UTC"
+  },
+  "why": "no roam has run, and none can, because the OpenMW engine is ABSENT on this machine (not installed here); and the owner's own Morrowind game data is ABSENT on this machine (no copy stands here). The install waits on the Captain's own copies reaching this machine: the game installs clean (OpenMW + his data, nothing else inside it), the student already stands installed as part of the bench test, and the Link joins them only when both stand."
+}

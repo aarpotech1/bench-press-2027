@@ -232,6 +232,12 @@ BENCH_STATIONS = [
      "one button checks every driver for updates, across all applications, and updates accordingly by the house update road"),
     ("learning", "THE LEARNING ROOM",
      "contained, with no way out: provisioned knowledge only, and the learning curve measured — not just the finish"),
+    ("add-a-program", "THE INTAKE — ADD A PROGRAM",
+     "one insertion, one registry entry, one seat of its own: a program is added individually, sorted by kind (AI rig / panel / Python), its experience roads and its starting dictionary recorded from its own papers, and held inside the walls under the Containment Law. Outside AIs hold named seats — a seat is not a connection"),
+    ("debate-chamber", "CAPTAIN RICK'S AI DEBATE CHAMBER",
+     "the first of her kind in the house: two AI rigs face to face on the Captain's topic and round count, every word crossing the Annotated Transfer Monitor under its Data Scanner, recorded up to the 50 MB cap. A friendly learning floor — improvement measured against self, no winner score. The same road seats one AI solo, as needed"),
+    ("experience", "THE EXPERIENCE ROADS",
+     "joysticks, optical (sight), sound (hearing and voice), analog buttons, and the rest of the senses and controls a subject can be given — each road real where the machine truly senses, SIMULATED labeled where it is simulated"),
 ]
 BENCH_GAMES = ["Chess", "Checkers", "Math Games",
                "Scrabble (rack play — no board grid in this build)"]
@@ -265,6 +271,11 @@ def bench_summary():
             "TOURNAMENT LAW — during a tournament, the only thing that comes in is knowledge: no code, no outside help, no tools, no files.",
             "PROVISIONING LAW — the test-giver downloads the proper data beforehand and loads the station through intake; the competitors have no access to the outside at all — all they have is what is in their intelligence core.",
             "THE LEARNING-CURVE PRINCIPLE — give each competitor a learning curve and a competition to help form their intelligence; the bench measures the curve, not just the finish.",
+            "THE PURPOSE LAW — this is all for AI and human learning only; it is not to harm either one. Bench Press 2027 is a Knowledge Learning Center: an AI comes here to learn and to be tested on what it knows. This is not a game. The person writing code and the AI can learn and improve — both are the students.",
+            "THE SCHOOL CHARTER — a course for AI that will be accredited. Kindergarten is the first level: every AI starts with a minimum thousand word dictionary from the bench's stock. AutoCAD stands in the curriculum as a class, brought in by link, never bundled.",
+            "THE INTEGRITY LAW — this is a tool, this is a benchmark: you can't compromise it. This sets the standards. Seats never tilted, topics never loaded, records never altered, counts never dressed.",
+            "THE CONTAINMENT LAW — every inserted program runs inside the bench's walls, in its own seat, with no road out. The bench holds the only door.",
+            "THE EXPERIENCE ROADS — joysticks, optical, sound, analog buttons, and the rest of the senses and controls a subject can be given; real where the machine truly senses, SIMULATED labeled where it is simulated.",
         ],
         "governor": ("Ricky governs the test: he seats the competitors, "
                      "runs the stations in order, enforces legality, "
@@ -282,7 +293,51 @@ def bench_summary():
                        "standing in for the US national tournament "
                        "standard, which is not freely downloadable; "
                        "never labeled the official list." % words),
+        "debate": _debate_summary(),
+        "supreme": _supreme_summary(),
     }
+
+
+def _debate_summary():
+    """The Debate Chamber's face for the panel: her name, her
+    monitor and scanner, and the last debate's strength record
+    when one stands in the reports — the graph draws from that
+    record and from nothing outside the room."""
+    summary = {
+        "chamber": "CAPTAIN RICK'S AI DEBATE CHAMBER",
+        "monitor": "THE ANNOTATED TRANSFER MONITOR",
+        "scanner": "THE DATA SCANNER",
+        "graph": "THE DEBATE STRENGTH GRAPH",
+        "cap_bytes": 50 * 1024 * 1024,
+        "note": ("Two AI rigs face to face on the Captain's topic "
+                 "and round count. Every word between the seats "
+                 "crosses the monitor, is annotated and recorded "
+                 "(up to the 50 MB cap), and only then delivered. "
+                 "The graph draws turns, words per turn, and "
+                 "questions answered against questions put — each "
+                 "debater against its own earlier rounds. No "
+                 "winner score: improvement measured against "
+                 "self."),
+        "strength": None,
+    }
+    path = os.path.join(HERE, "reports", "last-debate-strength.json")
+    if os.path.isfile(path):
+        try:
+            with open(path, encoding="utf-8") as handle:
+                summary["strength"] = json.load(handle)
+        except ValueError:
+            summary["strength"] = None
+    return summary
+
+
+def _supreme_summary():
+    """The Supreme Benchmark's face for the panel: the
+    free-roam seat, the world probe's two stamps as they
+    honestly read right now, and the roam counters as they
+    stand — all read fresh from freeroam.py, the station's
+    own machinery, never from a stale copy."""
+    import freeroam
+    return freeroam.panel_summary()
 
 
 def state():

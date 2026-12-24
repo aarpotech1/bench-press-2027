@@ -32,6 +32,9 @@ FILES = [
     "drivers.py",
     "driverstation.py",
     "learning.py",
+    "intake.py",
+    "debate.py",
+    "freeroam.py",
     "selftest.py",
     "drivers-manifest.json",
     "scowl-words.txt",
@@ -40,11 +43,36 @@ FILES = [
     "LICENSE.txt",
     "README.txt",
     "BENCH-RESEARCH.txt",
+    "BENCHMARK-TEST-DESIGN.txt",
+    "FREE-ROAM-DESIGN.txt",
+    "BYLAWS.txt",
+    # The library shelf's index rides aboard so the bench knows
+    # her shelf; the courses themselves stand beside the bench
+    # as their own packages (bench-library/) — 445 MB does not
+    # ride in an install package, by the house size law.
+    "library/mit/LIBRARY-INDEX.txt",
     "COMPONENTS.txt",
     "MERGE-RECORD.txt",
     "VERSION.txt",
+    "CREDITS.txt",
+    "COMPILED-NOTES.txt",
+    "invite-SAMPLE.cookie",
+    "COOKIE-CONSENT.txt",
     "panel/ricky-panel.html",
     "panel/captain-rick-pointing.jpg",
+    # THE SUPREME BENCHMARK'S REGISTRY PAPERS — the registry
+    # record itself, the intake log, the roam record, and the
+    # bench-written papers of the first student's seat (his
+    # Kindergarten dictionary and his free-roam seat paper).
+    # The seated student's own program files NEVER ride in
+    # the package: they stand in his seat on the bench
+    # machine only, under the Containment Law — the world
+    # gets the benchmark, not the student.
+    "registry/registry.json",
+    "registry/intake-log.txt",
+    "registry/roam-record.json",
+    "registry/seats/SEAT-01/starting-dictionary.txt",
+    "registry/seats/SEAT-01/FREE-ROAM-SEAT.txt",
     "seats/terry_seat.py",
     "programs/first-watch.tool",
     # The checkers cross-check component (pydraughts, MIT — its

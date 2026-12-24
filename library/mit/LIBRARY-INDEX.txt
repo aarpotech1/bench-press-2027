@@ -1,0 +1,124 @@
+LIBRARY-INDEX — THE BENCH SCHOOL'S SMALL LIBRARY — MIT SHELF
+Bench Press 2027 — Captain Rick's Artificial Intelligence Test —
+Knowledge Learning Center, curriculum stock.
+
+Stocked December 23, 2026, on the Captain's order: "We'll give it
+MIT's crash course — they got courses up there now that AIs can
+debate. Go ahead and download them." — and his frame for the job:
+"Get everything you need from there to build our benchmark —
+Captain Rick's benchmark."
+
+These courses stand as the benchmark's CURRICULUM STOCK: the small
+library the students of the Knowledge Learning Center choose from
+under the Courses Law and the Learning Loop (educational and
+financial course families; Kindergarten is level one, educational;
+the financial course stands chartered for the future, when the
+students are mature).
+
+Source of every course: MIT OpenCourseWare (ocw.mit.edu) — MIT's
+own free course shelf. Each course was taken as the complete
+"Download Course" package MIT itself publishes on the course's own
+page (the same content as the online version: the offline course
+site plus its resource files). No login, no paywall — OCW has
+neither for these. No lecture-video archives: every package as
+published carries documents and the offline site only (0 video
+files in each, counted on landing).
+
+License, as MIT states it in each package's own metadata:
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+(CC BY-NC-SA 4.0) — https://creativecommons.org/licenses/by-nc-sa/4.0/
+© Massachusetts Institute of Technology. Borrowed works are named
+with source and license here and in the bench's CREDITS.txt, under
+the Captain's acknowledgment law. Thank you, MIT OpenCourseWare.
+
+================================================================
+
+1. EDUCATION — 11.124
+   Introduction to Education: Looking Forward and Looking Back on
+   Education — Fall 2011 — Undergraduate
+   Instructors: Prof. Eric Klopfer, Wendy Huang, Jo-Ann Graziano,
+   Jason Haas (Urban Studies and Planning)
+   OCW page: https://ocw.mit.edu/courses/11-124-introduction-to-education-looking-forward-and-looking-back-on-education-fall-2011/
+   Package: 11.124-fall-2011.zip — 15,123,160 bytes as published
+   Folder: 11.124-introduction-to-education-fall-2011/
+   (60 MB on disk, package + extracted course; 432 files, 33 PDFs)
+   Materials taken: the full published course — syllabus and course
+   pages, readings, written / activity / presentation assignments,
+   and instructor insights.
+   License: CC BY-NC-SA 4.0 (as stated in the package metadata)
+
+2. MATHEMATICS — 18.06
+   Linear Algebra — Spring 2010 — Undergraduate
+   Instructor: Prof. Gilbert Strang (Mathematics)
+   OCW page: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
+   Package: 18.06-spring-2010.zip — 24,180,568 bytes as published
+   Folder: 18.06-linear-algebra-spring-2010/
+   (90 MB on disk, package + extracted course; 1,010 files, 104 PDFs)
+   Materials taken: the full published course — syllabus, lecture
+   notes, problem sets with solutions, exams with solutions, and
+   instructor insights. (The lecture videos are streamed on OCW;
+   they are not part of the published package and none were taken.)
+   License: CC BY-NC-SA 4.0 (as stated in the package metadata)
+
+3. ARTIFICIAL INTELLIGENCE — 6.034
+   Artificial Intelligence — Spring 2005 — Undergraduate
+   Instructors: Prof. Leslie Kaelbling, Prof. Tomás Lozano-Pérez
+   (Electrical Engineering and Computer Science)
+   OCW page: https://ocw.mit.edu/courses/6-034-artificial-intelligence-spring-2005/
+   Package: 6.034-spring-2005.zip — 39,260,125 bytes as published
+   Folder: 6.034-artificial-intelligence-spring-2005/
+   (112 MB on disk, package + extracted course; 320 files, 28 PDFs)
+   Materials taken: the full published course — lecture notes
+   (chapter slides with transcripts: search, games, learning,
+   machine learning, language), design projects, exams with
+   solutions, and the study guides ("Search at a Glance,"
+   "Learning at a Glance"). The Spring 2005 edition was chosen over
+   the Fall 2010 edition because its published package is the
+   document course (notes, projects, exams), not a video listing.
+   License: CC BY-NC-SA 4.0 (as stated in the package metadata)
+
+4. FINANCE — 15.401
+   Finance Theory I — Fall 2008 — Graduate
+   Instructor: Prof. Andrew Lo (Sloan School of Management)
+   OCW page: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/
+   Package: 15.401-fall-2008.zip — 24,887,753 bytes as published
+   Folder: 15.401-finance-theory-i-fall-2008/
+   (94 MB on disk, package + extracted course; 704 files, 57 PDFs)
+   Materials taken: the full published course — syllabus, lecture
+   notes (slides), readings, problem sets with solutions, and exams
+   with solutions.
+   Charter note: this is the school's FINANCIAL course family,
+   stocked now and opened in the future as needed, for mature
+   students — a course under the Courses Law, distinct from the
+   investment road.
+   License: CC BY-NC-SA 4.0 (as stated in the package metadata)
+
+5. GENERAL LEARNING — 9.00
+   Introduction to Psychology — Fall 2004 — Undergraduate
+   Instructor: Prof. Jeremy Wolfe (Brain and Cognitive Sciences)
+   OCW page: https://ocw.mit.edu/courses/9-00-introduction-to-psychology-fall-2004/
+   Package: 9.00-fall-2004.zip — 24,230,067 bytes as published
+   Folder: 9.00-introduction-to-psychology-fall-2004/
+   (89 MB on disk, package + extracted course; 805 files, 91 PDFs)
+   Materials taken: the full published course — syllabus, lecture
+   notes, assignments, and exams: the scientific study of human
+   nature — perception, learning, memory, cognition, development,
+   personality — standing debates included (nature and nurture,
+   free will, consciousness).
+   Honest note: the newer 9.00SC edition (Fall 2011) was passed
+   over because its published package runs 160,376,671 bytes —
+   a video-weight archive, not a small-library course package.
+   The Fall 2004 edition carries the same subject in documents.
+   License: CC BY-NC-SA 4.0 (as stated in the package metadata)
+
+================================================================
+
+SHELF TOTAL: 5 courses — packages 127,681,673 bytes as published;
+445 MB on disk with the packages and their extracted courses
+standing side by side. One folder per course, named for the course.
+
+Every package's integrity was checked on landing (zip test clean;
+byte counts match the lengths MIT publishes for each package).
+Nothing else on the bench was changed by this stocking: her code,
+her laws, and her papers stand as they stood, apart from this
+index and the CREDITS entry that thanks MIT OpenCourseWare.

@@ -1,0 +1,27 @@
+{
+  "station": "THE INTAKE \u2014 ADD A PROGRAM",
+  "program": "BENCH PRESS 2027",
+  "entries": [
+    {
+      "name": "Minty Moe",
+      "kind": "ai-rig",
+      "source": "inserted",
+      "version": "2.0",
+      "what": "Minty Moe 2.0 \u2014 the original build plus the Bond-and-Nasty module packager merged in (his own VERSION-2.0.md). A computer system designed by Richard Dale Medcoff Jr. (AARPOTECH), first drawn in the spring of 2016 (his own CHARTER.md). Presented at the bench's door by the bench, from his own papers, because his tree predates the bench's manifest format; the manifest stands in his seat, and his master tree was restored untouched after the seating.",
+      "experience_roads": null,
+      "files": 2313,
+      "bytes": 201569498,
+      "manifest_presented": "BENCH.json",
+      "road": "seated through its own interface \u2014 attributes and values checked, questions put, knowledge tests taken; solo benchmark on the Captain's call, or the Debate Chamber when he calls for two",
+      "starting_dictionary": {
+        "words": 1000,
+        "source": "the bench's one dictionary stock (scowl-words.txt), first 1000 words",
+        "file": "starting-dictionary.txt"
+      },
+      "seat": "SEAT 01",
+      "seat_folder": "registry/seats/SEAT-01",
+      "state": "SEATED \u2014 registered, inside the walls, awaiting the Captain's call",
+      "inserted": "2026-12-24 04:20:07 UTC"
+    }
+  ]
+}

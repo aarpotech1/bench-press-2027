@@ -120,7 +120,12 @@ var BENCH = {
     games:["Chess","Checkers","Math Games","Scrabble (rack play \u2014 no board grid in this build)"],
     tournament:"The Battle Bot Tournament \u2014 the bench is the ring. Round-robin: every bot meets every other bot at chess, checkers, and Scrabble.",
     dictionary_words:107729,
-    dictionary:"THE ONE DICTIONARY \u2014 SCOWL 2020.12.07 (english-words levels 10-70), standing in for the US national tournament standard, which is not freely downloadable; never labeled the official list."
+    dictionary:"THE ONE DICTIONARY \u2014 SCOWL 2020.12.07 (english-words levels 10-70), standing in for the US national tournament standard, which is not freely downloadable; never labeled the official list.",
+    supreme:{station:"THE SUPREME BENCHMARK \u2014 THE FREE-ROAM SEAT", world:"Morrowind", world_full_name:"The Elder Scrolls III: Morrowind", engine:"OpenMW", link:"THE LINK",
+      engine_stamp:"ABSENT", data_stamp:"ABSENT",
+      seats:[{name:"Minty Moe", intake_seat:"SEAT 01", kind:"ai-rig", state:"SEATED FOR THE ROAM \u2014 the seat stands compiled and ready; the roam waits on the world", counters:{places_reached:0, skills_gained:0, spells_learned:0, quests_touched:0}}],
+      why:"No roam has run: the OpenMW engine and the owner\u2019s own Morrowind game data are ABSENT on the bench machine. The game installs clean when the Captain\u2019s copies arrive; the student already stands installed as part of the bench test.",
+      note:"The game installs clean; the AI installs as part of the bench test; the Link \u2014 monitored \u2014 joins them for the roam. Ricky measures places reached, skills gained, spells learned, quests touched \u2014 counts from the game\u2019s own state, fed only across the Link, never dressed up."}
   }
 };
 var STATION_LOAD = {intake:0.30,integrity:0.25,structure:0.45,identity:0.20,meters:0.55,"no-brain-walk":0.15,drivers:0.35,learning:0.28};
@@ -186,6 +191,8 @@ function build(){
   screen("menu-bench", '<div class="origin">'+esc(B.test_name||"")+'</div><h2>THE BENCH</h2>'+
     '<p class="note">'+esc(B.governor||"")+'</p>'+ stationBtns +
     '<button class="btn" onclick="go(\'bench-games\')">THE GAMES LIBRARY</button>'+
+    '<button class="btn" onclick="go(\'bench-debate-graph\')">THE DEBATE STRENGTH GRAPH</button>'+
+    '<button class="btn" onclick="go(\'bench-supreme\')">THE SUPREME BENCHMARK</button>'+
     '<button class="btn" onclick="go(\'bench-tournament\')">THE BATTLE BOT TOURNAMENT</button>'+
     '<button class="btn" onclick="go(\'bench-dictionary\')">THE ONE DICTIONARY</button>'+navHTML());
   (B.stations||[]).forEach(function(s){
@@ -216,6 +223,47 @@ function build(){
     '<p class="note">'+esc(B.dictionary||"")+'</p>'+
     '<p class="values"><span>'+(B.dictionary_words||0).toLocaleString()+' WORDS</span></p>'+
     '<p class="note">One dictionary for every bot, supplied by the bench. No bot brings its own word list into tournament play. Scrabble validates against this dictionary and no other.</p>'+navHTML());
+  /* THE DEBATE STRENGTH GRAPH — the Chamber's companion screen.
+     Drawn from the monitor's own record (STATE.bench.debate.strength,
+     the last debate the bench recorded) — nothing leaves the room
+     to feed it. Measures, named on the screen: turns taken, words
+     spoken per turn, questions answered against questions put —
+     each debater against its own earlier rounds. No winner score. */
+  var D = B.debate || {};
+  var dstr = D.strength;
+  var debateRows = "";
+  if(dstr && dstr.totals){
+    debateRows = Object.keys(dstr.totals).map(function(n){
+      var t = dstr.totals[n];
+      return '<tr><td>'+esc(n)+'</td><td>'+t.turns+'</td><td>'+t.words+'</td><td>'+t.questions_put+'</td><td>'+t.questions_answered+' of '+t.questions_received+'</td></tr>';
+    }).join("");
+  }
+  screen("bench-debate-graph", '<div class="origin">'+esc(D.chamber||"CAPTAIN RICK\u2019S AI DEBATE CHAMBER")+'</div><h2>THE DEBATE STRENGTH GRAPH</h2>'+
+    '<p class="note">'+esc(D.note||"")+'</p>'+
+    '<canvas id="graph-debate" width="760" height="180"></canvas>'+
+    (debateRows ? '<table><tr><th>SEAT</th><th>TURNS</th><th>WORDS</th><th>QUESTIONS PUT</th><th>QUESTIONS ANSWERED</th></tr>'+debateRows+'</table>'
+                 : '<p class="note">No debate recorded yet — the graph draws from the monitor\u2019s record when the Captain seats two AIs in the Chamber.</p>')+
+    '<p class="note">The lines draw each debater\u2019s cumulative words against its own turns — improvement measured against self. The record behind the graph stands open in the debate transcript, kept by '+esc(D.monitor||"THE ANNOTATED TRANSFER MONITOR")+' under '+esc(D.scanner||"THE DATA SCANNER")+', capped at 50 MB.</p>'+navHTML());
+  /* THE SUPREME BENCHMARK — the free-roam seat's window.
+     Read fresh from freeroam.py through the bench state
+     (STATE.bench.supreme): the student seat, the world
+     probe's two stamps as they honestly read, and the
+     four roam counters as they stand. The game installs
+     clean; the AI installs as part of the bench test; the
+     Link — monitored — joins them for the roam. */
+  var S = B.supreme || {};
+  var supSeats = (S.seats||[]).map(function(st){
+    var c = st.counters||{};
+    return '<tr><td>'+esc(st.name)+'</td><td>'+esc(st.intake_seat||"")+'</td><td>'+(c.places_reached||0)+'</td><td>'+(c.skills_gained||0)+'</td><td>'+(c.spells_learned||0)+'</td><td>'+(c.quests_touched||0)+'</td></tr>';
+  }).join("");
+  screen("bench-supreme", '<div class="origin">'+esc(S.station||"THE SUPREME BENCHMARK \u2014 THE FREE-ROAM SEAT")+'</div><h2>THE SUPREME BENCHMARK</h2>'+
+    '<p class="note">'+esc(S.world_full_name||"The Elder Scrolls III: Morrowind")+' \u2014 the bench\u2019s open-world learning tool, on the '+esc(S.engine||"OpenMW")+' engine over the owner\u2019s own copy. The world itself is the seat\u2019s boundary.</p>'+
+    '<p class="values"><span>ENGINE: '+esc(S.engine_stamp||"ABSENT")+'</span> <span>GAME DATA: '+esc(S.data_stamp||"ABSENT")+'</span></p>'+
+    '<p class="note">'+esc(S.note||"")+'</p>'+
+    (supSeats ? '<table><tr><th>STUDENT</th><th>SEAT</th><th>PLACES REACHED</th><th>SKILLS GAINED</th><th>SPELLS LEARNED</th><th>QUESTS TOUCHED</th></tr>'+supSeats+'</table>'
+              : '<p class="note">No student seat assigned yet.</p>')+
+    (S.why ? '<p class="note">'+esc(S.why)+'</p>' : '')+
+    '<p class="note">The harness is '+esc(S.link||"THE LINK")+' \u2014 the open world on one end, the AI on the other \u2014 and the Link is monitored: every perception and every action crosses the Annotated Transfer Monitor into the record. The roam is watched and written down, never unobserved.</p>'+navHTML());
   /* ROOM WINDOWS — each its own window, graph, and meter */
   STATE.rooms.forEach(function(r){
     screen("room-"+r.id,
@@ -274,6 +322,7 @@ function show(id, keep){
     animateGraph({id:"bench-st-"+stId, load:load,
                   band: load < 0.5 ? "green" : load < 0.8 ? "yellow" : "red"});
   }
+  if(id==="bench-debate-graph"){ drawDebateGraph(); }
   click();
 }
 
@@ -297,6 +346,40 @@ function animateGraph(room){
     raf = requestAnimationFrame(frame);
   }
   frame();
+}
+
+/* THE DEBATE STRENGTH GRAPH — drawn once, from the monitor's
+   record, while its window is open: one line per debater,
+   cumulative words against its own turns (improvement against
+   self). Honest counts only; no winner score is drawn. */
+function drawDebateGraph(){
+  var c = document.getElementById("graph-debate"); if(!c) return;
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#08090c"; ctx.fillRect(0,0,c.width,c.height);
+  var D = (STATE.bench||{}).debate || {};
+  var s = D.strength;
+  ctx.strokeStyle = "#2a2e35"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(36,10); ctx.lineTo(36,c.height-24);
+  ctx.lineTo(c.width-8,c.height-24); ctx.stroke();
+  ctx.fillStyle = "#8a8f98"; ctx.font = "11px monospace";
+  ctx.fillText("WORDS (cumulative, against own turns)", 42, 16);
+  if(!s || !s.series){ ctx.fillText("no debate recorded yet", 42, 44); return; }
+  var names = Object.keys(s.series);
+  var maxWords = 1, maxTurns = 1;
+  names.forEach(function(n){ s.series[n].forEach(function(p){
+    if(p.words>maxWords) maxWords=p.words; if(p.turns>maxTurns) maxTurns=p.turns; }); });
+  var colors = ["#3fae5a", "#d8b93a"];
+  names.forEach(function(n, i){
+    ctx.strokeStyle = colors[i%colors.length]; ctx.lineWidth = 2; ctx.beginPath();
+    s.series[n].forEach(function(p, j){
+      var x = 36 + (p.turns/Math.max(maxTurns,1))*(c.width-52);
+      var y = (c.height-24) - (p.words/maxWords)*(c.height-52);
+      if(j===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+    ctx.fillStyle = colors[i%colors.length];
+    ctx.fillText(n+" — "+s.series[n].length+" turns, "+(s.totals[n]?s.totals[n].words:0)+" words", 42, 34+i*16);
+  });
 }
 
 /* SOUND — hooks on every button; the meter can be heard. Behind the switch. */
@@ -368,5 +451,55 @@ fetch("/state.json").then(function(r){ return r.json(); }).then(function(j){
   STATE = j; LIVE = true; build(); show("index", true);
 }).catch(function(){ /* bench state stands, labeled as such */ });
 </script>
+<!-- AARPOTECH SHARE BUTTON — the share hands the cookie (Patch, Dec 23, 2026) -->
+<div id="aarpo-share" style="margin:14px auto;max-width:640px;padding:10px 12px;border:2px solid #c9a227;border-radius:10px;background:rgba(10,20,50,.85);color:#f3e9c8;font-family:inherit;text-align:center">
+  <button id="aarpo-share-btn" type="button" style="font-size:17px;font-weight:bold;padding:9px 26px;border-radius:8px;border:2px solid #c9a227;background:#12306e;color:#ffd94d;cursor:pointer">SHARE &#127850;</button>
+  <div id="aarpo-share-line" style="margin-top:7px;font-size:13px">Share Bench Press 2027 onward &mdash; a free cookie rides with every share.</div>
+  <textarea id="aarpo-share-box" readonly style="display:none;width:96%;height:150px;margin-top:8px;font-size:12px"></textarea>
+</div>
+<script>
+(function(){
+  var PROGRAM="Bench Press 2027";
+  var btn=document.getElementById('aarpo-share-btn');
+  var line=document.getElementById('aarpo-share-line');
+  var box=document.getElementById('aarpo-share-box');
+  var sent=0;
+  try{ sent=parseInt(localStorage.getItem('aarpoShareCount')||'0',10)||0; }catch(e){}
+  function mint(){var c='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='',i;for(i=0;i<8;i++){s+=c.charAt(Math.floor(Math.random()*c.length));}return s;}
+  function invitation(code){
+    return "A FREE COOKIE FROM CAPTAIN RICK'S HOUSE\n\n"
+      +"You are invited to try "+PROGRAM+", by AARPOTECH.\n\n"
+      +"A free cookie rides with this invitation \u2014 the Captain's gift, an open invitation. The cookie is the file invite-SAMPLE.cookie in the program's package.\n\n"
+      +"It is OFFERED, never forced. The choice is yours, at your own door:\n"
+      +"ACCEPT ALL COOKIES \u2014 take the cookie. It is yours, a gift, and it only ever works for a person who accepted it.\n"
+      +"REJECT ALL COOKIES \u2014 leave it. Nothing runs, nothing installs itself, nothing is taken back.\n\n"
+      +"Shared under code "+code+" \u2014 this share tracks back to the Captain's house and to the friend who shared it. The code names the share, not the person. Nothing about you is collected, and nothing phones home.\n\n"
+      +"\u2014 AARPOTECH";
+  }
+  function done(code){
+    sent++;
+    try{ localStorage.setItem('aarpoShareCount',String(sent)); }catch(e){}
+    line.textContent='Shared under code '+code+' \u00b7 '+sent+' share'+(sent===1?'':'s')+' sent from this copy.';
+  }
+  btn.addEventListener('click',function(){
+    var code=mint();
+    var text=invitation(code);
+    if(navigator.share){
+      navigator.share({title:PROGRAM+' \u2014 AARPOTECH',text:text}).then(function(){done(code);},function(){});
+    } else {
+      box.style.display='block';
+      box.value=text;
+      box.select();
+      var ok=false;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){done(code);},function(){ line.textContent='Your invitation is in the box above \u2014 copy it and pass it on. Code '+code+'.'; });
+        ok=true;
+      }
+      if(!ok){ line.textContent='Your invitation is in the box above \u2014 copy it and pass it on. Code '+code+'.'; }
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
