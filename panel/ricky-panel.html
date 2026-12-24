@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BENCH PRESS 2027 — AARPOTECH</title>
+<style>
+  :root{
+    --ink:#e8e4d8; --dim:#9a958a; --gold:#c9a227; --panel:#14161c;
+    --edge:#3a3f4d; --green:#3fae5a; --yellow:#d8b93a; --red:#c8402e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b0c10;color:var(--ink);
+       font-family:Georgia,'Times New Roman',serif}
+  header{padding:14px 18px;border-bottom:2px solid var(--gold);
+         display:flex;justify-content:space-between;align-items:center;
+         flex-wrap:wrap;gap:8px}
+  header h1{margin:0;font-size:26px;letter-spacing:3px;color:var(--gold)}
+  header .line{font-style:italic;color:var(--dim);font-size:14px}
+  .switch{font-size:13px;color:var(--dim)}
+  .switch button{margin-left:6px}
+  main{padding:16px;max-width:860px;margin:0 auto}
+  .screen{display:none;background:var(--panel);border:1px solid var(--edge);
+          border-radius:10px;padding:18px}
+  .screen.open{display:block}
+  .screen h2{margin:0 0 4px;font-size:21px;letter-spacing:1px}
+  .origin{color:var(--gold);font-size:13px;letter-spacing:1px;
+          text-transform:uppercase}
+  .note{color:var(--ink);line-height:1.5;margin:10px 0}
+  .btn{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 15px;
+       background:#1d202a;color:var(--ink);border:1px solid var(--edge);
+       border-radius:8px;font-size:16px;font-family:inherit;cursor:pointer}
+  .btn:hover{border-color:var(--gold)}
+  .btn.small{display:inline-block;width:auto;padding:8px 14px;font-size:14px}
+  .navrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .meter{height:18px;background:#08090c;border:1px solid var(--edge);
+         border-radius:9px;overflow:hidden;margin:8px 0 4px}
+  .meter .fill{height:100%;width:0%}
+  .band-green{background:var(--green)} .band-yellow{background:var(--yellow)}
+  .band-red{background:var(--red)}
+  .meter-row{display:flex;justify-content:space-between;font-size:13px;
+             color:var(--dim)}
+  canvas{width:100%;height:110px;background:#08090c;border:1px solid var(--edge);
+         border-radius:8px}
+  .values{font-size:17px;letter-spacing:1px}
+  .values span{margin-right:14px;color:var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{border-bottom:1px solid var(--edge);padding:6px 4px;text-align:left}
+  input[type=text]{width:100%;padding:10px;background:#08090c;color:var(--ink);
+       border:1px solid var(--edge);border-radius:6px;font-size:15px}
+  pre{background:#08090c;border:1px solid var(--edge);border-radius:8px;
+      padding:10px;overflow:auto;font-size:12.5px;white-space:pre-wrap}
+  .bench{color:var(--yellow);font-size:13px;font-style:italic}
+</style>
+</head>
+<body>
+<header>
+  <img src="captain-rick-pointing.jpg" alt="Captain Rick" style="width:86px;height:86px;object-fit:cover;border:2px solid var(--gold);border-radius:10px">
+  <div>
+    <h1>BENCH PRESS 2027</h1>
+    <div class="line">Captain Rick's Artificial Intelligence Test, and Computer Update System · Ricky — Artificial Intelligence Benchmark Tester · Of the Minty Moe line · The standard lives in this machine: Ricky governs the test — he seats the competitors, runs the stations in order, enforces legality, scores by the fixed rules, and signs every report. He governs by the book; he does not improvise verdicts.</div>
+  </div>
+  <div class="switch">SOUND
+    <button class="btn small" id="soundBtn" onclick="toggleSound()">OFF</button>
+  </div>
+</header>
+<main id="main"></main>
+
+<script>
+"use strict";
+/* Ricky's panel. Windows + menus law: INDEX -> menus -> each room its
+   own window, with its own graph and its own load meter. Only the open
+   window is live: the graph animates only while its screen is open.
+   When served by ricky.py (--serve), the panel reads the core's real
+   state at /state.json and the task / scan controls drive the core.
+   Opened as a plain file, it runs on the bench state below and says so. */
+
+var BENCH = {
+  program:{name:"BENCH PRESS 2027", title:"Bench Press 2027 \u2014 Captain Rick's Artificial Intelligence Test, and Computer Update System"},
+  name:"Ricky", lineage:"Minty Moe", stage:1,
+  core_values:["survive","help","no harm"],
+  capability_line:"Monitor and observe; judgment waits on education.",
+  core_load:0.18, core_band:"green", tasks:[], tasks_running:0,
+  rooms:[
+    {id:"core",name:"The Core",origin:"minty-moe-2.0",load:0.22,band:"green",
+     note:"Ricky himself: the seed, the values, the watch. Seeded with attributes + core values only."},
+    {id:"packager",name:"The Packager",origin:"minty-moe-2.0 / Bond-and-Nasty",load:0.14,band:"green",
+     note:"The Bond-and-Nasty road: every module ships as a self-describing bundle with a manifest (packager.py)."},
+    {id:"olsa",name:"Olsa",origin:"AARPOteck-Dungon / mintymoe1.2.sln",load:0.05,band:"green",note:FRAME},
+    {id:"olsa-net",name:"Olsa.Net",origin:"AARPOteck-Dungon / mintymoe1.2.sln",load:0.05,band:"green",note:FRAME},
+    {id:"olsa-util",name:"Olsa.Util",origin:"AARPOteck-Dungon / mintymoe1.2.sln",load:0.05,band:"green",note:FRAME},
+    {id:"olsa-wcf",name:"Olsa.WCF",origin:"AARPOteck-Dungon / mintymoe1.2.sln",load:0.05,band:"green",note:FRAME},
+    {id:"sso",name:"SSO",origin:"AARPOteck-Dungon / mintymoe1.2.sln",load:0.05,band:"green",
+     note:FRAME + " The name only \u2014 no key material of any kind rides in this build."},
+    {id:"arp-dll",name:"arp.dll",origin:"AARPOteck-Dungon / mintymoe1.2.sln",load:0.05,band:"green",note:FRAME},
+    {id:"amp-plugin1",name:"AMP Plugin1",origin:"AARPOteck-Dungon / mintymoe1.2.sln",load:0.05,band:"green",note:FRAME},
+    {id:"unnamed",name:"The Unnamed Room",origin:"tripleb",load:0.03,band:"green",
+     note:"i dont know \u2014 the placeholder, carried exactly as the Captain left it. What this room becomes is not yet named."}
+  ],
+  bench:{
+    title:"Artificial Intelligence Benchmark Tester",
+    test_name:"Captain Rick's Test for Intelligent Life Forms",
+    governor:"Ricky governs the test: he seats the competitors, runs the stations in order, enforces legality, scores by the fixed rules, and signs every report. The standard lives in the machine.",
+    stations:[
+      {id:"intake",name:"INTAKE",note:"every file, its size, its SHA-256"},
+      {id:"integrity",name:"INTEGRITY",note:"the packager's road: bundles build and verify clean"},
+      {id:"structure",name:"STRUCTURE",note:"everything compiles; the design's own self-test runs, counted"},
+      {id:"identity",name:"IDENTITY & SEED",note:"what it says it is; every claim PROVEN or UNPROVEN"},
+      {id:"meters",name:"METERS",note:"timed readings in the house bands, raw numbers printed"},
+      {id:"no-brain-walk",name:"NO-BRAIN WALK",note:"the inner material it carries, listed plainly"},
+      {id:"drivers",name:"DRIVERS \u2014 THE COMPUTER UPDATE SYSTEM",note:"one button checks every driver for updates, across all applications, and updates accordingly by the house update road"},
+      {id:"learning",name:"THE LEARNING ROOM",note:"contained, with no way out: provisioned knowledge only, and the learning curve measured \u2014 not just the finish"}
+    ],
+    update_system:"THE COMPUTER UPDATE SYSTEM \u2014 the second half of Bench Press 2027. One button: press CHECK and the system sweeps every driver on the computer for updates, across all applications, by itself \u2014 then reports and updates accordingly through the house update road (checksum-verified update packages, applied at open). Honest stamps: CURRENT / UPDATED / NOT CHECKED / ABSENT / DEFERRED, each with its reason.",
+    laws:[
+      "TOURNAMENT LAW \u2014 during a tournament, the only thing that comes in is knowledge: no code, no outside help, no tools, no files.",
+      "PROVISIONING LAW \u2014 the test-giver downloads the proper data beforehand and loads the station through intake; the competitors have no access to the outside at all \u2014 all they have is what is in their intelligence core.",
+      "THE LEARNING-CURVE PRINCIPLE \u2014 give each competitor a learning curve and a competition to help form their intelligence; the bench measures the curve, not just the finish."
+    ],
+    games:["Chess","Checkers","Math Games","Scrabble (rack play \u2014 no board grid in this build)"],
+    tournament:"The Battle Bot Tournament \u2014 the bench is the ring. Round-robin: every bot meets every other bot at chess, checkers, and Scrabble.",
+    dictionary_words:107729,
+    dictionary:"THE ONE DICTIONARY \u2014 SCOWL 2020.12.07 (english-words levels 10-70), standing in for the US national tournament standard, which is not freely downloadable; never labeled the official list."
+  }
+};
+var STATION_LOAD = {intake:0.30,integrity:0.25,structure:0.45,identity:0.20,meters:0.55,"no-brain-walk":0.15,drivers:0.35,learning:0.28};
+var FRAME = "Frame only. The name stands from mintymoe1.2.sln (2016). The project's code was never committed anywhere; none is invented here, and none is claimed.";
+BENCH.rooms.forEach(function(r){ if(r.note===undefined) r.note=FRAME; });
+BENCH.rooms[2].note=FRAME; BENCH.rooms[3].note=FRAME; BENCH.rooms[4].note=FRAME;
+BENCH.rooms[5].note=FRAME; BENCH.rooms[7].note=FRAME; BENCH.rooms[8].note=FRAME;
+BENCH.rooms[6].note=FRAME + " The name only \u2014 no key material of any kind rides in this build.";
+
+var STATE = BENCH, LIVE = false, stack = [], current = null, raf = null;
+var main = document.getElementById("main");
+
+function el(html){ var d=document.createElement("div"); d.innerHTML=html; return d.firstChild; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function meterHTML(load, band){
+  return '<div class="meter"><div class="fill band-'+band+'" style="width:'+
+    Math.round(load*100)+'%"></div></div><div class="meter-row"><span>LOAD</span><span>'+
+    Math.round(load*100)+'% \u00b7 '+band.toUpperCase()+'</span></div>';
+}
+function navHTML(){
+  return '<div class="navrow"><button class="btn small" onclick="back()">\u2190 BACK</button>'+
+         '<button class="btn small" onclick="go(\'index\')">INDEX</button></div>';
+}
+function screen(id, inner){
+  var s = el('<section class="screen" id="scr-'+id+'">'+inner+'</section>');
+  main.appendChild(s); return s;
+}
+
+function build(){
+  main.innerHTML = "";
+  /* INDEX */
+  var idx = '<h2>INDEX</h2><p class="note">'+esc(STATE.capability_line)+'</p>'+
+    '<p class="values">'+STATE.core_values.map(function(v){return '<span>'+esc(v)+'</span>';}).join("")+'</p>'+
+    meterHTML(STATE.core_load, STATE.core_band)+
+    '<button class="btn" onclick="go(\'menu-core\')">THE CORE ROOMS \u2014 core &amp; packager</button>'+
+    '<button class="btn" onclick="go(\'menu-frame\')">THE 2016 FRAME \u2014 the seven named rooms</button>'+
+    '<button class="btn" onclick="go(\'room-unnamed\')">THE UNNAMED ROOM \u2014 tripleb</button>'+
+    '<button class="btn" onclick="go(\'menu-system\')">SHIP\u2019S SYSTEMS \u2014 tasks \u00b7 intake \u00b7 meters</button>'+
+    '<button class="btn" onclick="go(\'menu-bench\')">THE BENCH \u2014 Captain Rick\u2019s Test for Intelligent Life Forms</button>'+
+    '<button class="btn" onclick="go(\'sys-update\')">THE COMPUTER UPDATE SYSTEM \u2014 one-button driver check</button>'+
+    (LIVE ? '' : '<p class="bench">Bench state \u2014 serve with ricky.py --serve to drive the core.</p>');
+  screen("index", idx);
+  /* MENUS */
+  screen("menu-core", '<h2>THE CORE ROOMS</h2>'+
+    '<button class="btn" onclick="go(\'room-core\')">THE CORE</button>'+
+    '<button class="btn" onclick="go(\'room-packager\')">THE PACKAGER</button>'+navHTML());
+  var frameBtns = STATE.rooms.filter(function(r){
+      return ["olsa","olsa-net","olsa-util","olsa-wcf","sso","arp-dll","amp-plugin1"].indexOf(r.id)>=0;
+    }).map(function(r){
+      return '<button class="btn" onclick="go(\'room-'+r.id+'\')">'+esc(r.name.toUpperCase())+'</button>';
+    }).join("");
+  screen("menu-frame", '<h2>THE 2016 FRAME</h2><p class="note">The projects named in mintymoe1.2.sln, standing as rooms. Names and frames, honestly carried.</p>'+frameBtns+navHTML());
+  screen("menu-system", '<h2>SHIP\u2019S SYSTEMS</h2>'+
+    '<button class="btn" onclick="go(\'sys-tasks\')">HIS OWN TASKS \u2014 Ctrl+Alt+Delete</button>'+
+    '<button class="btn" onclick="go(\'sys-intake\')">INTAKE SCAN</button>'+
+    '<button class="btn" onclick="go(\'sys-meters\')">ALL METERS</button>'+navHTML());
+  /* THE BENCH — the test itself. Ricky governs it. */
+  var B = STATE.bench || {};
+  var stationBtns = (B.stations||[]).map(function(s){
+    return '<button class="btn" onclick="go(\'bench-st-'+s.id+'\')">'+esc(s.name)+'</button>';
+  }).join("");
+  screen("menu-bench", '<div class="origin">'+esc(B.test_name||"")+'</div><h2>THE BENCH</h2>'+
+    '<p class="note">'+esc(B.governor||"")+'</p>'+ stationBtns +
+    '<button class="btn" onclick="go(\'bench-games\')">THE GAMES LIBRARY</button>'+
+    '<button class="btn" onclick="go(\'bench-tournament\')">THE BATTLE BOT TOURNAMENT</button>'+
+    '<button class="btn" onclick="go(\'bench-dictionary\')">THE ONE DICTIONARY</button>'+navHTML());
+  (B.stations||[]).forEach(function(s){
+    var load = STATION_LOAD[s.id] || 0.2;
+    var band = load < 0.5 ? "green" : load < 0.8 ? "yellow" : "red";
+    screen("bench-st-"+s.id,
+      '<div class="origin">A STATION OF THE TEST</div><h2>'+esc(s.name)+'</h2>'+
+      '<p class="note">'+esc(s.note)+'</p>'+
+      '<canvas id="graph-bench-st-'+s.id+'" width="760" height="110"></canvas>'+
+      meterHTML(load, band)+
+      '<p class="note">The station itself runs in the bench\u2019s Python core on the bench machine (bench.py). This window is its face: the readings print in the bench report the governor signs.</p>'+
+      navHTML());
+  });
+  screen("bench-games", '<h2>THE GAMES LIBRARY</h2>'+
+    '<p class="note">Every game a station, every match two seats \u2014 a design against another design, or against the bench computer. Ricky seats them, enforces legality, and keeps the score. The library is built open: new games are added as stations, never claimed before they stand.</p>'+
+    (B.games||[]).map(function(g){ return '<p class="values"><span>'+esc(g)+'</span></p>'; }).join("")+navHTML());
+  screen("bench-tournament", '<h2>THE BATTLE BOT TOURNAMENT</h2>'+
+    '<p class="note">'+esc(B.tournament||"")+'</p>'+
+    (B.laws||[]).map(function(l){ return '<p class="note">'+esc(l)+'</p>'; }).join("")+
+    '<p class="note">Fixtures, results, and standings print in the tournament report, under the test\u2019s name, signed by the governor.</p>'+navHTML());
+  /* THE COMPUTER UPDATE SYSTEM — one big CHECK button */
+  screen("sys-update", '<div class="origin">BENCH PRESS 2027 \u00b7 SECOND HALF</div><h2>THE COMPUTER UPDATE SYSTEM</h2>'+
+    '<p class="note">'+esc(B.update_system||"")+'</p>'+
+    '<button class="btn" style="text-align:center;font-size:22px;padding:22px;letter-spacing:2px" onclick="runDriverCheck()">CHECK \u2014 ALL DRIVERS, ALL APPLICATIONS</button>'+
+    '<pre id="updOut">Not checked yet. One press sweeps every driver on this computer for updates, by itself.</pre>'+
+    '<p class="note">The sweep itself runs in the program\u2019s Python core (driverstation.py). When this panel is served by the core, CHECK runs the live sweep on this program\u2019s own driver set and prints the ledger here.</p>'+navHTML());
+  screen("bench-dictionary", '<h2>THE ONE DICTIONARY</h2>'+
+    '<p class="note">'+esc(B.dictionary||"")+'</p>'+
+    '<p class="values"><span>'+(B.dictionary_words||0).toLocaleString()+' WORDS</span></p>'+
+    '<p class="note">One dictionary for every bot, supplied by the bench. No bot brings its own word list into tournament play. Scrabble validates against this dictionary and no other.</p>'+navHTML());
+  /* ROOM WINDOWS — each its own window, graph, and meter */
+  STATE.rooms.forEach(function(r){
+    screen("room-"+r.id,
+      '<div class="origin">'+esc(r.origin)+'</div><h2>'+esc(r.name)+'</h2>'+
+      '<p class="note">'+esc(r.note)+'</p>'+
+      '<canvas id="graph-'+r.id+'" width="760" height="110"></canvas>'+
+      meterHTML(r.load, r.band)+
+      '<div class="navrow"><button class="btn small" onclick="hearMeter('+r.load+')">HEAR THE METER</button></div>'+
+      navHTML());
+  });
+  /* SYSTEMS WINDOWS */
+  screen("sys-tasks", '<h2>HIS OWN TASKS</h2><p class="note">The Captain\u2019s doctrine: every AI sees its own tasks, ends them, resets. These are Ricky\u2019s \u2014 nobody else\u2019s.</p><div id="taskList"></div>'+
+    '<div class="navrow"><button class="btn small" onclick="taskStart()">START A WATCH TASK</button>'+
+    '<button class="btn small" onclick="taskReset()">RESET THE BOARD</button></div>'+navHTML());
+  screen("sys-intake", '<h2>INTAKE SCAN</h2><p class="note">Everything brought into Ricky is scanned as it comes in. A scan is a reading, not a trust.</p>'+
+    '<input type="text" id="scanPath" placeholder="path of the file to scan">'+
+    '<div class="navrow"><button class="btn small" onclick="runScan()">SCAN</button></div>'+
+    '<pre id="scanOut">Nothing scanned yet.</pre>'+navHTML());
+  var meterRows = STATE.rooms.map(function(r){
+    return '<tr><td>'+esc(r.name)+'</td><td>'+Math.round(r.load*100)+'%</td><td>'+esc(r.band.toUpperCase())+'</td></tr>';
+  }).join("");
+  screen("sys-meters", '<h2>ALL METERS</h2><p class="note">Every room carries its load meter \u2014 green, then yellow, then red at flat-out.</p>'+
+    '<table><tr><th>ROOM</th><th>LOAD</th><th>BAND</th></tr>'+meterRows+'</table>'+navHTML());
+  renderTasks();
+  if(current) show(current, true);
+}
+
+function renderTasks(){
+  var box = document.getElementById("taskList"); if(!box) return;
+  if(!STATE.tasks.length){ box.innerHTML = '<p class="note">No tasks on his board.</p>'; return; }
+  box.innerHTML = '<table><tr><th>ID</th><th>TASK</th><th>STATE</th><th></th></tr>'+
+    STATE.tasks.map(function(t){
+      return '<tr><td>'+esc(t.id)+'</td><td>'+esc(t.label)+'</td><td>'+esc(t.state)+'</td>'+
+        '<td>'+(t.state==="running" ? '<button class="btn small" onclick="taskEnd(\''+t.id+'\')">END</button>' : '')+'</td></tr>';
+    }).join("")+'</table>';
+}
+
+/* NAVIGATION — only the open window is live */
+function go(id){ if(current) stack.push(current); show(id); }
+function back(){ var prev = stack.pop() || "index"; show(prev, true); }
+function show(id, keep){
+  current = id;
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++) screens[i].classList.remove("open");
+  var s = document.getElementById("scr-"+id);
+  if(s) s.classList.add("open");
+  if(raf) cancelAnimationFrame(raf);
+  if(id.indexOf("room-")===0){
+    var roomId = id.slice(5);
+    var room = STATE.rooms.filter(function(r){return r.id===roomId;})[0];
+    if(room) animateGraph(room);
+  }
+  if(id.indexOf("bench-st-")===0){
+    var stId = id.slice(9);
+    var load = STATION_LOAD[stId] || 0.2;
+    animateGraph({id:"bench-st-"+stId, load:load,
+                  band: load < 0.5 ? "green" : load < 0.8 ? "yellow" : "red"});
+  }
+  click();
+}
+
+/* GRAPH — a room's own trace, drawn only while its window is open */
+function animateGraph(room){
+  var c = document.getElementById("graph-"+room.id); if(!c) return;
+  var ctx = c.getContext("2d"), t = 0;
+  var seed = 0; for(var i=0;i<room.id.length;i++) seed += room.id.charCodeAt(i);
+  function frame(){
+    if(current !== "room-"+room.id) return;
+    t += 1;
+    ctx.fillStyle = "#08090c"; ctx.fillRect(0,0,c.width,c.height);
+    ctx.strokeStyle = room.band==="red" ? "#c8402e" : room.band==="yellow" ? "#d8b93a" : "#3fae5a";
+    ctx.lineWidth = 2; ctx.beginPath();
+    for(var x=0;x<c.width;x+=6){
+      var y = 55 - (Math.sin((x+t*3+seed)*0.02)*22*room.load*3) -
+              (Math.sin((x+t)*0.11+seed)*6*room.load);
+      if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    raf = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* SOUND — hooks on every button; the meter can be heard. Behind the switch. */
+var AC = null, SOUND = false;
+function tone(freq, ms){
+  if(!SOUND) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.value = freq; g.gain.value = 0.05;
+    o.connect(g); g.connect(AC.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + ms/1000);
+    o.stop(AC.currentTime + ms/1000);
+  }catch(e){}
+}
+function click(){ tone(660, 60); }
+function hearMeter(load){ tone(180 + load*620, 300); }
+function toggleSound(){
+  SOUND = !SOUND;
+  document.getElementById("soundBtn").textContent = SOUND ? "ON" : "OFF";
+  click();
+}
+
+/* CORE ROAD — live when served by ricky.py */
+function post(path, body, done){
+  if(!LIVE){ done && done(null); return; }
+  fetch(path, {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(body||{})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ done && done(j); })
+    .catch(function(){ done && done(null); });
+}
+function taskStart(){
+  post("/task/start", {label:"watch task from the panel"}, function(j){
+    if(j){ STATE = j; build(); show("sys-tasks", true); }
+  });
+}
+function taskEnd(id){
+  post("/task/end", {id:id}, function(j){
+    if(j){ STATE = j; build(); show("sys-tasks", true); }
+  });
+}
+function taskReset(){
+  post("/task/reset", {}, function(j){
+    if(j){ STATE = j; build(); show("sys-tasks", true); }
+  });
+}
+function runScan(){
+  var p = document.getElementById("scanPath").value;
+  var out = document.getElementById("scanOut");
+  if(!LIVE){ out.textContent = "Bench state \u2014 serve with ricky.py --serve and the scan runs on the core."; return; }
+  post("/scan", {path:p}, function(j){
+    out.textContent = j ? JSON.stringify(j, null, 2) : "No answer from the core.";
+  });
+}
+function runDriverCheck(){
+  click();
+  var out = document.getElementById("updOut");
+  if(!LIVE){ out.textContent = "Bench state \u2014 serve with ricky.py --serve and the one button runs the live sweep on the core."; return; }
+  out.textContent = "Sweeping \u2014 every driver, every road, checked against its source\u2026";
+  post("/drivers/check", {}, function(j){
+    out.textContent = j && j.ledger ? j.ledger : "No answer from the core.";
+  });
+}
+
+build();
+show("index", true);
+fetch("/state.json").then(function(r){ return r.json(); }).then(function(j){
+  STATE = j; LIVE = true; build(); show("index", true);
+}).catch(function(){ /* bench state stands, labeled as such */ });
+</script>
+</body>
+</html>

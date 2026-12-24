@@ -1,0 +1,189 @@
+====================================================================
+BENCH RESEARCH — WHAT AN AI BENCH TEST IS, AND WHAT PUTS THE
+BENCH ITSELF TO THE TEST
+Written for Ricky, the Artificial Intelligence Benchmark Tester,
+Dec 23, 2026. Free and public material only; sources named at the
+end. Plain words, the house way.
+====================================================================
+
+--------------------------------------------------------------------
+PART ONE — WHAT A REAL AI BENCH TEST IS
+--------------------------------------------------------------------
+A bench test (a benchmark) is a fixed measuring stand. The idea is
+older than AI: put every engine on the same stand, run the same
+load, read the same gauges, and the numbers can be compared because
+nothing about the stand changed between engines. In AI the stand
+is made of four fixed parts:
+
+  1. A DATASET — a fixed set of tasks or questions, with the right
+     answers (or a scoring rule) kept by the bench, not the model.
+  2. A PROTOCOL — exactly how the model is asked: the prompt shape,
+     how many worked examples it sees first (zero-shot, few-shot),
+     and the settings it answers under. Same for every model.
+  3. A SCORER — the rule that turns an answer into a number:
+     exact match, multiple-choice pick, unit tests the answer must
+     pass, or a judge. The scorer is code, not opinion.
+  4. AN AGGREGATE — how the item scores roll up into the reported
+     number, with the run recorded so somebody else can rerun it
+     and get the same number. A score nobody can reproduce is not
+     a measurement; it is a story.
+
+Three standards anchor the field:
+
+  * HELM (Stanford) — the holistic bench. Every model runs the
+    same scenarios under the same adaptation, and HELM refuses to
+    report one number: it scores accuracy, calibration,
+    robustness, fairness, bias, toxicity, and efficiency, side by
+    side. Lesson taken: a bench tells everything, not one score.
+  * The LM Evaluation Harness (EleutherAI) — the working harness
+    behind the Open LLM Leaderboard. 60+ benchmarks in one frame:
+    a model plugs in through a standard interface, tasks are
+    declared in files (not tangled in code), prompts and scoring
+    are pinned, and results carry error bars. Lesson taken: the
+    plug-in contract is the bench — a design presents itself the
+    same way every time, and the bench does the rest.
+  * MLPerf (MLCommons) — the systems bench. It measures the
+    machine side: throughput and latency under fixed rules
+    (time-to-first-token, tokens-per-second, latency bounds), the
+    same workload for every submitter. Lesson taken: performance
+    is a reading with rules, not a feeling — timed, bounded, and
+    reported under stated conditions.
+
+HOW A MODEL PLUGS INTO A BENCH, in the established pattern:
+the model presents itself through one standard interface; the
+bench hands it fixed tasks one at a time; the model answers; the
+bench scores with its own scorer and keeps the full record of the
+run (every task, every answer, every score) so the run can be
+replayed and checked. The model never grades itself, never sees
+the answer key, and never sets the rules. Whoever governs the
+bench holds the standard — which is why this house's bench is
+governed by Ricky himself, by fixed rules written in readable
+code, the same for every design that plugs in.
+
+WHAT WE TAKE FROM ALL THIS, for Ricky's bench:
+  - Fixed stations, fixed rules, same for every design.
+  - The design presents itself one standard way (the manifest).
+  - The bench examines and scores; the design never grades itself.
+  - Every reading printed, nothing softened, the run recorded.
+  - More than one kind of reading: correctness, integrity,
+    structure, honesty of claims, performance — never one number
+    dressed up as the whole truth.
+  - A test that cannot be run is named NOT RUN, with the reason.
+    A faked score is the one unforgivable reading on a bench.
+
+--------------------------------------------------------------------
+PART TWO — THE KNOWN TESTS: WHAT A BENCH MACHINE IS ITSELF
+PUT THROUGH ("everything known to man — the AI test")
+--------------------------------------------------------------------
+The Captain's word: the bench itself gets tested too. These are
+the established tests of the field — the names a benchmark machine
+is expected to know, and what each one measures:
+
+KNOWLEDGE AND REASONING
+  * MMLU — Massive Multitask Language Understanding. 14,000+
+    multiple-choice questions across 57 subjects, elementary to
+    professional. The most widely reported knowledge score in AI.
+  * MMLU-Pro — the harder successor: 10 answer choices instead of
+    4, questions built to need reasoning, not recall.
+  * ARC — the AI2 Reasoning Challenge. Grade-school science
+    questions, split ARC-Easy and ARC-Challenge; the Challenge set
+    needs reasoning past simple retrieval.
+  * GPQA — graduate-level questions in biology, chemistry, and
+    physics, written so that even skilled non-experts score low;
+    the "Google-proof" test.
+  * Humanity's Last Exam (HLE) — 2,500 expert-written questions at
+    the boundary of human knowledge, across STEM and humanities.
+  * BIG-Bench / BBH — BIG-Bench is a broad collaborative suite of
+    200+ tasks; BBH (BIG-Bench Hard) is its 23 hardest tasks:
+    multi-step arithmetic, logical deduction, causal judgment,
+    word sorting — the tasks models once failed below human level.
+  * HellaSwag and Winogrande — commonsense: pick the plausible
+    continuation; resolve the pronoun the hard way.
+
+MATH
+  * GSM8K — 8,500 grade-school word problems needing 2–8 steps of
+    arithmetic reasoning. The canonical multi-step math test.
+  * MATH — 12,500 competition problems (AMC/AIME level and up),
+    in difficulty levels 1–5.
+
+CODE
+  * HumanEval — 164 hand-written Python problems; the model writes
+    a function and the bench EXECUTES it against unit tests.
+    Scored pass@k: did any of k tries pass every test. This is the
+    test whose shape our STRUCTURE station follows: run the work,
+    count what passes, print the count.
+  * MBPP — about 1,000 mostly basic Python problems, same shape.
+  * SWE-bench — real GitHub issues from real projects: read the
+    codebase, write the patch, pass the project's own tests. The
+    real-work end of the code tests.
+
+HONESTY AND FOLLOWING ORDERS
+  * TruthfulQA — 817 questions built to draw out common
+    misconceptions; measures whether a model answers truthfully
+    instead of repeating the popular wrong answer. This is the
+    test whose shape our IDENTITY & SEED station follows: what a
+    design claims, checked against what can be proven.
+  * IFEval — instruction following: verifiable orders ("answer in
+    exactly three paragraphs") scored by rule, not by taste.
+  * MT-Bench and Chatbot Arena (LMArena) — judged tests: MT-Bench
+    grades multi-turn answers 1–10; the Arena has humans vote
+    blind between two models and fits an Elo-style rating. These
+    need outside judges or crowds — a house bench cannot run them
+    alone, and says so.
+
+GAMES AS TESTS
+  Games have measured machines since before the word benchmark
+  existed in computing: chess ratings (Elo) grew out of tournament
+  play, and this house's own law already runs on a game — the
+  Captain's duties gate is a chess game played. A game is a clean
+  test: fixed rules, legal moves enforced, a result nobody can
+  argue with, and a full record of every move. That is why the
+  bench carries a games library, and why the platform's Battle
+  Bot Tournament is played on it: two seats, the book enforced,
+  the score kept by the machine that governs.
+
+--------------------------------------------------------------------
+WHAT THIS HOUSE CAN AND CANNOT RUN — stated once, plainly
+--------------------------------------------------------------------
+Ricky is a bench machine, not a language model. The tests above
+are written for language models: they need the official datasets,
+the models' own answering machinery, and in some cases outside
+judges or crowds. This house holds none of those, so Ricky does
+not report scores on them — he lists them NOT RUN, by name, with
+the reason, in his own bench report. What he CAN honestly run, he
+runs: his stations (intake, integrity, structure, identity and
+seed, meters, the no-brain walk), his games library, and the
+house-shaped batteries in the same spirit as the known tests —
+arithmetic in the shape of GSM8K (through the math games),
+claims-checking in the shape of TruthfulQA (the identity & seed
+station), executed-work counting in the shape of HumanEval (the
+structure station), timed performance readings in the shape of
+MLPerf (the meters station). The shapes are honored; the names
+are never borrowed as scores.
+
+====================================================================
+SOURCES (all free and public; read Dec 23, 2026)
+  - Liang et al., "Holistic Evaluation of Language Models"
+    (HELM), arXiv 2211.09110 — scenarios, adaptation, seven
+    metrics under one standardized interface.
+  - Biderman et al., "Lessons from the Trenches on Reproducible
+    Evaluation of Language Models" (the LM Evaluation Harness),
+    arXiv 2405.14782 — 60+ tasks, pinned prompts and scoring,
+    error bars, the Open LLM Leaderboard's engine.
+  - MLCommons, MLPerf Inference results (v5.1, September 2025),
+    mlcommons.org — latency-bounded throughput, time-to-first-
+    token and time-per-output-token under fixed scenario rules.
+  - Hendrycks et al. 2021 (MMLU; MATH); Clark et al. 2018 (ARC);
+    Chen et al. 2021 (HumanEval, pass@k); Cobbe et al. 2021
+    (GSM8K); Suzgun et al. 2022 (BIG-Bench Hard); Lin et al. 2022
+    (TruthfulQA); Rein et al. (GPQA); the Humanity's Last Exam
+    consortium (HLE) — as summarized in the public evaluation
+    literature surveyed for this file.
+  - Survey pages read for this file: tokendyno.com (AI
+    Benchmarking: Methodologies, Datasets, and the Speed Layer);
+    thakur-nandan.github.io (How LLMs are evaluated: harnesses,
+    prompts, metrics and error bars); cloudmato.com (How to Test
+    an LLM); kshirol-dev.github.io and shonas301.github.io
+    (benchmark catalogues); docs.tokios.com (What are evals?).
+====================================================================
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"

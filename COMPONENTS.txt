@@ -1,0 +1,112 @@
+====================================================================
+COMPONENTS — THE HOUSE'S INTERNAL RECORD
+Ricky, the Artificial Intelligence Benchmark Tester
+====================================================================
+Administration's record, per the house access law: the full
+record lives here for administration; the outward faces (panel,
+README, bench reports) name the roads we build with and leave
+the translation layer unnamed, as the Captain ruled. Our own
+code (ricky.py, bench.py, games.py, packager.py, tool.py,
+drivers.py, seats/) is AARPOTECH code under LICENSE.txt.
+Downloaded components keep their OWN licenses, ride as named
+separate components, and no component's license is spread over
+the bench.
+
+--------------------------------------------------------------------
+DOWNLOADED GAME COMPONENTS (the tournament's engines shelf)
+--------------------------------------------------------------------
+1. pydraughts — the checkers/draughts component.
+   What: a draughts library for Python (move generation, PDN,
+   engine communication), by Ioannis Pantidis and contributors.
+   Based on ImparaAI/checkers (its licenses ride in its
+   other_licenses/ folder, aboard).
+   Source: github.com/AttackingOrDefending/pydraughts
+   License: MIT (its LICENSE file rides in components/pydraughts/).
+   Aboard at: components/pydraughts/
+   Used by the bench for: a second opinion on checkers legality —
+   the bench's self-test cross-checks its own engine's legal-move
+   counts against pydraughts' English draughts counts (start of
+   game and perft depth 2). Ricky still governs every match with
+   his own engine; pydraughts is the reference shelf, not the
+   referee.
+   Known blemish, found by the bench's own structure station on
+   Dec 23, 2026 and reported standing: the component's file
+   examples/engine_pondering.py does not compile under Python
+   3.14.11. The library proper imports and cross-checks clean;
+   the blemish is in an upstream example, recorded, not hidden.
+
+2. scrabble (benjamincrom/scrabble) — the Scrabble component.
+   What: a full board-Scrabble implementation for Python, with
+   move recovery and a brute-force best-move finder, by
+   Benjamin B. Crom.
+   Source: github.com/benjamincrom/scrabble
+   License: MIT (its LICENSE file rides in
+   components/scrabble-engine/).
+   Aboard at: components/scrabble-engine/
+   Used by the bench for: the board-play road of the Scrabble
+   station — the first build of the station plays the rack game
+   under the bench's own code and THE ONE DICTIONARY; this
+   component is the reference engine for the board upgrade. Its
+   own dictionary file is NOT used for validation: the one
+   dictionary rule allows only the bench's dictionary.
+
+3. Chess — NO component aboard, and the record says why.
+   The established open-source Python chess engines are
+   copyleft: Sunfish (GPLv3), python-chess (GPLv3), Stockfish
+   (GPLv3). The Captain's rule: if a component's license would
+   force itself onto the whole bench, pick a different
+   implementation. No permissively-licensed Python chess engine
+   fit to download was found in the Dec 23, 2026 search, so the
+   chess station is governed by the bench's OWN chess engine
+   (games.py, AARPOTECH license) — full legal move generation,
+   proven by perft counts in the self-test. The GPL engines were
+   named and passed over, not silently used.
+
+--------------------------------------------------------------------
+NAMED ROADS WE BUILD WITH (presentation / graphics)
+--------------------------------------------------------------------
+4. SDL (Simple DirectMedia Layer) — the media/input/graphics
+   library road for the presentation layer and the Windows
+   road. zlib license (SDL-LICENSE.txt aboard). Named, as ruled.
+   The Python core of this build does not link SDL; SDL is the
+   road for the desktop presentation builds, recorded honestly.
+5. Vulkan — the modern graphics road: an open standard of the
+   Khronos Group, royalty-free to implement. Named, as ruled.
+   Runtime sourced through the official channel (LunarG) in the
+   drivers manifest.
+6. WebGL2 — the web panel's graphics layer, already riding in
+   panel/ricky-panel.html (canvas graphs; the standard is open,
+   Khronos).
+
+--------------------------------------------------------------------
+THE DRIVER SET (Windows road) — see drivers-manifest.json
+--------------------------------------------------------------------
+7. The graphics translation layer — the legal open-source
+   implementation of the classic Windows graphics APIs:
+   DXVK (zlib license) from the Wine/DXVK family; Wine itself
+   is LGPL. INTERNAL NAME, administration's record only: on
+   every outward face — panel, README, bench reports, the
+   drivers manifest — it rides unnamed as "the graphics
+   translation layer," per the Captain's ruling ("use it, just
+   don't say its name"). It is listed in the drivers manifest
+   among the proper drivers, sourced from the project's
+   official releases.
+8. Microsoft Visual C++ Redistributable, GPU/audio/input
+   drivers — official maker/Microsoft channels only, per the
+   drivers manifest. Whatever the official drivers themselves
+   contain is the drivers' business (the Captain's close).
+
+--------------------------------------------------------------------
+THE ONE DICTIONARY
+--------------------------------------------------------------------
+9. SCOWL 2020.12.07 (Spell Checker Oriented Word Lists), by
+   Kevin Atkinson — permissive license (SCOWL-COPYRIGHT.txt
+   aboard). The bench's dictionary file scowl-words.txt was
+   built from SCOWL's english-words lists, levels 10-70:
+   107,729 words, counted. It stands in for the United States
+   national tournament standard (the NASPA Word List), which
+   is copyrighted and not freely downloadable; the bench's
+   dictionary is never labeled the official list.
+
+====================================================================
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"

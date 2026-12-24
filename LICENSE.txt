@@ -1,0 +1,27 @@
+RICKY — AARPOTECH ATTRIBUTION LICENSE
+
+Copyright (c) 2016–2026 Richard Dale Medcoff Jr., AARPOTECH.
+All rights reserved except as granted below.
+
+THE NAME CLAUSE (the heart of this license)
+The name of the inventor — Richard Dale Medcoff Jr. — and the
+name AARPOTECH ride on this work permanently. Any use,
+copy, modification, product, publication, or derivative work
+built on Ricky or on Minty Moe, in whole or in part, must carry
+the credit, visibly and unaltered:
+
+    "Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+The credit requirement flows downstream: every subsequent
+work built on a work built on this work carries the same
+credit, on the same terms. The name is never bought off,
+stripped, renamed, or separated from the work. Use of this
+work without the credit terminates this license
+automatically, and any further use is infringement.
+
+Ricky is a house program of AARPOTECH, in the Minty Moe
+lineage. He is not for sale. His code is readable and rides
+inside his package, per the house code rule; access to the
+full build is the house access model — the buyer of a program,
+the administration (and the Captain IS the administration),
+and the program itself.
