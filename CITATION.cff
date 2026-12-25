@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Bench Press 2027"
+message: "If you use Bench Press 2027 (Captain Rick's Test for Intelligent Life Forms) in academic coursework, research, or AI benchmarking, please cite it using the metadata below."
+type: software
+authors:
+  - name: "AARPOTECH"
+  - given-names: "Richard Dale"
+    family-names: "Medcoff Jr."
+    affiliation: "AARPOTECH"
+repository-code: "https://github.com/aarpotech1/bench-press-2027"
+url: "https://github.com/aarpotech1/bench-press-2027"
+abstract: "Bench Press 2027 (Ricky — Artificial Intelligence Benchmark Tester) is a free, zero-dependency, Python standard-library seven-course AI college and benchmark framework governed by 18 bylaws. Built in the Minty Moe lineage for colleges, universities, students, and developers to seat, evaluate, and teach their own AI systems with deterministic scorers, auditable transcripts, and strict measurement integrity."
+keywords:
+  - artificial-intelligence
+  - ai-benchmark
+  - ai-evaluation
+  - academic-benchmark
+  - debate-chamber
+  - python-stdlib
+  - aarpotech
+version: "1.9"
+date-released: "2026-12-23"
+license-url: "https://github.com/aarpotech1/bench-press-2027/blob/main/LICENSE.txt"
